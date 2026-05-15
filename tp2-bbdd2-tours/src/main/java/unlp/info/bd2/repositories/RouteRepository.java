@@ -62,11 +62,10 @@ public interface RouteRepository extends CrudRepository<Route, Long> {
     List<Route> findByPriceLessThanOrderByNameAsc(float price);
 
     @Query("""
-        SELECT r.name, COUNT(p), AVG(p.totalPrice)
+        SELECT new unlp.info.bd2.dto.RouteSummaryDTO(r.name, COUNT(p), AVG(p.totalPrice))
         FROM Purchase p JOIN p.route r
         GROUP BY r.id, r.name
     """)
-    List<Object[]> getRouteSummariesRaw();
+    List<RouteSummaryDTO> getRouteSummaries();
 
-
-    }
+}

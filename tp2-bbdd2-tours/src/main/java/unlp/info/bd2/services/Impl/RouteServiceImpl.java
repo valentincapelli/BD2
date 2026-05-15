@@ -240,13 +240,6 @@ public class RouteServiceImpl implements RouteService {
     
     }
     public List<RouteSummaryDTO> getRouteSummaries() {
-         return routeRepository.getRouteSummariesRaw().stream()
-                .map(row -> new RouteSummaryDTO(
-                        (String) row[0],     // name
-                        (Long) row[1],       // count
-                        (Double) row[2]      // avg
-                ))
-                .toList(); 
+        return routeRepository.getRouteSummaries();
     }
-    
 }

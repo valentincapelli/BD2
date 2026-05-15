@@ -4,7 +4,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.SQLRestriction;
+import org.hibernate.annotations.Where;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
@@ -28,7 +28,7 @@ import jakarta.persistence.TemporalType;
 @DiscriminatorColumn(name = "user_type")
 @DiscriminatorValue("USER")
 @SQLDelete(sql = "UPDATE users SET deleted = true WHERE id = ?")
-@SQLRestriction("deleted = false") 
+@Where(clause = "deleted = false")
 public class User {
 
     @Id

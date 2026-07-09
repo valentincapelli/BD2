@@ -1,0 +1,1153 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 3 - NoSQL con MongoDB</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="36192e76-6b9d-80cb-8fbe-d73813e0cba5" class="page sans"><header><h1 class="page-title" dir="auto">Practica 3 - NoSQL con MongoDB</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="36192e76-6b9d-8020-a6d1-c61da6af2ec9" class="" dir="auto">Seccion 1 - Bases de Datos NoSQL y Relacionales</h2><details id="36192e76-6b9d-800d-a899-e3eef14c6247" open="" class="toggle" dir="auto"><summary>1. ¿Cuales de los siguientes conceptos de RDBMS existen en MongoDB? En caso de no existir, ¿hay alguna alternativa? ¿Cual es?<br/>• Base de Datos<br/>• Tabla / Relacion<br/>• Fila / Tupla<br/>• Columna</summary><div class="indented"><p id="36192e76-6b9d-80bb-8e16-fb35eb6336a9" class="" dir="auto">En MongoDB existen varios conceptos equivalentes a los de los RDBMS, aunque no siempre con el mismo nombre o comportamiento.</p><table id="36192e76-6b9d-8014-b10e-d13a7721f8e7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36192e76-6b9d-800d-82d9-e43c4779f688" dir="ltr"><th id="_F^^" class="simple-table-header-color simple-table-header">Concepto en RDBMS</th><th id="AtZS" class="simple-table-header-color simple-table-header">¿Existe en MongoDB?</th><th id="Ey:@" class="simple-table-header-color simple-table-header">Equivalente / Alternativa en MongoDB</th></tr></thead><tbody><tr id="36192e76-6b9d-8083-af70-eda137c6c202" dir="ltr"><td id="_F^^" class="">Base de Datos</td><td id="AtZS" class="">Sí</td><td id="Ey:@" class="">También existe el concepto de <strong>database</strong>. Agrupa colecciones y documentos.</td></tr><tr id="36192e76-6b9d-80a0-97d6-ce8f9bfc4af6" dir="ltr"><td id="_F^^" class="">Tabla / Relación</td><td id="AtZS" class="">No exactamente</td><td id="Ey:@" class="">El equivalente es una <strong>collection</strong>. Una colección almacena documentos JSON/BSON similares.</td></tr><tr id="36192e76-6b9d-80a4-9ef3-d6f7c3604de8" dir="ltr"><td id="_F^^" class="">Fila / Tupla</td><td id="AtZS" class="">No exactamente</td><td id="Ey:@" class="">El equivalente es un <strong>document</strong>. Cada documento representa una entidad almacenada dentro de una colección.</td></tr><tr id="36192e76-6b9d-8038-a4fd-e3b78e8b5ae9" dir="ltr"><td id="_F^^" class="">Columna</td><td id="AtZS" class="">No exactamente</td><td id="Ey:@" class="">El equivalente es un <strong>field</strong> (campo). Cada documento puede tener distintos campos, no necesariamente iguales entre sí.</td></tr></tbody></table><h3 id="36192e76-6b9d-800d-8ed5-f02b394f9f3b" class="" dir="auto">Explicación breve</h3><ul id="36192e76-6b9d-802e-8c49-f708f6899544" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Base de Datos</strong>: funciona de manera similar a un RDBMS; sirve para organizar la información.</li></ul><ul id="36192e76-6b9d-80fc-97f5-f37d75efcfa9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Collection</strong>: reemplaza a la tabla relacional, pero es más flexible porque no exige un esquema fijo.</li></ul><ul id="36192e76-6b9d-8057-95a0-d56b52b32827" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Document</strong>: reemplaza a la fila/tupla. Se almacena en formato BSON (similar a JSON).</li></ul><ul id="36192e76-6b9d-803b-acb4-d91af110dd27" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Field</strong>: reemplaza a la columna, aunque en MongoDB distintos documentos pueden tener diferentes campos.</li></ul><h3 id="36192e76-6b9d-805e-bd06-e8b84fc15357" class="" dir="auto">Ejemplo comparativo</h3><h3 id="36192e76-6b9d-80a1-9fbb-c475979522fa" class="" dir="auto">Relacional</h3><p id="36192e76-6b9d-8012-816a-c14032e6dd9f" class="" dir="auto">Tabla <code>users</code></p><table id="36192e76-6b9d-80b7-8b3e-dcd6ee4bec91" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36192e76-6b9d-806c-8236-c8f01e4e40f2" dir="ltr"><th id="fq\]" class="simple-table-header-color simple-table-header">id</th><th id="Ud}u" class="simple-table-header-color simple-table-header">name</th><th id="&lt;qa\" class="simple-table-header-color simple-table-header">age</th></tr></thead><tbody><tr id="36192e76-6b9d-80f3-a29a-e752bebb03de" dir="ltr"><td id="fq\]" class="">1</td><td id="Ud}u" class="">Ana</td><td id="&lt;qa\" class="">22</td></tr></tbody></table><h3 id="36192e76-6b9d-8023-b1d4-c438c00e8a8f" class="" dir="auto">MongoDB</h3><p id="36192e76-6b9d-8071-a6e3-c0b2cebdf4b1" class="" dir="auto">Colección <code>users</code></p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="36192e76-6b9d-805d-8f59-f9cf879a5992" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;:1,
+  &quot;name&quot;:&quot;Ana&quot;,
+  &quot;age&quot;:22
+}</code></pre><p id="36192e76-6b9d-80b8-95a2-e0e1f3d3a9cb" class="" dir="auto">En este ejemplo:</p><ul id="36192e76-6b9d-800b-9f5f-d4c7b1c0288a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La colección <code>users</code> equivale a la tabla.</li></ul><ul id="36192e76-6b9d-80b5-8466-c643fb9e5d28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El documento JSON equivale a la fila.</li></ul><ul id="36192e76-6b9d-80ef-b20f-e01dea7c0e6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>name</code> y <code>age</code> son campos equivalentes a columnas.</li></ul></div></details><p id="36292e76-6b9d-8015-bfae-e9295e46442d" class="" dir="auto">
+</p><details id="36292e76-6b9d-801a-aec8-cf80c28116d9" open="" class="toggle" dir="auto"><summary>2. ¿Existen claves foraneas en MongoDB? ¿Que diferencias existen con las bases de datos de tipo relacional?</summary><div class="indented"><p id="36292e76-6b9d-80b7-8d69-c7f25663cefc" class="" dir="auto">En MongoDB no existen claves foráneas (<em>foreign keys</em>) de manera nativa como en las bases de datos relacionales.</p><p id="36292e76-6b9d-802f-9028-ec503b1f868f" class="" dir="auto">En un RDBMS, una clave foránea permite:</p><ul id="36292e76-6b9d-8069-8db4-fe9f8a992a31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relacionar tablas.</li></ul><ul id="36292e76-6b9d-807e-824e-ca66724417db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Garantizar integridad referencial.</li></ul><ul id="36292e76-6b9d-801c-990d-c344ca40b28c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evitar referencias inválidas automáticamente.</li></ul><p id="36292e76-6b9d-8028-8365-c8b9c28a7b69" class="" dir="auto">Por ejemplo, en SQL:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" integrity="sha512-sijCOJblSCXYYmXdwvqV0tak8QJW5iy2yLB1wAbbLc3OOIueqymizRFWUS/mwKctnzPKpNdPJV3aK1zlDMJmXQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36292e76-6b9d-80d4-8a49-d936184a5bd2" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">CREATE TABLE purchase (
+    id INT PRIMARY KEY,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);</code></pre><p id="36292e76-6b9d-8080-b400-f18c434f594b" class="" dir="auto">La base de datos controla que <code>user_id</code> exista realmente en la tabla <code>users</code>.</p><hr id="36292e76-6b9d-8074-82ac-fb3575ae3bdd" dir="auto"/><h2 id="36292e76-6b9d-8042-acbb-c88bf6b4ddfc" class="" dir="auto">¿Cómo se manejan las relaciones en MongoDB?</h2><p id="36292e76-6b9d-80e8-bc83-db4bc879fb91" class="" dir="auto">MongoDB utiliza principalmente dos estrategias:</p><h3 id="36292e76-6b9d-80a2-8ea6-e0d920f3d2e1" class="" dir="auto">1. Embedding (documentos embebidos)</h3><p id="36292e76-6b9d-803b-a1bf-f5ed92c2f497" class="" dir="auto">Se guarda la información relacionada dentro del mismo documento.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" integrity="sha512-QXFMVAusM85vUYDaNgcYeU3rzSlc+bTV4JvkfJhjxSHlQEo+ig53BtnGkvFTiNJh8D+wv6uWAQ2vJaVmxe8d3w==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36292e76-6b9d-80aa-84f4-c0b2fe47d2d1" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 1,
+  &quot;user&quot;: &quot;Juan&quot;,
+  &quot;items&quot;: [
+    { &quot;product&quot;: &quot;Mate&quot;, &quot;quantity&quot;: 2 },
+    { &quot;product&quot;: &quot;Remera&quot;, &quot;quantity&quot;: 1 }
+  ]
+}</code></pre><p id="36292e76-6b9d-80a6-aa0d-ee1123bc1e25" class="" dir="auto">No hay claves foráneas porque toda la información relevante está dentro del documento.</p><hr id="36292e76-6b9d-80df-8f1f-cd270a12bdff" dir="auto"/><h3 id="36292e76-6b9d-80f0-88e8-c0594df5f9ec" class="" dir="auto">2. Referencing (referencias manuales)</h3><p id="36292e76-6b9d-8059-a99a-dce4d548fdb9" class="" dir="auto">Se almacena el identificador de otro documento.</p><pre id="36292e76-6b9d-8037-96aa-c42ccc659df2" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 10,
+  &quot;userId&quot;: 1,
+  &quot;total&quot;: 5000
+}</code></pre><p id="36292e76-6b9d-8066-b680-e4ff6b83d5ab" class="" dir="auto">Aquí <code>userId</code> “apunta” a otro documento de usuarios, pero MongoDB:</p><ul id="36292e76-6b9d-80b2-b2e4-e6c9c17b8465" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no verifica automáticamente que exista,</li></ul><ul id="36292e76-6b9d-800b-aad8-dd2dcef45d94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no impide borrar el usuario referenciado,</li></ul><ul id="36292e76-6b9d-801a-8422-dae2cbb352ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no mantiene integridad referencial automáticamente.</li></ul><p id="36292e76-6b9d-8092-9489-fc606d5cdb08" class="" dir="auto">Toda esa lógica debe manejarla la aplicación.</p><hr id="36292e76-6b9d-807b-a5ec-ce85ca035e93" dir="auto"/><h2 id="36292e76-6b9d-80d4-83b3-cf562970e24b" class="" dir="auto">Diferencias principales con bases relacionales</h2><table id="36292e76-6b9d-802b-b54c-c5a05b9efd2f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36292e76-6b9d-8094-90d3-d9b8bc30942d" dir="ltr"><th id="t&gt;YK" class="simple-table-header-color simple-table-header">Bases Relacionales</th><th id="nRCk" class="simple-table-header-color simple-table-header">MongoDB</th></tr></thead><tbody><tr id="36292e76-6b9d-8019-9359-c773e370b5f3" dir="ltr"><td id="t&gt;YK" class="">Existen claves foráneas reales</td><td id="nRCk" class="">No existen nativamente</td></tr><tr id="36292e76-6b9d-8037-bf75-ef2a78e9eb09" dir="ltr"><td id="t&gt;YK" class="">La BD garantiza integridad referencial</td><td id="nRCk" class="">La aplicación debe controlarla</td></tr><tr id="36292e76-6b9d-8006-a0a5-f75c163f14c6" dir="ltr"><td id="t&gt;YK" class="">Relaciones mediante JOINs</td><td id="nRCk" class="">Se usan documentos embebidos o referencias</td></tr><tr id="36292e76-6b9d-80a8-a2d2-ea7202219884" dir="ltr"><td id="t&gt;YK" class="">Modelo normalizado</td><td id="nRCk" class="">Modelo más desnormalizado</td></tr><tr id="36292e76-6b9d-8032-9833-f7ca9d12fe8f" dir="ltr"><td id="t&gt;YK" class="">Esquema rígido</td><td id="nRCk" class="">Esquema flexible</td></tr></tbody></table><hr id="36292e76-6b9d-8073-98ed-e7e824417f7c" dir="auto"/><h2 id="36292e76-6b9d-80d3-960a-c077ffaea102" class="" dir="auto">Ventajas y desventajas</h2><h3 id="36292e76-6b9d-80f2-9a48-d73bf67a394b" class="" dir="auto">Ventajas de MongoDB</h3><ul id="36292e76-6b9d-8065-b6ef-ff5e7d58e8ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mayor flexibilidad.</li></ul><ul id="36292e76-6b9d-80c9-b8d5-ed0675352cb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor rendimiento en lecturas cuando se usa embedding.</li></ul><ul id="36292e76-6b9d-80a7-a511-c61e5ada5150" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor necesidad de JOINs complejos.</li></ul><h3 id="36292e76-6b9d-80f2-9f9a-fb66f6c9e5ec" class="" dir="auto">Desventajas</h3><ul id="36292e76-6b9d-80ae-8973-c924d94d24ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No hay integridad referencial automática.</li></ul><ul id="36292e76-6b9d-8026-a695-e7800a8cfd6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede haber datos duplicados.</li></ul><ul id="36292e76-6b9d-80a1-a247-f1d4a6549e81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La consistencia entre documentos depende de la aplicación.</li></ul></div></details><p id="36292e76-6b9d-8019-8899-f7b849458ffd" class="" dir="auto">
+</p><details id="36292e76-6b9d-806e-8972-c924c4ca167f" open="" class="toggle" dir="auto"><summary>3. Para acelerar las consultas, MongoDB tiene soporte para indices. ¿Que tipos de indices soporta?</summary><div class="indented"><p id="36292e76-6b9d-80d1-9658-d48c086e4dad" class="" dir="auto">MongoDB soporta distintos tipos de índices para optimizar búsquedas, ordenamientos y consultas sobre documentos.</p><p id="36292e76-6b9d-801b-909e-d1af6c8100f0" class="" dir="auto">Los principales tipos de índices son:</p><table id="36292e76-6b9d-8012-b591-cd1002d45d80" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36292e76-6b9d-80ec-9e51-faa5539d3fd0" dir="ltr"><th id="bN=N" class="simple-table-header-color simple-table-header">Tipo de índice</th><th id="wWop" class="simple-table-header-color simple-table-header">Descripción</th></tr></thead><tbody><tr id="36292e76-6b9d-805c-8ba1-ff8d984dcae7" dir="ltr"><td id="bN=N" class="">Single Field Index</td><td id="wWop" class="">Índice sobre un único campo. Es el más común.</td></tr><tr id="36292e76-6b9d-8012-bc67-d93bbf7c96a2" dir="ltr"><td id="bN=N" class="">Compound Index</td><td id="wWop" class="">Índice sobre varios campos combinados.</td></tr><tr id="36292e76-6b9d-808f-a288-c8a9379138f8" dir="ltr"><td id="bN=N" class="">Multikey Index</td><td id="wWop" class="">Índice sobre campos que contienen arrays.</td></tr><tr id="36292e76-6b9d-80db-a116-df03b2f39354" dir="ltr"><td id="bN=N" class="">Text Index</td><td id="wWop" class="">Permite búsquedas de texto completo (<em>full-text search</em>).</td></tr><tr id="36292e76-6b9d-8064-9bc5-fb80330d93e3" dir="ltr"><td id="bN=N" class="">Geospatial Index</td><td id="wWop" class="">Optimiza consultas geográficas y coordenadas.</td></tr><tr id="36292e76-6b9d-80f6-810c-ddd2aba8f744" dir="ltr"><td id="bN=N" class="">Hashed Index</td><td id="wWop" class="">Guarda hashes de valores; útil para <em>sharding</em>.</td></tr><tr id="36292e76-6b9d-8081-9608-e089279db3e9" dir="ltr"><td id="bN=N" class="">TTL Index</td><td id="wWop" class="">Elimina documentos automáticamente después de un tiempo.</td></tr><tr id="36292e76-6b9d-8041-9d20-f993800fb4a5" dir="ltr"><td id="bN=N" class="">Unique Index</td><td id="wWop" class="">Impide valores duplicados en un campo.</td></tr><tr id="36292e76-6b9d-80b0-b963-dad0ae7f6629" dir="ltr"><td id="bN=N" class="">Sparse Index</td><td id="wWop" class="">Indexa solo documentos que poseen el campo.</td></tr><tr id="36292e76-6b9d-80ac-bd81-f1aad69ace26" dir="ltr"><td id="bN=N" class="">Wildcard Index</td><td id="wWop" class="">Indexa campos dinámicos o desconocidos.</td></tr></tbody></table><hr id="36292e76-6b9d-8045-9388-e8689e032b53" dir="auto"/><h2 id="36292e76-6b9d-80f7-9a9c-c410b42f430c" class="" dir="auto">Ejemplos</h2><h3 id="36292e76-6b9d-80ab-8b32-d6c2e4d2cc85" class="" dir="auto">1. Índice simple</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36292e76-6b9d-804a-a3b8-ca48fad5c51d" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.users.createIndex({ email: 1 })</code></pre><p id="36292e76-6b9d-80bf-a6cf-f70abdf11793" class="" dir="auto">Optimiza búsquedas por <code>email</code>.</p><hr id="36292e76-6b9d-8025-84d3-c7812722f1e5" dir="auto"/><h3 id="36292e76-6b9d-80a3-9530-d7f6487d060d" class="" dir="auto">2. Índice compuesto</h3><pre id="36292e76-6b9d-80dd-9136-f81a8d593236" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.purchases.createIndex({ userId: 1, date: -1 })</code></pre><p id="36292e76-6b9d-8081-9e4d-e3ba51413f00" class="" dir="auto">Optimiza consultas que filtran por usuario y ordenan por fecha.</p><hr id="36292e76-6b9d-80ce-a00b-daea453eeddf" dir="auto"/><h3 id="36292e76-6b9d-8050-9562-c1d7e995701f" class="" dir="auto">3. Índice único</h3><pre id="36292e76-6b9d-8076-a2a5-eb92e10e5cb7" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.users.createIndex({ username: 1 }, { unique: true })</code></pre><p id="36292e76-6b9d-80b6-920c-f71ed1c2c4c4" class="" dir="auto">Evita usernames repetidos.</p><hr id="36292e76-6b9d-8064-bb61-d5e61346d7d8" dir="auto"/><h3 id="36292e76-6b9d-807f-a64c-ef4dd1556054" class="" dir="auto">4. Índice de texto</h3><pre id="36292e76-6b9d-80af-9359-e5d48390d671" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.reviews.createIndex({ comment: &quot;text&quot; })</code></pre><p id="36292e76-6b9d-80e3-a54b-e6bae1dde298" class="" dir="auto">Permite búsquedas tipo:</p><pre id="36292e76-6b9d-8066-bb0c-cf177dcd7fce" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.reviews.find({ $text: { $search: &quot;excelente tour&quot; } })</code></pre><hr id="36292e76-6b9d-8096-81fa-c3511633ec4b" dir="auto"/><h3 id="36292e76-6b9d-80da-82b4-dcf70b241ae4" class="" dir="auto">5. TTL Index</h3><pre id="36292e76-6b9d-80d3-a90d-e72ad8cadbe3" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.sessions.createIndex(
+  { createdAt: 1 },
+  { expireAfterSeconds: 3600 }
+)</code></pre><p id="36292e76-6b9d-8075-8c26-c28c1a25fdac" class="" dir="auto">El documento se elimina automáticamente después de 1 hora.</p><hr id="36292e76-6b9d-80b8-b05c-e2ba1d2e5521" dir="auto"/><h2 id="36292e76-6b9d-8029-8fb4-e14cd4e7efdb" class="" dir="auto">Observaciones importantes</h2><ul id="36292e76-6b9d-801f-8422-d42930b24e42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MongoDB crea automáticamente un índice sobre <code>_id</code>.</li></ul><ul id="36292e76-6b9d-804b-b4cc-e5ec54b9d1a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los índices aceleran lecturas pero pueden hacer más lentas las inserciones y actualizaciones, porque deben mantenerse actualizados.</li></ul><ul id="36292e76-6b9d-804d-825c-cc11ed018e43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Elegir buenos índices es clave para el rendimiento de aplicaciones grandes.</li></ul></div></details><p id="36292e76-6b9d-80d9-a043-c53fa8a17c4e" class="" dir="auto">
+</p><details id="36292e76-6b9d-8045-9dbb-d2cce5481e94" open="" class="toggle" dir="auto"><summary>4. En MongoDB existen dos tipos de vistas. Explicar brevemente cuales son y que diferencias existen entre ellas. Ademas, mencionar algunos casos donde podria utilizarlas.</summary><div class="indented"><p id="36292e76-6b9d-8092-8299-c17ff9b286ad" class="" dir="auto">En MongoDB existen dos tipos principales de vistas (<em>views</em>):</p><ol type="1" id="36292e76-6b9d-80be-825e-db71f6f68372" class="numbered-list" start="1" dir="auto"><li><strong>Vistas estándar (Standard Views)</strong></li></ol><ol type="1" id="36292e76-6b9d-8080-a7a9-f18af103ba6c" class="numbered-list" start="2" dir="auto"><li><strong>Vistas materializadas (Materialized Views)</strong></li></ol><hr id="36292e76-6b9d-80f5-b85c-dafcbe55854b" dir="auto"/><h1 id="36292e76-6b9d-80ba-a4e5-ff056b104c50" class="" dir="auto">1. Vistas estándar</h1><p id="36292e76-6b9d-8005-8c4b-f3ecc242f39c" class="" dir="auto">Son vistas virtuales construidas a partir de una consulta o pipeline de agregación sobre otras colecciones.</p><p id="36292e76-6b9d-8004-8069-ee1049dff342" class="" dir="auto">No almacenan datos físicamente: cada vez que se consultan, MongoDB ejecuta nuevamente la consulta sobre los datos originales.</p><h2 id="36292e76-6b9d-8004-accc-d0f477c01bc4" class="" dir="auto">Características</h2><ul id="36292e76-6b9d-80fe-aedc-dea13a818f14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No ocupan almacenamiento extra significativo.</li></ul><ul id="36292e76-6b9d-80aa-855a-c90426c3eea1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Siempre muestran datos actualizados.</li></ul><ul id="36292e76-6b9d-80ea-8def-e61e26157027" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Son de solo lectura.</li></ul><ul id="36292e76-6b9d-8000-8d4e-d3715cef71cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se definen usando pipelines de agregación.</li></ul><h2 id="36292e76-6b9d-8011-9a52-f3eb201fbc66" class="" dir="auto">Ejemplo</h2><pre id="36292e76-6b9d-8089-a878-dcee79692024" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.createView(
+  &quot;topRoutes&quot;,
+  &quot;routes&quot;,
+  [
+    { $match: { rating: { $gte: 4 } } }
+  ]
+)</code></pre><p id="36292e76-6b9d-80d1-981e-eea343faae92" class="" dir="auto">La vista <code>topRoutes</code> mostrará únicamente rutas con rating alto.</p><hr id="36292e76-6b9d-80ba-a5b4-e70aee7a7307" dir="auto"/><h2 id="36292e76-6b9d-8057-9867-ce1ba26df15f" class="" dir="auto">Casos de uso</h2><ul id="36292e76-6b9d-8090-a26d-e562e9698010" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simplificar consultas complejas.</li></ul><ul id="36292e76-6b9d-80d1-acbd-d37e37179bd9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ocultar campos sensibles.</li></ul><ul id="36292e76-6b9d-8088-b33c-e2a7b78aeab6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Crear “consultas reutilizables”.</li></ul><ul id="36292e76-6b9d-8043-b661-cedcbdb1abc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Generar vistas específicas para reportes.</li></ul><p id="36292e76-6b9d-80e6-b269-e95c60ee356e" class="" dir="auto">Ejemplo:</p><ul id="36292e76-6b9d-8054-b2b4-f91cef747581" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Una vista con compras del último mes.</li></ul><ul id="36292e76-6b9d-8069-9a04-e5d10f11af57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Una vista solo con usuarios activos.</li></ul><hr id="36292e76-6b9d-8051-a381-cc8a4e89b503" dir="auto"/><h1 id="36292e76-6b9d-80be-a3f7-fc48cf1a09c6" class="" dir="auto">2. Vistas materializadas</h1><p id="36292e76-6b9d-8051-b7fe-fb3f2ec41580" class="" dir="auto">A diferencia de las vistas estándar, sí almacenan físicamente el resultado de una consulta.</p><p id="36292e76-6b9d-8010-8d60-d831e9830514" class="" dir="auto">MongoDB no las mantiene automáticamente actualizadas; normalmente se generan usando:</p><ul id="36292e76-6b9d-800b-9caf-e48a194beda7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pipelines de agregación,</li></ul><ul id="36292e76-6b9d-808e-84d7-c381728465d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>$out</code>,</li></ul><ul id="36292e76-6b9d-8052-8b45-f631c15f91b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>$merge</code>.</li></ul><h2 id="36292e76-6b9d-8018-bbc3-d13b477974e2" class="" dir="auto">Características</h2><ul id="36292e76-6b9d-80a4-a892-cfba8c32b09f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor rendimiento en consultas complejas.</li></ul><ul id="36292e76-6b9d-80b9-b90d-eedba018a04b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Consumen almacenamiento adicional.</li></ul><ul id="36292e76-6b9d-8061-8d68-c5c85bb3c49e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los datos pueden quedar desactualizados.</li></ul><ul id="36292e76-6b9d-80db-9d3b-ccee4e9f8bbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requieren regeneración o actualización periódica.</li></ul><h2 id="36292e76-6b9d-80a5-8213-f890de3450c9" class="" dir="auto">Ejemplo conceptual</h2><pre id="36292e76-6b9d-8080-bc5b-d4a483b830af" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.purchases.aggregate([
+  { $group: { _id: &quot;$userId&quot;, total: { $sum: &quot;$amount&quot; } } },
+  { $out: &quot;purchaseSummary&quot; }
+])</code></pre><p id="36292e76-6b9d-8028-aa85-cd3b0078c58c" class="" dir="auto">Aquí <code>purchaseSummary</code> funciona como una vista materializada.</p><hr id="36292e76-6b9d-8066-82c7-c6cf749bc36a" dir="auto"/><h2 id="36292e76-6b9d-80d7-81e9-c9f57c2966e8" class="" dir="auto">Casos de uso</h2><ul id="36292e76-6b9d-8009-9f6b-d7bdf11c9ccd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reportes pesados.</li></ul><ul id="36292e76-6b9d-8025-88cc-f211c23c491b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Estadísticas precalculadas.</li></ul><ul id="36292e76-6b9d-80ad-9dec-ca62041ae927" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dashboards.</li></ul><ul id="36292e76-6b9d-8081-824e-e7f6771571d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Datos agregados consultados frecuentemente.</li></ul><p id="36292e76-6b9d-8019-b20f-fce849fea46e" class="" dir="auto">Ejemplos:</p><ul id="36292e76-6b9d-8065-b787-cb6feba32ebd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Total de ventas por mes.</li></ul><ul id="36292e76-6b9d-80f1-a478-f0ba8bd9faf1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ranking de tours más vendidos.</li></ul><ul id="36292e76-6b9d-80f3-9b33-cc2c8684e77f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Promedio de ratings por ruta.</li></ul><hr id="36292e76-6b9d-8026-946a-f2f5998d75ad" dir="auto"/><h1 id="36292e76-6b9d-8043-8994-d7af2662e022" class="" dir="auto">Diferencias principales</h1><table id="36292e76-6b9d-8032-a54a-e981aceb0a2d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36292e76-6b9d-80af-a72c-d1eea61fa3c9" dir="ltr"><th id="~ZbS" class="simple-table-header-color simple-table-header">Vistas estándar</th><th id="yQXr" class="simple-table-header-color simple-table-header">Vistas materializadas</th></tr></thead><tbody><tr id="36292e76-6b9d-80e2-8b1c-f0b92f34f798" dir="ltr"><td id="~ZbS" class="">Virtuales</td><td id="yQXr" class="">Persisten datos físicamente</td></tr><tr id="36292e76-6b9d-805c-815a-d6c175d0734c" dir="ltr"><td id="~ZbS" class="">Siempre actualizadas</td><td id="yQXr" class="">Pueden quedar desactualizadas</td></tr><tr id="36292e76-6b9d-802e-87d9-f54a474f8a28" dir="ltr"><td id="~ZbS" class="">No ocupan mucho espacio</td><td id="yQXr" class="">Consumen almacenamiento</td></tr><tr id="36292e76-6b9d-80ad-ac76-c7df09c3e3fa" dir="ltr"><td id="~ZbS" class="">Más lentas en consultas complejas</td><td id="yQXr" class="">Más rápidas para lectura</td></tr><tr id="36292e76-6b9d-80e9-9976-d343fdfb98de" dir="ltr"><td id="~ZbS" class="">Solo lectura</td><td id="yQXr" class="">Se regeneran periódicamente</td></tr></tbody></table><p id="36292e76-6b9d-80cf-b152-dec4367a3006" class="" dir="auto">En resumen:</p><ul id="36292e76-6b9d-80c9-b48b-e8cd9a197fbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Las vistas estándar priorizan consistencia y simplicidad.</li></ul><ul id="36292e76-6b9d-805d-ad6b-cbee41de4b44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Las materializadas priorizan rendimiento.</li></ul></div></details><p id="36392e76-6b9d-802c-ba74-c2b420edfeb1" class="" dir="auto">
+</p><details id="36392e76-6b9d-804e-8641-c63c02f123f4" open="" class="toggle" dir="auto"><summary>5. Los documentos de una coleccion pueden diferir en la cantidad y tipos de campos. ¿Existen algunas formas de validar los elementos a insertar en una coleccion para evitar esta disparidad?</summary><div class="indented"><p id="36392e76-6b9d-805e-bd18-e36acc108f87" class="" dir="auto">Sí. En MongoDB, aunque las colecciones son flexibles y los documentos pueden tener distintos campos, existen mecanismos de validación para controlar la estructura y evitar inconsistencias.</p><p id="36392e76-6b9d-80aa-a350-e2549c1ef832" class="" dir="auto">MongoDB permite definir reglas de validación sobre las colecciones usando principalmente:</p><ul id="36392e76-6b9d-8017-89e4-daabbc3038df" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>JSON Schema Validation</strong></li></ul><ul id="36392e76-6b9d-803b-9810-fad726b6a152" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Expresiones de validación (</strong><code><strong>validator</strong></code><strong>)</strong></li></ul><hr id="36392e76-6b9d-80bc-a042-e7c921baeb6f" dir="auto"/><h1 id="36392e76-6b9d-80bf-968a-c5aa463b4751" class="" dir="auto">1. Validación con JSON Schema</h1><p id="36392e76-6b9d-80be-943e-fb50281ad878" class="" dir="auto">Es la forma más utilizada y recomendada.</p><p id="36392e76-6b9d-802f-984a-e0d33f28b1c8" class="" dir="auto">Permite definir:</p><ul id="36392e76-6b9d-807c-91f8-fecec3c7bad8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">campos obligatorios,</li></ul><ul id="36392e76-6b9d-80cb-85d6-f3b00b3a57b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tipos de datos,</li></ul><ul id="36392e76-6b9d-80e7-a697-f8200b8be7e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">longitudes,</li></ul><ul id="36392e76-6b9d-80dc-ae63-fef901577fee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rangos,</li></ul><ul id="36392e76-6b9d-80e4-8219-f3dabda5c68d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">formatos permitidos.</li></ul><h2 id="36392e76-6b9d-8031-bb04-e8ea88023727" class="" dir="auto">Ejemplo</h2><pre id="36392e76-6b9d-80a8-816c-cbd5ee2df1b5" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.createCollection(&quot;users&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;name&quot;, &quot;email&quot;, &quot;age&quot;],
+      properties: {
+        name: {
+          bsonType: &quot;string&quot;
+        },
+        email: {
+          bsonType: &quot;string&quot;
+        },
+        age: {
+          bsonType: &quot;int&quot;,
+          minimum: 18
+        }
+      }
+    }
+  }
+})</code></pre><p id="36392e76-6b9d-8054-832a-ce84fff3df85" class="" dir="auto">Con esta validación:</p><ul id="36392e76-6b9d-8026-b8b6-c33f52e73e9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>name</code>, <code>email</code> y <code>age</code> son obligatorios,</li></ul><ul id="36392e76-6b9d-80db-ad85-d2493ccf61fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>age</code> debe ser entero,</li></ul><ul id="36392e76-6b9d-8060-b2a9-e373b03195a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>age</code> debe ser ≥ 18.</li></ul><hr id="36392e76-6b9d-800c-ba23-c8da86e8d988" dir="auto"/><h1 id="36392e76-6b9d-80d8-8f5a-db620816c079" class="" dir="auto">2. Validaciones mediante expresiones</h1><p id="36392e76-6b9d-80bd-837f-fde3a8d3ef8f" class="" dir="auto">También pueden usarse operadores de consulta dentro de <code>validator</code>.</p><h2 id="36392e76-6b9d-8030-9b5c-f63b3082bb35" class="" dir="auto">Ejemplo</h2><pre id="36392e76-6b9d-809d-9914-cf3a8e5b4119" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.createCollection(&quot;products&quot;, {
+  validator: {
+    price: { $gt: 0 }
+  }
+})</code></pre><p id="36392e76-6b9d-809e-b3bb-cd5b4c1ddf37" class="" dir="auto">Esto obliga a que <code>price</code> sea mayor que 0.</p><hr id="36392e76-6b9d-80f0-bd87-fe7a578ac19d" dir="auto"/><h1 id="36392e76-6b9d-8065-bef7-c2a75879c16b" class="" dir="auto">Modos de validación</h1><p id="36392e76-6b9d-800e-bbec-f0f617c68723" class="" dir="auto">MongoDB permite configurar cómo actuar ante documentos inválidos:</p><table id="36392e76-6b9d-80cc-832d-c6989793c71f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36392e76-6b9d-808d-9466-c90019e097c9" dir="ltr"><th id="Ia:B" class="simple-table-header-color simple-table-header">Opción</th><th id="?sCc" class="simple-table-header-color simple-table-header">Comportamiento</th></tr></thead><tbody><tr id="36392e76-6b9d-80fa-bd5d-daceaddb336f" dir="ltr"><td id="Ia:B" class=""><code>strict</code></td><td id="?sCc" class="">Rechaza documentos inválidos</td></tr><tr id="36392e76-6b9d-80dd-9518-c87cfb24846a" dir="ltr"><td id="Ia:B" class=""><code>moderate</code></td><td id="?sCc" class="">Valida solo documentos nuevos o modificados</td></tr><tr id="36392e76-6b9d-8063-ae20-d6a77a78941a" dir="ltr"><td id="Ia:B" class=""><code>warn</code></td><td id="?sCc" class="">Permite insertar pero genera advertencias</td></tr></tbody></table><hr id="36392e76-6b9d-80b8-a5d9-fa7bdadfc95f" dir="auto"/><h1 id="36392e76-6b9d-802f-a163-f495d8cd03b8" class="" dir="auto">Ventajas</h1><ul id="36392e76-6b9d-805c-8d4f-e8dfd4c5a3a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduce inconsistencias.</li></ul><ul id="36392e76-6b9d-807c-bcb2-da21525cc8c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejora calidad de datos.</li></ul><ul id="36392e76-6b9d-80b0-8793-e8797fc4afc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acerca MongoDB a un esquema controlado.</li></ul><ul id="36392e76-6b9d-80cc-b430-ed1f5187c925" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evita errores en la aplicación.</li></ul><hr id="36392e76-6b9d-80d0-afe9-c5d0379327a7" dir="auto"/><h1 id="36392e76-6b9d-8045-b43d-ce2d89487d58" class="" dir="auto">Diferencia con bases relacionales</h1><p id="36392e76-6b9d-8094-8e49-f9dbfe9f5748" class="" dir="auto">En un RDBMS el esquema es rígido por definición:</p><ul id="36392e76-6b9d-802d-8a35-ecd11f6f5752" class="bulleted-list" dir="auto"><li style="list-style-type:disc">todas las filas tienen las mismas columnas y tipos.</li></ul><p id="36392e76-6b9d-8041-a452-dc776073103a" class="" dir="auto">En MongoDB:</p><ul id="36392e76-6b9d-8039-b648-c82877df27a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el esquema es flexible,</li></ul><ul id="36392e76-6b9d-80cb-b50a-d786f4a4233e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pero puede imponerse validación opcional para controlar la estructura cuando se necesita.</li></ul></div></details><p id="36392e76-6b9d-8065-9b75-f8d49fa824b9" class="" dir="auto">
+</p><details id="36392e76-6b9d-8034-ac47-e2d258fad764" open="" class="toggle" dir="auto"><summary>6. MongoDB tiene soporte para transacciones, pero no es igual que el de los RDBMS.<br/>¿Cual es el alcance de una transaccion en MongoDB?</summary><div class="indented"><p id="36392e76-6b9d-8076-9db7-ea12aae14616" class="" dir="auto">En MongoDB las transacciones existen, pero su funcionamiento y alcance son distintos al de los sistemas relacionales tradicionales.</p><h2 id="36392e76-6b9d-806d-905c-f4512a7176de" class="" dir="auto">Alcance de una transacción en MongoDB</h2><p id="36392e76-6b9d-808b-b96e-e7933f080557" class="" dir="auto">Originalmente MongoDB solo garantizaba atomicidad a nivel de un único documento.</p><p id="36392e76-6b9d-80d1-aff2-d27eae086860" class="" dir="auto">Es decir:</p><ul id="36392e76-6b9d-8060-a019-e4d597f077eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una operación sobre un documento era atómica,</li></ul><ul id="36392e76-6b9d-80b0-b4de-cd301cd0c2c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pero no sobre múltiples documentos o colecciones.</li></ul><p id="36392e76-6b9d-8069-8587-f7fdc0051b36" class="" dir="auto">Desde MongoDB 4.0 y 4.2 se incorporó soporte para transacciones multi-documento.</p><p id="36392e76-6b9d-80f7-b270-c9640d8f129f" class="" dir="auto">Actualmente una transacción puede abarcar:</p><ul id="36392e76-6b9d-8006-9b4c-c807afee7ed2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">múltiples documentos,</li></ul><ul id="36392e76-6b9d-8098-8098-f82d446bc9de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">múltiples colecciones,</li></ul><ul id="36392e76-6b9d-8096-9010-d798d38b95ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">e incluso múltiples bases de datos dentro del mismo cluster.</li></ul><hr id="36392e76-6b9d-80c8-a933-d23bf0903509" dir="auto"/><h1 id="36392e76-6b9d-80af-92d2-cef476341ce9" class="" dir="auto">Características principales</h1><h2 id="36392e76-6b9d-80a0-a674-ef8398e4ebe9" class="" dir="auto">Atomicidad</h2><p id="36392e76-6b9d-808e-810f-c0202161ac20" class="" dir="auto">Todas las operaciones de la transacción:</p><ul id="36392e76-6b9d-8088-8317-d8ad8dd7f492" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se confirman juntas (<code>commit</code>),</li></ul><ul id="36392e76-6b9d-8027-8ab4-f25520b66842" class="bulleted-list" dir="auto"><li style="list-style-type:disc">o se deshacen juntas (<code>rollback</code>).</li></ul><hr id="36392e76-6b9d-8077-8b58-cc2df689a832" dir="auto"/><h2 id="36392e76-6b9d-80e1-b9a4-cc00537781af" class="" dir="auto">Aislamiento</h2><p id="36392e76-6b9d-807f-88a4-e41a0c51bde3" class="" dir="auto">Los cambios no son visibles para otros clientes hasta confirmar la transacción.</p><hr id="36392e76-6b9d-803b-a1ed-d7bb75e96bbd" dir="auto"/><h2 id="36392e76-6b9d-80d5-aa4a-d1b10a7f6227" class="" dir="auto">Uso de sesiones</h2><p id="36392e76-6b9d-8074-917a-f33a76f6f59e" class="" dir="auto">Las transacciones se ejecutan dentro de una sesión (<code>session</code>).</p><p id="36392e76-6b9d-8079-9683-d8eeec5e10b2" class="" dir="auto">Ejemplo conceptual:</p><pre id="36392e76-6b9d-805f-815c-f19c5b6003cb" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">const session = db.getMongo().startSession();
+
+session.startTransaction();
+
+try {
+    accounts.updateOne(...);
+    transfers.insertOne(...);
+
+    session.commitTransaction();
+} catch (e) {
+    session.abortTransaction();
+}</code></pre><hr id="36392e76-6b9d-80f1-97cb-c081b84a0d73" dir="auto"/><h1 id="36392e76-6b9d-8082-8722-dc82f2b2b9aa" class="" dir="auto">Diferencias con RDBMS</h1><table id="36392e76-6b9d-8047-924f-efe01f9014a1" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36392e76-6b9d-80b7-85c4-de8ab3df6500" dir="ltr"><th id="Y{Jc" class="simple-table-header-color simple-table-header">RDBMS</th><th id="HyGR" class="simple-table-header-color simple-table-header">MongoDB</th></tr></thead><tbody><tr id="36392e76-6b9d-801c-b968-f100ce18f1c6" dir="ltr"><td id="Y{Jc" class="">Las transacciones son centrales</td><td id="HyGR" class="">Se usan solo cuando son necesarias</td></tr><tr id="36392e76-6b9d-80fc-8ff1-c32f396896d6" dir="ltr"><td id="Y{Jc" class="">Modelo altamente normalizado</td><td id="HyGR" class="">Modelo más desnormalizado</td></tr><tr id="36392e76-6b9d-80bb-975c-f68c8abd59c7" dir="ltr"><td id="Y{Jc" class="">JOINs y FK frecuentes</td><td id="HyGR" class="">Se busca minimizar relaciones complejas</td></tr><tr id="36392e76-6b9d-8088-890f-e02e04b695fc" dir="ltr"><td id="Y{Jc" class="">Transacciones muy comunes</td><td id="HyGR" class="">Se intenta resolver con documentos atómicos</td></tr></tbody></table><hr id="36392e76-6b9d-800a-926b-f1256394cc09" dir="auto"/><h1 id="36392e76-6b9d-8049-b570-d4416a371b71" class="" dir="auto">Filosofía de MongoDB</h1><p id="36392e76-6b9d-802f-8f99-e9429764c7d9" class="" dir="auto">MongoDB está diseñado para que muchas operaciones puedan resolverse dentro de un único documento embebido, evitando la necesidad de transacciones complejas.</p><p id="36392e76-6b9d-80f5-859c-d56d9f76509e" class="" dir="auto">Por eso:</p><ul id="36392e76-6b9d-8026-b0d4-d4cf3a091114" class="bulleted-list" dir="auto"><li style="list-style-type:disc">las transacciones existen,</li></ul><ul id="36392e76-6b9d-805a-8bd6-c0555f0d427e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pero suelen tener mayor costo,</li></ul><ul id="36392e76-6b9d-803e-8f76-c1401824ac1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y se recomienda usarlas solo cuando realmente se necesitan.</li></ul><hr id="36392e76-6b9d-8048-b597-e41dc6985267" dir="auto"/><h1 id="36392e76-6b9d-804d-bfa3-d7a4c764a971" class="" dir="auto">Ejemplo típico de uso</h1><p id="36392e76-6b9d-80c5-aadb-d8afb3f72576" class="" dir="auto">Una transacción podría utilizarse para:</p><ul id="36392e76-6b9d-8027-b9da-f07358310279" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registrar una compra,</li></ul><ul id="36392e76-6b9d-8084-aba1-c0bc2feb210a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">descontar stock,</li></ul><ul id="36392e76-6b9d-80ed-9c02-e2c567828acf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">generar un pago,</li></ul><p id="36392e76-6b9d-806f-8c38-c283d427b8c1" class="" dir="auto">asegurando que todas las operaciones se realicen juntas o ninguna.</p></div></details><p id="36392e76-6b9d-80d2-82b8-e077d9490506" class="" dir="auto">
+</p><details id="36392e76-6b9d-80d1-92fd-daa0500e7404" open="" class="toggle" dir="auto"><summary>7. Las relaciones entre documentos en MongoDB pueden establecerse mediante documentos embebidos o referencias. Investigar como se implementa cada una y analizar las ventajas y desventajas de cada una, comparandola con la forma estandar de establecer relaciones en una base de datos relacional.</summary><div class="indented"><p id="36392e76-6b9d-8079-8fc7-fa12a4732651" class="" dir="auto">En MongoDB las relaciones entre datos pueden modelarse principalmente de dos maneras:</p><ol type="1" id="36392e76-6b9d-8039-bb69-ddc83cf9b787" class="numbered-list" start="1" dir="auto"><li><strong>Documentos embebidos (embedding)</strong></li></ol><ol type="1" id="36392e76-6b9d-80a9-bb05-e8040686dcbc" class="numbered-list" start="2" dir="auto"><li><strong>Referencias (referencing)</strong></li></ol><p id="36392e76-6b9d-809f-9e85-c14d2d063939" class="" dir="auto">A diferencia de los RDBMS, MongoDB no utiliza claves foráneas reales ni JOINs tradicionales como mecanismo principal de relación.</p><hr id="36392e76-6b9d-8024-895d-c58b249878c9" dir="auto"/><h1 id="36392e76-6b9d-8044-a00f-c610d1175ace" class="" dir="auto">1. Documentos embebidos (Embedding)</h1><p id="36392e76-6b9d-8073-89dd-fff62a1cc25e" class="" dir="auto">Consiste en almacenar documentos relacionados dentro de otro documento.</p><h2 id="36392e76-6b9d-80b3-b74c-d6e3d7ee44a1" class="" dir="auto">Ejemplo</h2><pre id="36392e76-6b9d-8025-a7f6-dcc68a8ce76b" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 1,
+  &quot;customer&quot;: &quot;Juan&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;product&quot;: &quot;Mate&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;product&quot;: &quot;Remera&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</code></pre><p id="36392e76-6b9d-80ae-a4c3-e0b2cb407140" class="" dir="auto">Aquí los <code>items</code> están embebidos dentro de la compra.</p><hr id="36392e76-6b9d-804c-9609-e67c9bb32e6a" dir="auto"/><h2 id="36392e76-6b9d-801d-bedd-c12e6838433b" class="" dir="auto">Ventajas</h2><h3 id="36392e76-6b9d-80b8-babc-dc43a213e73f" class="" dir="auto">Mejor rendimiento de lectura</h3><p id="36392e76-6b9d-80a5-85d6-f39f990b3a20" class="" dir="auto">Toda la información está en un único documento.</p><h3 id="36392e76-6b9d-809e-8d41-d091515f37f5" class="" dir="auto">Menos consultas</h3><p id="36392e76-6b9d-8060-b36a-c361307e0d90" class="" dir="auto">No hace falta buscar datos en otras colecciones.</p><h3 id="36392e76-6b9d-807a-b918-fabbe9e8984b" class="" dir="auto">Atomicidad natural</h3><p id="36392e76-6b9d-805a-9171-c5308c454fe0" class="" dir="auto">MongoDB garantiza atomicidad a nivel documento.</p><h3 id="36392e76-6b9d-8041-aa64-fca1cc816501" class="" dir="auto">Modelo más simple</h3><p id="36392e76-6b9d-80cc-a628-da108a2493b1" class="" dir="auto">La información relacionada queda agrupada.</p><hr id="36392e76-6b9d-8081-be90-cfa23031a1b3" dir="auto"/><h2 id="36392e76-6b9d-8038-b8e5-f1714969797b" class="" dir="auto">Desventajas</h2><h3 id="36392e76-6b9d-804c-b1a5-eae15b6e899f" class="" dir="auto">Duplicación de datos</h3><p id="36392e76-6b9d-80ff-a55c-d053a54c81c2" class="" dir="auto">Puede repetirse información muchas veces.</p><h3 id="36392e76-6b9d-80c5-bc9c-da4bc549eed7" class="" dir="auto">Documentos muy grandes</h3><p id="36392e76-6b9d-80a2-9be1-c9d76fa5ec63" class="" dir="auto">MongoDB tiene límite de 16 MB por documento.</p><h3 id="36392e76-6b9d-8022-a1d9-fedfffb40c05" class="" dir="auto">Difícil actualización masiva</h3><p id="36392e76-6b9d-80ac-a4d3-c352ec7f2a02" class="" dir="auto">Si cambia un dato repetido, debe actualizarse en muchos documentos.</p><h3 id="36392e76-6b9d-80b9-84b7-d5ee2f21b049" class="" dir="auto">Menor flexibilidad</h3><p id="36392e76-6b9d-80a1-a6db-f7043fa1a411" class="" dir="auto">No es ideal para relaciones muy complejas o compartidas.</p><hr id="36392e76-6b9d-8060-933a-ce3b1f762ee1" dir="auto"/><h1 id="36392e76-6b9d-80b7-a96e-d7b722314849" class="" dir="auto">2. Referencias (Referencing)</h1><p id="36392e76-6b9d-8082-8c6e-c0566e300d1f" class="" dir="auto">Se almacena el identificador de otro documento.</p><h2 id="36392e76-6b9d-8037-9f1e-f7756be5f367" class="" dir="auto">Ejemplo</h2><p id="36392e76-6b9d-803f-809e-da9269c53139" class="" dir="auto">Colección <code>users</code></p><pre id="36392e76-6b9d-8087-a959-c9e0b070a507" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 1,
+  &quot;name&quot;: &quot;Juan&quot;
+}</code></pre><p id="36392e76-6b9d-80f9-b5fa-cb51c64f3a05" class="" dir="auto">Colección <code>purchases</code></p><pre id="36392e76-6b9d-80a2-a2e6-d05b094a314a" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 100,
+  &quot;userId&quot;: 1,
+  &quot;total&quot;: 5000
+}</code></pre><p id="36392e76-6b9d-80d5-a629-d9c58e9bf3cd" class="" dir="auto">Aquí <code>userId</code> referencia al usuario.</p><hr id="36392e76-6b9d-80f2-8ff8-d8885184a081" dir="auto"/><h2 id="36392e76-6b9d-8019-ac0a-cef44a595a2f" class="" dir="auto">Ventajas</h2><h3 id="36392e76-6b9d-8057-9788-ee3a32ddf421" class="" dir="auto">Menor duplicación</h3><p id="36392e76-6b9d-80bb-90d4-ec5b51ef00ba" class="" dir="auto">La información existe en un solo lugar.</p><h3 id="36392e76-6b9d-8090-aad2-dbd6aa11ef5e" class="" dir="auto">Mayor normalización</h3><p id="36392e76-6b9d-80e7-ae8b-f1bb3bc616f2" class="" dir="auto">Se parece más al modelo relacional.</p><h3 id="36392e76-6b9d-803a-beea-ca889d3ff4a1" class="" dir="auto">Mejor para relaciones complejas</h3><p id="36392e76-6b9d-8084-a9b4-e44fe89d3595" class="" dir="auto">Especialmente muchos-a-muchos.</p><h3 id="36392e76-6b9d-80af-9d67-c8b781f1f488" class="" dir="auto">Datos compartidos</h3><p id="36392e76-6b9d-8078-a372-f35052ee52d1" class="" dir="auto">Varios documentos pueden referenciar el mismo objeto.</p><hr id="36392e76-6b9d-80d8-894e-de80bdf7a6b2" dir="auto"/><h2 id="36392e76-6b9d-8035-ba99-c47e9780fda6" class="" dir="auto">Desventajas</h2><h3 id="36392e76-6b9d-8028-96a0-c24f5981add5" class="" dir="auto">Más consultas</h3><p id="36392e76-6b9d-8004-b5a9-e7123e994d2b" class="" dir="auto">Hay que buscar documentos relacionados.</p><h3 id="36392e76-6b9d-80d0-a60a-e16feeb0f6c6" class="" dir="auto">Mayor complejidad</h3><p id="36392e76-6b9d-80ba-98bb-f3cd4540a804" class="" dir="auto">La aplicación debe resolver relaciones.</p><h3 id="36392e76-6b9d-806a-8c2b-d5224c694671" class="" dir="auto">Sin integridad referencial automática</h3><p id="36392e76-6b9d-808c-bc6a-dd151237cd49" class="" dir="auto">MongoDB no controla claves foráneas.</p><h3 id="36392e76-6b9d-80d5-a5f2-f66e659c96ac" class="" dir="auto">Menor rendimiento en algunas lecturas</h3><p id="36392e76-6b9d-8075-9b3d-f924006e73ed" class="" dir="auto">Puede requerir agregaciones o múltiples consultas.</p><hr id="36392e76-6b9d-8055-9623-d946527d7cbd" dir="auto"/><h1 id="36392e76-6b9d-80a6-ba6c-eba745d16890" class="" dir="auto">Comparación con bases relacionales</h1><table id="36392e76-6b9d-808d-83ea-e7dfde486b29" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36392e76-6b9d-806b-aa5a-ca0acfd85236" dir="ltr"><th id="PSgn" class="simple-table-header-color simple-table-header">Bases Relacionales</th><th id="~uQn" class="simple-table-header-color simple-table-header">MongoDB Embedding</th><th id="HOSN" class="simple-table-header-color simple-table-header">MongoDB Referencing</th></tr></thead><tbody><tr id="36392e76-6b9d-80eb-b23e-ff7577004840" dir="ltr"><td id="PSgn" class="">Relaciones mediante FK</td><td id="~uQn" class="">Datos dentro del documento</td><td id="HOSN" class="">Referencias manuales</td></tr><tr id="36392e76-6b9d-8086-a86d-e761baa4d532" dir="ltr"><td id="PSgn" class="">JOINs automáticos</td><td id="~uQn" class="">No requiere JOINs</td><td id="HOSN" class="">Puede requerir <code>$lookup</code></td></tr><tr id="36392e76-6b9d-80d3-b664-e896212ff318" dir="ltr"><td id="PSgn" class="">Modelo normalizado</td><td id="~uQn" class="">Más desnormalizado</td><td id="HOSN" class="">Más cercano al relacional</td></tr><tr id="36392e76-6b9d-800f-8974-d918d21e5cbd" dir="ltr"><td id="PSgn" class="">Integridad referencial automática</td><td id="~uQn" class="">No aplica</td><td id="HOSN" class="">No automática</td></tr><tr id="36392e76-6b9d-8042-bb90-d84d186b7d60" dir="ltr"><td id="PSgn" class="">Optimizado para relaciones complejas</td><td id="~uQn" class="">Mejor para datos agrupados</td><td id="HOSN" class="">Mejor para relaciones compartidas</td></tr></tbody></table><hr id="36392e76-6b9d-8035-a9ab-c8a7365d07d9" dir="auto"/><h1 id="36392e76-6b9d-80f7-b048-c72e0bbdd2b3" class="" dir="auto">¿Cuándo usar cada estrategia?</h1><h2 id="36392e76-6b9d-80e1-acd4-c244f9f95eb2" class="" dir="auto">Embedding</h2><p id="36392e76-6b9d-80b9-b962-f97a6426027e" class="" dir="auto">Conviene cuando:</p><ul id="36392e76-6b9d-8047-a1c0-dbde14401268" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los datos se consultan juntos,</li></ul><ul id="36392e76-6b9d-80a8-879a-f3354ec6bdb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la relación es “parte de”,</li></ul><ul id="36392e76-6b9d-80d9-b646-d1285a90e49a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hay pocos elementos relacionados,</li></ul><ul id="36392e76-6b9d-8064-bf83-e953b9bb9e27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">las actualizaciones son poco frecuentes.</li></ul><p id="36392e76-6b9d-802e-88b3-d3f8f1b9bfed" class="" dir="auto">Ejemplo:</p><ul id="36392e76-6b9d-80d5-98a1-f37c738ddd80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purchase → ItemService</li></ul><ul id="36392e76-6b9d-80f6-94c5-ed8edfa4964c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Route → Stops</li></ul><hr id="36392e76-6b9d-805c-9fbb-f2530cce3414" dir="auto"/><h2 id="36392e76-6b9d-80db-8d61-dbfff53fc6e6" class="" dir="auto">Referencing</h2><p id="36392e76-6b9d-80ef-9f22-e23ad9708fcc" class="" dir="auto">Conviene cuando:</p><ul id="36392e76-6b9d-800f-a064-c460faa1301a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los datos se reutilizan,</li></ul><ul id="36392e76-6b9d-8026-82aa-de87b18b33b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">existen relaciones muchos-a-muchos,</li></ul><ul id="36392e76-6b9d-80c0-ae81-e74fcdd9899c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los documentos crecerían demasiado,</li></ul><ul id="36392e76-6b9d-80e2-a8eb-e8cc0197feba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los datos cambian frecuentemente.</li></ul><p id="36392e76-6b9d-80b9-8ecf-f186b0506ade" class="" dir="auto">Ejemplo:</p><ul id="36392e76-6b9d-80e4-81a9-ccff6955d52c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Route ↔ DriverUser</li></ul><ul id="36392e76-6b9d-808a-b2ae-d78ae7fda4d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Purchase → User</li></ul><hr id="36392e76-6b9d-8009-9430-e12ede983b14" dir="auto"/><h1 id="36392e76-6b9d-801c-8234-f949ecd694b7" class="" dir="auto">Diferencia conceptual importante</h1><p id="36392e76-6b9d-8063-8d4f-e6fce07737c9" class="" dir="auto">En los RDBMS:</p><ul id="36392e76-6b9d-8016-95fe-e8b718465843" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el foco está en la normalización y relaciones entre tablas.</li></ul><p id="36392e76-6b9d-8020-a8e4-deb0d51ec271" class="" dir="auto">En MongoDB:</p><ul id="36392e76-6b9d-80c7-b729-ce9c251aa076" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el diseño se orienta principalmente según cómo se consulta la información.</li></ul></div></details><p id="36392e76-6b9d-80c0-9814-ed593c3fbbaa" class="" dir="auto">
+</p><details id="36392e76-6b9d-8056-9c87-f57faf8f82bc" open="" class="toggle" dir="auto"><summary>8. Tomando como referencia el modelo de los trabajos practicos anteriores y suponiendo que este podria mapearse a una base de datos en MongoDB, proponer algunos casos donde la relacion seria conveniente mapearla como referencia y otros como documentos embebidos. Justificar la eleccion.</summary><div class="indented"><p id="36392e76-6b9d-806e-9922-f912b99aa334" class="" dir="auto">Tomando el modelo del TP de turismo (Route, Purchase, User, Review, Service, etc.), en MongoDB algunas relaciones convendría modelarlas como <strong>documentos embebidos</strong> y otras como <strong>referencias</strong>, dependiendo principalmente de:</p><ul id="36392e76-6b9d-807f-8928-cc8348d6e60b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">frecuencia de acceso conjunto,</li></ul><ul id="36392e76-6b9d-805d-9150-eed6021b7ddc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tamaño de los datos,</li></ul><ul id="36392e76-6b9d-8079-b27e-ee0b74ffef4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reutilización,</li></ul><ul id="36392e76-6b9d-80a1-a61a-dea755c85887" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cardinalidad,</li></ul><ul id="36392e76-6b9d-80e1-885d-c4a19880fb9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">frecuencia de actualización.</li></ul><hr id="36392e76-6b9d-8016-ab00-e6ba9a088c27" dir="auto"/><h1 id="36392e76-6b9d-80f6-a2b2-fd0c6f40ff29" class="" dir="auto">Casos convenientes para documentos embebidos</h1><h2 id="36392e76-6b9d-80f5-90e6-f63ca991658e" class="" dir="auto">1. Route → Stops</h2><h3 id="36392e76-6b9d-80df-9dc0-c9313ee8a104" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-806b-b9f7-d75b3b2a3eef" class="" dir="auto">Embebidos dentro del documento <code>Route</code>.</p><pre id="36392e76-6b9d-80db-a01a-e049ec5e0b3f" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 1,
+  &quot;name&quot;: &quot;Tour del Delta&quot;,
+  &quot;stops&quot;: [
+    { &quot;name&quot;: &quot;San Isidro&quot; },
+    { &quot;name&quot;: &quot;Tigre&quot; },
+    { &quot;name&quot;: &quot;Obelisco&quot; }
+  ]
+}</code></pre><hr id="36392e76-6b9d-802e-94cf-f868419fa7ba" dir="auto"/><h3 id="36392e76-6b9d-8015-b6e5-cb031b1d174a" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-805d-abeb-e090374523e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Las paradas pertenecen exclusivamente a una ruta.</li></ul><ul id="36392e76-6b9d-80b3-a10f-dcb13f1a2210" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Normalmente se consultan junto con la ruta.</li></ul><ul id="36392e76-6b9d-806f-a0ee-cd100ebcbf6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cantidad limitada de stops.</li></ul><ul id="36392e76-6b9d-806b-8a05-dfdfd95cbaae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No tiene sentido reutilizar un stop entre muchas rutas.</li></ul><ul id="36392e76-6b9d-80bb-acee-e366bd4de665" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite obtener toda la información en una sola lectura.</li></ul><hr id="36392e76-6b9d-8096-9718-f2018fac1d78" dir="auto"/><h2 id="36392e76-6b9d-80ed-a13c-ffb31666c77e" class="" dir="auto">2. Purchase → ItemService</h2><h3 id="36392e76-6b9d-80e3-b42d-e3d4e1633648" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-8004-af36-c1f41686a3a0" class="" dir="auto">Embebidos dentro de <code>Purchase</code>.</p><pre id="36392e76-6b9d-8032-bf55-e7fe6df111f8" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 100,
+  &quot;routeId&quot;: 1,
+  &quot;items&quot;: [
+    {
+      &quot;serviceName&quot;: &quot;Foto&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;price&quot;: 1500
+    }
+  ]
+}</code></pre><hr id="36392e76-6b9d-80eb-9a3b-f055180d147c" dir="auto"/><h3 id="36392e76-6b9d-8064-8ed3-ebf76367eef1" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-804d-9159-edee7e208dad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los ítems forman parte de la compra.</li></ul><ul id="36392e76-6b9d-8030-8b34-e27d0e36f4e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Siempre se consultan junto con la compra.</li></ul><ul id="36392e76-6b9d-804a-b22b-d795d809011c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relación de composición fuerte.</li></ul><ul id="36392e76-6b9d-801f-af87-ef187f89f4cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aprovecha atomicidad a nivel documento.</li></ul><ul id="36392e76-6b9d-80e1-a308-e6dd2f894825" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evita múltiples consultas.</li></ul><hr id="36392e76-6b9d-80f9-9db7-ce777da0114c" dir="auto"/><h2 id="36392e76-6b9d-8027-9f05-d7298362eee4" class="" dir="auto">3. Purchase → Review</h2><h3 id="36392e76-6b9d-8093-9ffd-c848fe0a54aa" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-806d-9c73-c198c7f18979" class="" dir="auto">Embebida dentro de <code>Purchase</code>.</p><pre id="36392e76-6b9d-80af-ae80-cddf66377b1b" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 100,
+  &quot;review&quot;: {
+    &quot;rating&quot;: 5,
+    &quot;comment&quot;: &quot;Excelente recorrido&quot;
+  }
+}</code></pre><hr id="36392e76-6b9d-800a-b9c5-e16ae9614043" dir="auto"/><h3 id="36392e76-6b9d-8054-85a7-e4f088781963" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-8047-9b4b-dddb85c4bb4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La review depende directamente de la compra.</li></ul><ul id="36392e76-6b9d-805e-ba33-ce15e8e22c4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Solo existe una review por purchase.</li></ul><ul id="36392e76-6b9d-800e-b891-f2bfcab958b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se accede normalmente junto a la compra.</li></ul><ul id="36392e76-6b9d-8045-a463-ca3b39a257c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relación 1 a 1 muy simple.</li></ul><hr id="36392e76-6b9d-807a-8e97-d8d66c4f98b1" dir="auto"/><h1 id="36392e76-6b9d-806e-982a-c69068dc695d" class="" dir="auto">Casos convenientes para referencias</h1><h2 id="36392e76-6b9d-803b-a92f-df527d2ffdff" class="" dir="auto">4. Purchase → User</h2><h3 id="36392e76-6b9d-803f-acbc-d03b03c5702a" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-808c-b20f-d68f8c5f3a29" class="" dir="auto">Referencia mediante <code>userId</code>.</p><pre id="36392e76-6b9d-80e8-a1af-d55fe504cea4" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 100,
+  &quot;userId&quot;: 55
+}</code></pre><hr id="36392e76-6b9d-8048-8e51-d606415c75a6" dir="auto"/><h3 id="36392e76-6b9d-8098-8de0-fbdea8e9ac76" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-8036-b666-c6ba800aae1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un usuario puede tener muchas compras.</li></ul><ul id="36392e76-6b9d-80e7-88ae-fafb5890ef32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los datos del usuario cambian frecuentemente.</li></ul><ul id="36392e76-6b9d-801e-be82-d08e5e58208d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evita duplicar información personal.</li></ul><ul id="36392e76-6b9d-8064-87c8-d70ca80fd086" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El usuario se reutiliza en muchas relaciones.</li></ul><hr id="36392e76-6b9d-80ab-acad-eccd7081e726" dir="auto"/><h2 id="36392e76-6b9d-80ae-9d9e-e99d0d760152" class="" dir="auto">5. Route ↔ DriverUser</h2><h3 id="36392e76-6b9d-8048-9b54-c6b0056c1897" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-80f1-8ee9-d089de67db7d" class="" dir="auto">Referencias.</p><pre id="36392e76-6b9d-80d3-a8fc-c9221c0a1b7c" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 1,
+  &quot;driverIds&quot;: [10, 11]
+}</code></pre><hr id="36392e76-6b9d-80e6-82a9-e1cbd8d7149e" dir="auto"/><h3 id="36392e76-6b9d-80a5-bdd7-ca90739df4e7" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-80dd-9137-f7d5143f792e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relación muchos-a-muchos.</li></ul><ul id="36392e76-6b9d-8057-9b3e-c11b882da5f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un chofer puede participar en muchas rutas.</li></ul><ul id="36392e76-6b9d-804e-81b7-cbc191774ef7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los datos del chofer deben mantenerse centralizados.</li></ul><ul id="36392e76-6b9d-80de-9ffd-dec2853ec506" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Embebido generaría mucha duplicación.</li></ul><hr id="36392e76-6b9d-807a-ae97-fcc627d74b26" dir="auto"/><h2 id="36392e76-6b9d-8029-b696-d6040e0ab6b9" class="" dir="auto">6. Route ↔ TourGuideUser</h2><h3 id="36392e76-6b9d-80b9-9bb4-c28ce9d6e548" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-8028-b72e-d77aa0183dd7" class="" dir="auto">Referencias.</p><hr id="36392e76-6b9d-80e6-bb88-d8c0597b028f" dir="auto"/><h3 id="36392e76-6b9d-8046-b7be-cf3445358d01" class="" dir="auto">Justificación</h3><p id="36392e76-6b9d-8050-b851-d387802a8761" class="" dir="auto">Mismas razones que los choferes:</p><ul id="36392e76-6b9d-80dd-ae3c-f814c3d2d2cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reutilización,</li></ul><ul id="36392e76-6b9d-807e-8d3e-d55a9f659c99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">muchos-a-muchos,</li></ul><ul id="36392e76-6b9d-8043-a019-ddea1b2c7deb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">actualizaciones frecuentes,</li></ul><ul id="36392e76-6b9d-802e-8745-dddad25e11cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">evitar redundancia.</li></ul><hr id="36392e76-6b9d-800c-8de1-fb9c850461f5" dir="auto"/><h2 id="36392e76-6b9d-807a-aa16-daacf178d3c4" class="" dir="auto">7. Service → Supplier</h2><h3 id="36392e76-6b9d-8059-86d1-e4aed1075cba" class="" dir="auto">Propuesta</h3><p id="36392e76-6b9d-802f-8beb-ed0242eef246" class="" dir="auto">Referencia.</p><pre id="36392e76-6b9d-8000-afba-c20b71d97d24" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;_id&quot;: 20,
+  &quot;name&quot;: &quot;Foto artesanal&quot;,
+  &quot;supplierId&quot;: 3
+}</code></pre><hr id="36392e76-6b9d-80a1-9258-f00cd3a7f14b" dir="auto"/><h3 id="36392e76-6b9d-80d8-8bee-d9b25589ed60" class="" dir="auto">Justificación</h3><ul id="36392e76-6b9d-8048-9075-f581af4714b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un proveedor ofrece muchos servicios.</li></ul><ul id="36392e76-6b9d-80d1-bb0d-d745142bad06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La información del proveedor puede cambiar.</li></ul><ul id="36392e76-6b9d-80b1-ae71-dc3f4078fce6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evita duplicar razón social y habilitación.</li></ul><ul id="36392e76-6b9d-807e-8343-e055de89fd36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relación compartida.</li></ul><hr id="36392e76-6b9d-8051-9a82-d1bfc2800d65" dir="auto"/><h1 id="36392e76-6b9d-807d-a335-e47918a75ebb" class="" dir="auto">Resumen general</h1><table id="36392e76-6b9d-800d-b637-d3721ff0d400" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36392e76-6b9d-80c0-8c3c-f49035d4e0a3" dir="ltr"><th id="`zEv" class="simple-table-header-color simple-table-header">Relación</th><th id="{IJ]" class="simple-table-header-color simple-table-header">Estrategia recomendada</th><th id="WXFH" class="simple-table-header-color simple-table-header">Motivo</th></tr></thead><tbody><tr id="36392e76-6b9d-8032-af8d-ea54c3216f8e" dir="ltr"><td id="`zEv" class="">Route → Stops</td><td id="{IJ]" class="">Embedding</td><td id="WXFH" class="">Se consultan juntos y son parte de la ruta</td></tr><tr id="36392e76-6b9d-806b-88c4-e8336552b370" dir="ltr"><td id="`zEv" class="">Purchase → ItemService</td><td id="{IJ]" class="">Embedding</td><td id="WXFH" class="">Composición fuerte</td></tr><tr id="36392e76-6b9d-80fa-ae8e-dbf7227f8e10" dir="ltr"><td id="`zEv" class="">Purchase → Review</td><td id="{IJ]" class="">Embedding</td><td id="WXFH" class="">Relación 1:1 dependiente</td></tr><tr id="36392e76-6b9d-806a-9bdb-cc27e28f2d29" dir="ltr"><td id="`zEv" class="">Purchase → User</td><td id="{IJ]" class="">Referencia</td><td id="WXFH" class="">Usuario reutilizable</td></tr><tr id="36392e76-6b9d-80dd-b708-dde1c26d7b21" dir="ltr"><td id="`zEv" class="">Route ↔ DriverUser</td><td id="{IJ]" class="">Referencia</td><td id="WXFH" class="">Muchos-a-muchos</td></tr><tr id="36392e76-6b9d-80f0-b22e-fd6103b23362" dir="ltr"><td id="`zEv" class="">Route ↔ TourGuideUser</td><td id="{IJ]" class="">Referencia</td><td id="WXFH" class="">Muchos-a-muchos</td></tr><tr id="36392e76-6b9d-80d8-92fb-c562bc3b7e27" dir="ltr"><td id="`zEv" class="">Service → Supplier</td><td id="{IJ]" class="">Referencia</td><td id="WXFH" class="">Datos compartidos</td></tr></tbody></table><hr id="36392e76-6b9d-804c-a3c9-ff71f4b424d3" dir="auto"/><h1 id="36392e76-6b9d-8092-940d-e97a4faad649" class="" dir="auto">Comparación con RDBMS</h1><p id="36392e76-6b9d-80a2-b1d9-e3e4d6318544" class="" dir="auto">En una base relacional:</p><ul id="36392e76-6b9d-80c3-a86a-d6b966a14b61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">casi todas estas relaciones se modelarían con claves foráneas y tablas separadas.</li></ul><p id="36392e76-6b9d-80c9-a448-cb41ce46c820" class="" dir="auto">En MongoDB:</p><ul id="36392e76-6b9d-809a-ae78-e6e6c7fc32dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se prioriza cómo se consulta la información,</li></ul><ul id="36392e76-6b9d-80c1-9d2f-c03e8abf5d69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">buscando minimizar JOINs y accesos múltiples,</li></ul><ul id="36392e76-6b9d-80c9-95bd-fb1b271bbf3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aprovechando documentos embebidos cuando los datos “viajan juntos”.</li></ul></div></details><h2 id="36592e76-6b9d-809c-912e-cdee3c0af422" class="" dir="auto">2.1 Configuracion inicial e inserciones</h2><details id="37692e76-6b9d-8053-8da5-f51d9d06ad7a" open="" class="toggle" dir="auto"><summary>9_ Crear una nueva base de datos llamada &quot;tours&quot; y una coleccion llamada &quot;recorridos&quot;.</summary><div class="indented"><details id="37692e76-6b9d-8053-a511-c2f3b9a5dbcf" open="" class="toggle" dir="auto"><summary>Creacion de la base de datos</summary><div class="indented"><pre id="37692e76-6b9d-8076-8c04-ceb005c35baf" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">test&gt; use tours
+switched to db tours</code></pre></div></details><details id="37692e76-6b9d-807d-acb2-e24f86ec0d2d" open="" class="toggle" dir="auto"><summary>Creacion de la coleccion recorridos</summary><div class="indented"><pre id="37692e76-6b9d-80cd-988d-d24222748362" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">tours&gt; db.createCollection(&quot;recorridos&quot;)
+{ ok: 1 }</code></pre></div></details></div></details><p id="37692e76-6b9d-800a-a4ac-c1d5d8369eef" class="" dir="auto">
+</p><details id="37692e76-6b9d-80f2-b333-d6c8457b3d61" open="" class="toggle" dir="auto"><summary>10_ En la nueva coleccion, utilizando el comando correspondiente, insertar el siguiente documento:<br/><mark class="highlight-gray" data-notion-highlight="gray">{ &quot;nombre&quot;: &quot;City Tour&quot;, &quot;precio&quot;: 200, &quot;stops&quot;: [&quot;Diagonal Norte&quot;, &quot;Avenida<br/>de Mayo&quot;, &quot;Plaza del Congreso&quot;], &quot;totalKm&quot;: 5 }</mark></summary><div class="indented"><pre id="37692e76-6b9d-801d-bd5a-c999394498cb" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">db.recorridos.insertOne({
+   nombre: &quot;City Tour&quot;,
+   precio: 200,
+   stops: [
+      &quot;Diagonal Norte&quot;,
+      &quot;Avenida de Mayo&quot;,
+      &quot;Plaza del Congreso&quot;
+   ],
+   totalKm: 5
+})</code></pre></div></details><p id="37692e76-6b9d-8064-950d-f67ab4c25d33" class="" dir="auto">
+</p><details id="36592e76-6b9d-8064-ad66-d619902006c4" open="" class="toggle" dir="auto"><summary>11. Recuperar la informacion insertada usando db.recorridos.find() (puede agregarse .pretty() al final para ver los datos indentados). ¿Que diferencia se observa entre el documento insertado y el documento recuperado?</summary><div class="indented"><p id="36592e76-6b9d-80da-83a7-fcc2769438a7" class="" dir="auto">La diferencia principal entre el documento insertado y el recuperado es que MongoDB agrega automáticamente el campo: _id</p><p id="36592e76-6b9d-80eb-b6c6-fe8ee7552da9" class="" dir="auto">Ese campo:</p><ul id="36592e76-6b9d-805b-836f-de82f35f5dcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">es un identificador único del documento,</li></ul><ul id="36592e76-6b9d-8070-87c0-d1a5b372a7d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se crea automáticamente si no lo especificamos,</li></ul><ul id="36592e76-6b9d-80a1-83b3-ce8be045764d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y su valor suele ser un <code>ObjectId</code>.</li></ul><p id="36592e76-6b9d-8077-915c-db0789217859" class="" dir="auto">Además, con <code>.pretty()</code> la salida aparece indentada y más legible.</p></div></details><p id="36592e76-6b9d-803b-87eb-c8bd1e9def7f" class="" dir="auto">
+</p><details id="36592e76-6b9d-806b-bf5c-c8e4d5362422" open="" class="toggle" dir="auto"><summary>12. Agregar a la coleccion, utilizando un solo comando, los documentos especificados en el archivo &quot;material_adicional_1.json&quot; adjunto a esta practica.</summary><div class="indented"><p id="36592e76-6b9d-8010-8ee9-f055ca8d7cfc" class="" dir="auto">db.recorridos.insertMany([<br/>{<br/>&quot;nombre&quot;: &quot;Historical Adventure&quot;,<br/>&quot;precio&quot;: 30000,<br/>&quot;stops&quot;: [<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Plaza del Congreso&quot;,<br/>&quot;Río de la Plata&quot;,<br/>&quot;Teatro Colón&quot;,<br/>&quot;Av 9 de Julio&quot;,<br/>&quot;Plaza Italia&quot;<br/>],<br/>&quot;totalKm&quot;: 10<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Architectural Expedition&quot;,<br/>&quot;precio&quot;: 50000,<br/>&quot;stops&quot;: [<br/>&quot;Usina del Arte&quot;,<br/>&quot;Puerto Madero&quot;,<br/>&quot;Museo Nacional de Bellas Artes&quot;,<br/>&quot;Museo Moderno&quot;,<br/>&quot;Museo de Arte Latinoamericano&quot;,<br/>&quot;Teatro Colón&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;Recoleta&quot;<br/>],<br/>&quot;totalKm&quot;: 12<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Delta Tour&quot;,<br/>&quot;precio&quot;: 80000,<br/>&quot;stops&quot;: [<br/>&quot;Río de la Plata&quot;,<br/>&quot;Bosques de Palermo&quot;,<br/>&quot;Delta&quot;<br/>],<br/>&quot;totalKm&quot;: 8<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Nature Escape&quot;,<br/>&quot;precio&quot;: 40000,<br/>&quot;stops&quot;: [<br/>&quot;Delta&quot;,<br/>&quot;Río de la Plata&quot;,<br/>&quot;Av 9 de Julio&quot;,<br/>&quot;Puerto Madero&quot;<br/>]<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Artistic Journey&quot;,<br/>&quot;precio&quot;: 60000,<br/>&quot;stops&quot;: [<br/>&quot;Museo Nacional de Bellas Artes&quot;,<br/>&quot;Teatro Colón&quot;,<br/>&quot;Usina del Arte&quot;,<br/>&quot;Planetario&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Belgrano - Barrio Chino&quot;,<br/>&quot;Av 9 de Julio&quot;<br/>],<br/>&quot;totalKm&quot;: 15<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Tango Experience&quot;,<br/>&quot;precio&quot;: 35000,<br/>&quot;stops&quot;: [<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Plaza del Congreso&quot;,<br/>&quot;Paseo de la Historieta&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Recoleta&quot;<br/>],<br/>&quot;totalKm&quot;: 10<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Gastronomic Delight&quot;,<br/>&quot;precio&quot;: 70000,<br/>&quot;stops&quot;: [<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Belgrano - Barrio Chino&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;Costanera Sur&quot;<br/>],<br/>&quot;totalKm&quot;: 9<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Urban Exploration&quot;,<br/>&quot;precio&quot;: 45000,<br/>&quot;stops&quot;: [<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Museo Moderno&quot;,<br/>&quot;Paseo de la Historieta&quot;,<br/>&quot;Usina del Arte&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Belgrano - Barrio Chino&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Costanera Sur&quot;,<br/>&quot;Plaza Italia&quot;<br/>],<br/>&quot;totalKm&quot;: 14<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Museum Tour&quot;,<br/>&quot;precio&quot;: 55000,<br/>&quot;stops&quot;: [<br/>&quot;Museo Nacional de Bellas Artes&quot;,<br/>&quot;Teatro Colón&quot;,<br/>&quot;Planetario&quot;,<br/>&quot;Bosques de Palermo&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Av 9 de Julio&quot;<br/>],<br/>&quot;totalKm&quot;: 13<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Historic Landmarks&quot;,<br/>&quot;precio&quot;: 25000,<br/>&quot;stops&quot;: [<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Plaza del Congreso&quot;,<br/>&quot;Usina del Arte&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Belgrano - Barrio Chino&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Costanera Sur&quot;,<br/>&quot;Plaza Italia&quot;<br/>],<br/>&quot;totalKm&quot;: 23<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Temporal Route&quot;,<br/>&quot;precio&quot;: 50000,<br/>&quot;stops&quot;:[<br/>&quot;Av 9 de Julio&quot;,<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Planetario&quot;<br/>],<br/>&quot;totalKm&quot;: 5<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;City Lights&quot;,<br/>&quot;precio&quot;: 50000,<br/>&quot;stops&quot;: [<br/>&quot;Avenida de Mayo&quot;,<br/>&quot;Paseo de la Historieta&quot;,<br/>&quot;Usina del Arte&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Costanera Sur&quot;,<br/>&quot;Plaza Italia&quot;,<br/>&quot;Museo de Arte Latinoamericano&quot;<br/>],<br/>&quot;totalKm&quot;: 10<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Cultural Odyssey&quot;,<br/>&quot;precio&quot;: 65000,<br/>&quot;stops&quot;: [<br/>&quot;Bosques de Palermo&quot;,<br/>&quot;San Telmo&quot;,<br/>&quot;La Boca - Caminito&quot;,<br/>&quot;Recoleta&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Av 9 de Julio&quot;,<br/>&quot;Plaza Italia&quot;<br/>],<br/>&quot;totalKm&quot;: 11<br/>},<br/>{<br/>&quot;nombre&quot;: &quot;Riverfront Ramble&quot;,<br/>&quot;precio&quot;: 35000,<br/>&quot;stops&quot;: [<br/>&quot;Río de la Plata&quot;,<br/>&quot;Bosques de Palermo&quot;,<br/>&quot;El Monumental (Estadio River Plate)&quot;,<br/>&quot;Costanera Sur&quot;<br/>],<br/>&quot;totalKm&quot;: 6<br/>}<br/>])</p></div></details><h2 id="36592e76-6b9d-80ec-be8b-c6abb7408650" class="" dir="auto">2.2 Operaciones de actualizacion y eliminacion<br/></h2><ol type="1" id="36592e76-6b9d-8076-aa22-e8662678a057" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li>Actualizar el recorrido &quot;Cultural Odyssey&quot; para que su total de kilometros sea 12.</li></ol><ol type="1" id="36592e76-6b9d-80d1-984d-dee97b8c9a98" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li>Actualizar el listado de stops del recorrido &quot;Delta Tour&quot; para agregar &quot;Tigre&quot;.</li></ol><ol type="1" id="36592e76-6b9d-80cc-9861-d6ac135d7f9e" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li>Aumentar un 10% el precio de todos los recorridos.</li></ol><ol type="1" id="36592e76-6b9d-80cc-b52b-fa01b1ba13a6" class="numbered-list numbered-list-digits-2" start="16" dir="auto"><li>Eliminar el recorrido con nombre &quot;Temporal Route&quot;.</li></ol><ol type="1" id="36592e76-6b9d-804e-9bf5-da7cff0b3e92" class="numbered-list numbered-list-digits-2" start="17" dir="auto"><li>Crear el array de etiquetas (tags) para la ruta &quot;Urban Exploration&quot; y agregar el elemento &quot;Gastronomia&quot; a dicho arreglo.</li></ol><details id="36592e76-6b9d-80bb-bc38-f77355ed9e70" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36592e76-6b9d-80b3-b31b-d65cf3a728b7" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">// 13. Actualizar Cultural Odyssey
+db.recorridos.updateOne(
+  { nombre: &quot;Cultural Odyssey&quot; },
+  { $set: { totalKm: 12 } }
+)
+
+// 14. Agregar &quot;Tigre&quot; a los stops de Delta Tour
+db.recorridos.updateOne(
+  { nombre: &quot;Delta Tour&quot; },
+  { $push: { stops: &quot;Tigre&quot; } }
+)
+
+// 15. Aumentar un 10% el precio de todos los recorridos
+db.recorridos.updateMany(
+  {},
+  { $mul: { precio: 1.10 } }
+)
+
+// 16. Eliminar Temporal Route
+db.recorridos.deleteOne(
+  { nombre: &quot;Temporal Route&quot; }
+)
+
+// 17. Crear el array tags y agregar &quot;Gastronomia&quot;
+db.recorridos.updateOne(
+  { nombre: &quot;Urban Exploration&quot; },
+  { $push: { tags: &quot;Gastronomia&quot; } }
+)</code></pre></div></details><h2 id="36592e76-6b9d-807b-bae1-f71a0aa198c7" class="" dir="auto">2.3 Consultas con find()</h2><p id="36592e76-6b9d-8025-ad1e-e32c5db54ee0" class="" dir="auto">Sobre la coleccion generada anteriormente, realizar las siguientes consultas utilizando la funcion find():</p><p id="36592e76-6b9d-80dc-9663-d524bc4ca49d" class="" dir="auto">18. Obtener la ruta con nombre &quot;Museum Tour&quot;.<br/>19. Las rutas con precio superior a $60.000.<br/>20. Las rutas con precio superior a $50.000 y con un total de kilometros mayor a 10.<br/>21. Las rutas que incluyan el stop &quot;San Telmo&quot;.<br/>22. Las rutas que incluyan el stop &quot;Recoleta&quot; y no el stop &quot;Plaza Italia&quot;.<br/>23. El nombre y el total de km (si es que posee) de las rutas que incluyan el stop &quot;Delta&quot; y tengan un precio menor a $50.000.<br/>24. Las rutas que incluyen tanto &quot;San Telmo&quot; como &quot;Recoleta&quot; y &quot;Avenida de Mayo&quot; entre sus stops.<br/>25. Solo el nombre de las rutas que dispongan de mas de 5 stops.<br/>26. Las rutas que no tengan definido el total de sus kilometros.<br/>27. Los nombres y el listado de stops de aquellas rutas que incluyen algun museo en sus recorridos.<br/>28. La cantidad total de elementos que posee la coleccion.</p><details id="36592e76-6b9d-80e2-b23d-e257e46e4056" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><pre id="36592e76-6b9d-80b8-a70f-f2fa2a20b828" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">// 18. Ruta con nombre &quot;Museum Tour&quot;
+db.recorridos.find({
+  nombre: &quot;Museum Tour&quot;
+})
+
+// 19. Rutas con precio superior a 60000
+db.recorridos.find({
+  precio: { $gt: 60000 }
+})
+
+// 20. Precio superior a 50000 y totalKm mayor a 10
+db.recorridos.find({
+  precio: { $gt: 50000 },
+  totalKm: { $gt: 10 }
+})
+
+// 21. Rutas que incluyan el stop &quot;San Telmo&quot;
+db.recorridos.find({
+  stops: &quot;San Telmo&quot;
+})
+
+// 22. Incluyen &quot;Recoleta&quot; y no &quot;Plaza Italia&quot;
+db.recorridos.find({
+  $and: [
+    { stops: &quot;Recoleta&quot; },
+    { stops: { $not: { $elemMatch: { $eq: &quot;Plaza Italia&quot; } } } }
+  ]
+})
+
+// 23. Nombre y totalKm de rutas con stop &quot;Delta&quot; y precio menor a 50000
+db.recorridos.find(
+  {
+    stops: &quot;Delta&quot;,
+    precio: { $lt: 50000 }
+  },
+  {
+    _id: 0,
+    nombre: 1,
+    totalKm: 1
+  }
+)
+
+// 24. Rutas que incluyan San Telmo, Recoleta y Avenida de Mayo
+db.recorridos.find({
+  stops: {
+    $all: [&quot;San Telmo&quot;, &quot;Recoleta&quot;, &quot;Avenida de Mayo&quot;]
+  }
+})
+
+// 25. Solo el nombre de rutas con más de 5 stops
+db.recorridos.find(
+  {
+    &quot;stops.5&quot;: { $exists: true }
+  },
+  {
+    _id: 0,
+    nombre: 1
+  }
+)
+
+// 26. Rutas sin totalKm definido
+db.recorridos.find({
+  totalKm: { $exists: false }
+})
+
+// 27. Nombre y stops de rutas que incluyen algún museo
+db.recorridos.find(
+  {
+    stops: /Museo/
+  },
+  {
+    _id: 0,
+    nombre: 1,
+    stops: 1
+  }
+)
+
+// 28. Cantidad total de documentos de la colección
+db.recorridos.countDocuments()</code></pre></div></details><h2 id="36592e76-6b9d-805e-9163-dda835ee72ca" class="" dir="auto">3.2 Consultas con Aggregation Framework</h2><p id="36592e76-6b9d-80d9-8234-f59559270624" class="" dir="auto">Utilizando Aggregation Framework, realizar las siguientes operaciones:<br/><br/>30. Obtener una muestra de 5 rutas aleatorias de la coleccion.<br/>31. Extender la consulta anterior para incluir en el resultado toda la informacion de cada una<br/>de las stops. Tener en cuenta que pueden ligarse por su codigo.<br/>32. Obtener la informacion de las rutas (incluyendo la de sus stops) que tengan un precio mayor o igual a $90.000.<br/>33. Obtener la informacion de las rutas que tengan 5 stops o mas.<br/>34. Obtener la informacion de las rutas que tengan incluido en su nombre el string &quot;111&quot;.<br/>35. Obtener solo las stops de la ruta con nombre &quot;Route100&quot;.<br/>36. Obtener la informacion del stop que mas apariciones tiene en rutas.<br/>37. Obtener las rutas con precio inferior a $15.000. Agregar a cada una una nueva propiedad que especifique la cantidad de stops que posee. Crear una nueva coleccion llamada &quot;rutas_economicas&quot; y almacenar estos elementos.<br/>38. Por cada stop existente en la coleccion, calcular el precio promedio de las rutas que la incluyen.</p><details id="36592e76-6b9d-80ba-9f2a-ed4504788e01" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><pre id="36592e76-6b9d-80f8-a30f-d6b725245bf6" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">// 30. Obtener 5 rutas aleatorias
+db.route.aggregate([
+  { $sample: { size: 5 } }
+])
+
+// 31. Obtener 5 rutas aleatorias incluyendo información de sus stops
+db.route.aggregate([
+  { $sample: { size: 5 } },
+  {
+    $lookup: {
+      from: &quot;stop&quot;,
+      localField: &quot;stops&quot;,
+      foreignField: &quot;code&quot;,
+      as: &quot;stopsInfo&quot;
+    }
+  }
+])
+
+// 32. Rutas con precio mayor o igual a 90000 incluyendo sus stops
+db.route.aggregate([
+  {
+    $match: {
+      price: { $gte: 90000 }
+    }
+  },
+  {
+    $lookup: {
+      from: &quot;stop&quot;,
+      localField: &quot;stops&quot;,
+      foreignField: &quot;code&quot;,
+      as: &quot;stopsInfo&quot;
+    }
+  }
+])
+
+// 33. Rutas que tengan 5 stops o más
+db.route.aggregate([
+  {
+    $match: {
+      &quot;stops.4&quot;: { $exists: true }
+    }
+  }
+])
+
+// 34. Rutas cuyo nombre incluya &quot;111&quot;
+db.route.aggregate([
+  {
+    $match: {
+      name: /111/
+    }
+  }
+])
+
+// 35. Obtener solo las stops de la ruta &quot;route100&quot;
+db.route.aggregate([
+  {
+    $match: {
+      name: &quot;route100&quot;
+    }
+  },
+  {
+    $lookup: {
+      from: &quot;stop&quot;,
+      localField: &quot;stops&quot;,
+      foreignField: &quot;code&quot;,
+      as: &quot;stopsInfo&quot;
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      stopsInfo: 1
+    }
+  }
+])
+
+// 36. Stop con más apariciones en rutas
+db.route.aggregate([
+  {
+    $unwind: &quot;$stops&quot;
+  },
+  {
+    $group: {
+      _id: &quot;$stops&quot;,
+      cantidad: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      cantidad: -1
+    }
+  },
+  {
+    $limit: 1
+  },
+  {
+    $lookup: {
+      from: &quot;stop&quot;,
+      localField: &quot;_id&quot;,
+      foreignField: &quot;code&quot;,
+      as: &quot;stopInfo&quot;
+    }
+  }
+])
+
+// 37. Crear colección rutas_economicas
+db.route.aggregate([
+  {
+    $match: {
+      price: { $lt: 15000 }
+    }
+  },
+  {
+    $addFields: {
+      cantidadStops: { $size: &quot;$stops&quot; }
+    }
+  },
+  {
+    $out: &quot;rutas_economicas&quot;
+  }
+])
+
+// 38. Precio promedio de rutas por stop
+db.route.aggregate([
+  {
+    $unwind: &quot;$stops&quot;
+  },
+  {
+    $group: {
+      _id: &quot;$stops&quot;,
+      precioPromedio: { $avg: &quot;$price&quot; }
+    }
+  },
+  {
+    $lookup: {
+      from: &quot;stop&quot;,
+      localField: &quot;_id&quot;,
+      foreignField: &quot;code&quot;,
+      as: &quot;stopInfo&quot;
+    }
+  }
+])</code></pre></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

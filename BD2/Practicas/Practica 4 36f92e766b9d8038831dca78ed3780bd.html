@@ -1,0 +1,931 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 4</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="36f92e76-6b9d-8038-831d-ca78ed3780bd" class="page sans"><header><h1 class="page-title" dir="auto">Practica 4</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="36f92e76-6b9d-8077-8197-cf58b2411bd0" class="" dir="auto">Sección 1 - Introducción a Redis</h3><p id="36f92e76-6b9d-804e-85e8-e5925ebe263f" class="" dir="auto"> Redis (Remote Dictionary Server) es una base de datos NoSQL en memoria, de tipo clave-valor, ampliamente utilizada como caché, broker de mensajes y motor de estructuras de datos en tiempo real. Responder las siguientes preguntas antes de comenzar con los ejercicios prácticos. </p><p id="36f92e76-6b9d-80bc-aef3-c31d190dc775" class="" dir="auto">1. ¿Qué tipo de base de datos es Redis? ¿En qué se diferencia de una base de datos relacional y de otras bases de datos NoSQL como MongoDB? </p><p id="36f92e76-6b9d-802c-8274-e274a73d142b" class="" dir="auto">2. ¿Dónde almacena los datos Redis? ¿Qué implicancias tiene esto en términos de velocidad y de persistencia? </p><p id="36f92e76-6b9d-80f7-81fa-e17194d0c9d2" class="" dir="auto">3. ¿Qué tipos de datos soporta Redis? Listar y describir brevemente cada uno. </p><p id="36f92e76-6b9d-803f-bb6f-f282383233af" class="" dir="auto">4. Enunciar las características principales de Redis. </p><p id="36f92e76-6b9d-8029-83db-ce9e05b8cc99" class="" dir="auto">5. Comparar Redis con los RDBMS: ¿en qué casos conviene usar Redis en lugar de una base de datos relacional y en cuáles no? </p><p id="36f92e76-6b9d-803f-941b-f8446afdec3b" class="" dir="auto">6. ¿Redis tiene soporte para transacciones? ¿Cómo funcionan? ¿Qué garantías ofrecen y qué limitaciones tienen respecto de las transacciones ACID? </p><p id="36f92e76-6b9d-8029-88a4-d728aa4e56da" class="" dir="auto">7. ¿Redis tiene persistencia? Describir los mecanismos disponibles (RDB y AOF) e indicar las diferencias entre ellos. </p><p id="36f92e76-6b9d-80a3-98cf-f7aa8b461f75" class="" dir="auto">8. ¿Cuáles son los principales casos de uso de Redis en aplicaciones reales?</p><details id="36f92e76-6b9d-80ee-9f08-e4804359c249" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h2 id="36f92e76-6b9d-8005-8021-d277382f3421" class="" dir="auto">1. ¿Qué tipo de base de datos es Redis? ¿En qué se diferencia de una base de datos relacional y de otras bases de datos NoSQL como MongoDB?</h2><p id="36f92e76-6b9d-8026-9add-fa2eeb29c70f" class="" dir="auto">Redis es una base de datos <strong>NoSQL de tipo clave-valor (key-value store)</strong>, orientada principalmente al almacenamiento en memoria.</p><h3 id="36f92e76-6b9d-807e-a2eb-c4a9c01db04f" class="" dir="auto">Diferencias con una base de datos relacional</h3><p id="36f92e76-6b9d-8043-88de-cb8f16d69e96" class="" dir="auto">Las bases de datos relacionales (como MySQL o PostgreSQL):</p><ul id="36f92e76-6b9d-8050-af44-e6f73a85ee85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Organizan la información en tablas con filas y columnas.</li></ul><ul id="36f92e76-6b9d-809d-a45b-d2021190ae4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Utilizan SQL y relaciones mediante claves foráneas.</li></ul><ul id="36f92e76-6b9d-80e7-b252-d7bff45bea01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Priorizan consistencia e integridad relacional.</li></ul><p id="36f92e76-6b9d-80a7-8308-f93b282a08ea" class="" dir="auto">Redis, en cambio:</p><ul id="36f92e76-6b9d-808b-a5ee-decbd11857a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Guarda datos como pares clave → valor.</li></ul><ul id="36f92e76-6b9d-80ad-9689-c23c9675541f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No utiliza joins ni modelo relacional tradicional.</li></ul><ul id="36f92e76-6b9d-8035-a621-cdebadd59c8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Está optimizado para velocidad y operaciones simples.</li></ul><ul id="36f92e76-6b9d-807a-a50d-d8aadd465afe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Maneja estructuras de datos directamente en memoria.</li></ul><h3 id="36f92e76-6b9d-8053-909b-d536c9d7de0f" class="" dir="auto">Diferencias con MongoDB</h3><p id="36f92e76-6b9d-80c8-9b71-e866ea3f1e31" class="" dir="auto">MongoDB es una base NoSQL orientada a documentos:</p><ul id="36f92e76-6b9d-80d3-bfa4-efecef781dad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Almacena documentos BSON/JSON complejos.</li></ul><ul id="36f92e76-6b9d-80b9-ac61-ec687915ce5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Está pensada para persistencia y consultas flexibles.</li></ul><ul id="36f92e76-6b9d-80a8-aa39-f5d85907ec99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Maneja colecciones y documentos jerárquicos.</li></ul><p id="36f92e76-6b9d-80b5-b513-c6fb8fdb6e57" class="" dir="auto">Redis:</p><ul id="36f92e76-6b9d-8025-a2ff-dd848fe25ae6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es más liviano y mucho más rápido.</li></ul><ul id="36f92e76-6b9d-80ae-b422-f71482f759dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Está orientado a acceso ultra rápido en memoria.</li></ul><ul id="36f92e76-6b9d-807b-b95f-d87d271ef4cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Suele usarse como caché, cola o almacenamiento temporal.</li></ul><ul id="36f92e76-6b9d-8087-9a0e-e92703e82e9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No está pensado para consultas complejas sobre documentos.</li></ul><hr id="36f92e76-6b9d-8035-bf49-e731897c8369" dir="auto"/><h2 id="36f92e76-6b9d-8053-8a3b-fcc5d5c9ee57" class="" dir="auto">2. ¿Dónde almacena los datos Redis? ¿Qué implicancias tiene esto en términos de velocidad y persistencia?</h2><p id="36f92e76-6b9d-80b1-b30a-c7e99f01e28c" class="" dir="auto">Redis almacena los datos principalmente en <strong>memoria RAM</strong>.</p><h3 id="36f92e76-6b9d-80ac-b53a-fad67ea214d9" class="" dir="auto">Implicancias</h3><h3 id="36f92e76-6b9d-8046-92bf-cbf7c2cfc34c" class="" dir="auto">Velocidad</h3><p id="36f92e76-6b9d-806d-90b5-fed92ac9252b" class="" dir="auto">Al trabajar en memoria:</p><ul id="36f92e76-6b9d-809b-9869-e05874055c31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El acceso a los datos es extremadamente rápido.</li></ul><ul id="36f92e76-6b9d-806b-bd84-fb3db14153bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tiene tiempos de respuesta del orden de microsegundos o milisegundos.</li></ul><ul id="36f92e76-6b9d-804e-a0b4-e45f4854ec0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es ideal para aplicaciones en tiempo real.</li></ul><h3 id="36f92e76-6b9d-8081-b046-f8da3396a1eb" class="" dir="auto">Persistencia</h3><p id="36f92e76-6b9d-8019-8c9a-cec808114b81" class="" dir="auto">Como la RAM es volátil:</p><ul id="36f92e76-6b9d-8056-b334-cc2e9155c653" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si el servidor se apaga, los datos podrían perderse.</li></ul><ul id="36f92e76-6b9d-8073-a94f-f667094c1e7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Redis incorpora mecanismos opcionales de persistencia para evitarlo.</li></ul><p id="36f92e76-6b9d-8083-aab9-c80c243e3b0b" class="" dir="auto">Esto implica un trade-off:</p><ul id="36f92e76-6b9d-80a9-aa8c-e5a082020ea1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mucha velocidad.</li></ul><ul id="36f92e76-6b9d-80a3-b79d-c3ea0d9ddb30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor seguridad de persistencia que una BD tradicional si no se configura correctamente.</li></ul><hr id="36f92e76-6b9d-809d-8bbf-f8585fdb1cfd" dir="auto"/><h2 id="36f92e76-6b9d-805c-9dbb-c40d071cd92f" class="" dir="auto">3. ¿Qué tipos de datos soporta Redis? Listar y describir brevemente cada uno.</h2><p id="36f92e76-6b9d-80e1-9515-fda60434478b" class="" dir="auto">Redis soporta varias estructuras de datos nativas:</p><table id="36f92e76-6b9d-8011-ae7e-e48d6d2f4106" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36f92e76-6b9d-808c-8078-fed846f5c2a6" dir="ltr"><th id="_Ecf" class="simple-table-header-color simple-table-header">Tipo</th><th id="Q=;D" class="simple-table-header-color simple-table-header">Descripción</th></tr></thead><tbody><tr id="36f92e76-6b9d-8019-905d-d66aac96c22f" dir="ltr"><td id="_Ecf" class=""><strong>String</strong></td><td id="Q=;D" class="">Valor simple asociado a una clave. Puede ser texto, número o binario.</td></tr><tr id="36f92e76-6b9d-807a-8a87-eba4e1ec2dd7" dir="ltr"><td id="_Ecf" class=""><strong>List</strong></td><td id="Q=;D" class="">Lista ordenada de elementos. Permite inserción al inicio o final.</td></tr><tr id="36f92e76-6b9d-8054-8e66-d3b5e7f1c612" dir="ltr"><td id="_Ecf" class=""><strong>Set</strong></td><td id="Q=;D" class="">Conjunto no ordenado de elementos únicos.</td></tr><tr id="36f92e76-6b9d-80d8-8c74-f9fc8a8a7262" dir="ltr"><td id="_Ecf" class=""><strong>Sorted Set (ZSet)</strong></td><td id="Q=;D" class="">Similar a Set pero cada elemento tiene un score para ordenar.</td></tr><tr id="36f92e76-6b9d-8091-8a1d-dd1b83133752" dir="ltr"><td id="_Ecf" class=""><strong>Hash</strong></td><td id="Q=;D" class="">Estructura clave-valor dentro de otra clave. Similar a un objeto JSON pequeño.</td></tr><tr id="36f92e76-6b9d-805e-a0fc-e91cf9ef871b" dir="ltr"><td id="_Ecf" class=""><strong>Stream</strong></td><td id="Q=;D" class="">Estructura para procesamiento de eventos y mensajes.</td></tr><tr id="36f92e76-6b9d-8083-9d48-fe14bc409734" dir="ltr"><td id="_Ecf" class=""><strong>Bitmap</strong></td><td id="Q=;D" class="">Manipulación eficiente de bits individuales.</td></tr><tr id="36f92e76-6b9d-8054-bb4e-c8ecf42853c8" dir="ltr"><td id="_Ecf" class=""><strong>HyperLogLog</strong></td><td id="Q=;D" class="">Estimación probabilística de elementos únicos usando poca memoria.</td></tr><tr id="36f92e76-6b9d-80c9-9a2a-d059d1d9275a" dir="ltr"><td id="_Ecf" class=""><strong>Geospatial indexes</strong></td><td id="Q=;D" class="">Datos geográficos con consultas por distancia y ubicación.</td></tr></tbody></table><hr id="36f92e76-6b9d-80ef-aef6-cee0e18dc916" dir="auto"/><h2 id="36f92e76-6b9d-8019-89c0-c803b9922f98" class="" dir="auto">4. Enunciar las características principales de Redis.</h2><p id="36f92e76-6b9d-8097-a713-cf6f09213041" class="" dir="auto">Las principales características de Redis son:</p><ul id="36f92e76-6b9d-801e-8135-dbb137cd3950" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Base de datos NoSQL clave-valor.</li></ul><ul id="36f92e76-6b9d-80fd-a526-fb4162ac8095" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Almacenamiento en memoria RAM.</li></ul><ul id="36f92e76-6b9d-80fd-8840-fe555516cd62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy alta velocidad de lectura y escritura.</li></ul><ul id="36f92e76-6b9d-8024-915e-d5253c3e71c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Soporte para múltiples estructuras de datos.</li></ul><ul id="36f92e76-6b9d-8074-b4be-e6840209cb11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Persistencia opcional.</li></ul><ul id="36f92e76-6b9d-8027-951d-faadece14fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Replicación maestro-réplica.</li></ul><ul id="36f92e76-6b9d-80ae-8552-d8b883810460" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Soporte de clustering y particionamiento.</li></ul><ul id="36f92e76-6b9d-80eb-886c-dca2d8ad9408" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Operaciones atómicas.</li></ul><ul id="36f92e76-6b9d-8027-981e-dec25209131b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Publicación/suscripción (Pub/Sub).</li></ul><ul id="36f92e76-6b9d-80b7-8a0b-dac893033404" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Soporte para transacciones.</li></ul><ul id="36f92e76-6b9d-80c7-95c3-c78b22d48f7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy utilizado como caché distribuida.</li></ul><ul id="36f92e76-6b9d-8063-8cb0-dd2240900650" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open source.</li></ul><hr id="36f92e76-6b9d-809c-86ad-e8a7160c4846" dir="auto"/><h2 id="36f92e76-6b9d-80a6-8dca-f7318642fdfc" class="" dir="auto">5. Comparar Redis con los RDBMS: ¿en qué casos conviene usar Redis en lugar de una base de datos relacional y en cuáles no?</h2><h3 id="36f92e76-6b9d-8017-93a2-c15dc039e3ec" class="" dir="auto">Conviene usar Redis cuando:</h3><ul id="36f92e76-6b9d-8097-8d78-d2013cfe1416" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se necesita muy baja latencia.</li></ul><ul id="36f92e76-6b9d-80e0-aed1-f932896b3406" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se requiere caching.</li></ul><ul id="36f92e76-6b9d-805a-813b-d960ad94abbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hay datos temporales o de sesión.</li></ul><ul id="36f92e76-6b9d-8012-98df-ee00c17e5c0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se manejan contadores en tiempo real.</li></ul><ul id="36f92e76-6b9d-8020-8d16-e5adbbb00315" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se implementan colas o mensajería.</li></ul><ul id="36f92e76-6b9d-802b-8ca2-dc8baecdf0dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se necesitan rankings o leaderboards.</li></ul><ul id="36f92e76-6b9d-801d-b5b6-edac5080886e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se procesan eventos en tiempo real.</li></ul><p id="36f92e76-6b9d-8010-8b0f-c7958edbd172" class="" dir="auto">Ejemplos:</p><ul id="36f92e76-6b9d-8049-9798-ebc92afc39d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sesiones de usuarios.</li></ul><ul id="36f92e76-6b9d-8049-b656-ec0ec0ee711e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Caché de consultas.</li></ul><ul id="36f92e76-6b9d-8016-a92e-f26ec4cfbd5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chat en tiempo real.</li></ul><ul id="36f92e76-6b9d-804d-b744-ef225ce50dcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas de recomendaciones.</li></ul><h3 id="36f92e76-6b9d-8049-ba72-f99393e0cf70" class="" dir="auto">No conviene usar Redis cuando:</h3><ul id="36f92e76-6b9d-80fe-bb17-e43330054d6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se requieren joins complejos.</li></ul><ul id="36f92e76-6b9d-80a0-aae2-ca65ab3a2405" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es necesaria fuerte integridad relacional.</li></ul><ul id="36f92e76-6b9d-8054-80b4-ffcaf22760be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se manejan transacciones ACID completas.</li></ul><ul id="36f92e76-6b9d-8067-9d6b-dd4766f6e1c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se necesita persistencia crítica garantizada.</li></ul><ul id="36f92e76-6b9d-80e4-af51-f9e529d5755c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hay consultas analíticas complejas.</li></ul><p id="36f92e76-6b9d-8013-b69d-ccea2acca159" class="" dir="auto">Ejemplos:</p><ul id="36f92e76-6b9d-80ff-b2dd-df4a88692458" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas bancarios.</li></ul><ul id="36f92e76-6b9d-80ef-8a72-f344cab6dbf3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas contables.</li></ul><ul id="36f92e76-6b9d-8029-8ad1-f86a4725fa3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ERP.</li></ul><ul id="36f92e76-6b9d-80e0-b399-c45b0cf554a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bases de datos altamente relacionales.</li></ul><hr id="36f92e76-6b9d-80dd-8a09-f8da34c50dc7" dir="auto"/><h2 id="36f92e76-6b9d-8001-b395-ccd771fa4fa9" class="" dir="auto">6. ¿Redis tiene soporte para transacciones? ¿Cómo funcionan? ¿Qué garantías ofrecen y qué limitaciones tienen respecto de las transacciones ACID?</h2><p id="36f92e76-6b9d-80fa-9b85-f49cd03c49e2" class="" dir="auto">Sí, Redis soporta transacciones mediante los comandos:</p><ul id="36f92e76-6b9d-80d7-9e6e-d636fd3d289b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>MULTI</code></li></ul><ul id="36f92e76-6b9d-8062-bc86-c7b496caa76d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>EXEC</code></li></ul><ul id="36f92e76-6b9d-80fe-b3db-f0384392fdbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>DISCARD</code></li></ul><ul id="36f92e76-6b9d-802b-b207-eb30e801bdab" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>WATCH</code></li></ul><h3 id="36f92e76-6b9d-808a-80db-f84d6c5dd7d6" class="" dir="auto">Funcionamiento</h3><ol type="1" id="36f92e76-6b9d-800e-a0e0-e45dc22fe170" class="numbered-list" start="1" dir="auto"><li><code>MULTI</code> inicia la transacción.</li></ol><ol type="1" id="36f92e76-6b9d-800d-b9c9-e247943bd560" class="numbered-list" start="2" dir="auto"><li>Los comandos se encolan.</li></ol><ol type="1" id="36f92e76-6b9d-80bc-9b46-c97c85da59b8" class="numbered-list" start="3" dir="auto"><li><code>EXEC</code> ejecuta todos los comandos juntos.</li></ol><p id="36f92e76-6b9d-8051-b4db-df0046ed2047" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36f92e76-6b9d-8094-9fcf-d8b823d2b804" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">MULTI
+SET saldo 100
+INCR saldo
+EXEC</code></pre><h3 id="36f92e76-6b9d-80c6-a569-ce1a213c22bb" class="" dir="auto">Garantías</h3><p id="36f92e76-6b9d-8002-bd03-ccccccfb9811" class="" dir="auto">Redis garantiza:</p><ul id="36f92e76-6b9d-806a-92ed-f2c1ae5aaa19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecución secuencial y atómica del bloque.</li></ul><ul id="36f92e76-6b9d-80df-8378-e63b0f47b78a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ningún otro cliente interfiere durante el <code>EXEC</code>.</li></ul><h3 id="36f92e76-6b9d-808d-82eb-ce6608bc3eed" class="" dir="auto">Limitaciones respecto a ACID</h3><p id="36f92e76-6b9d-80f4-9eeb-e1fa93ed768d" class="" dir="auto">Redis NO ofrece ACID completo como un RDBMS:</p><table id="36f92e76-6b9d-80e8-8f2a-c70d1d5ba065" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36f92e76-6b9d-8026-a12b-de680c1b3003" dir="ltr"><th id="ZPxY" class="simple-table-header-color simple-table-header">Propiedad</th><th id="MTWr" class="simple-table-header-color simple-table-header">Redis</th></tr></thead><tbody><tr id="36f92e76-6b9d-80af-b613-dd508dacadf1" dir="ltr"><td id="ZPxY" class="">Atomicidad</td><td id="MTWr" class="">Sí</td></tr><tr id="36f92e76-6b9d-80e4-aa09-ff4eb21a33b5" dir="ltr"><td id="ZPxY" class="">Consistencia</td><td id="MTWr" class="">Parcial</td></tr><tr id="36f92e76-6b9d-80dd-b427-fbde3797f56a" dir="ltr"><td id="ZPxY" class="">Aislamiento</td><td id="MTWr" class="">Limitado</td></tr><tr id="36f92e76-6b9d-805c-87ab-c99c81bc52b7" dir="ltr"><td id="ZPxY" class="">Durabilidad</td><td id="MTWr" class="">Depende de persistencia</td></tr></tbody></table><p id="36f92e76-6b9d-8001-8c7e-e2e5bda219b1" class="" dir="auto">Limitaciones:</p><ul id="36f92e76-6b9d-80e1-84d4-df1560c8cb57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No hace rollback automático ante errores.</li></ul><ul id="36f92e76-6b9d-80ea-b692-c6745b7ee9d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No posee aislamiento sofisticado.</li></ul><ul id="36f92e76-6b9d-80b5-abf9-e16bb55f2234" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La durabilidad depende de RDB/AOF.</li></ul><hr id="36f92e76-6b9d-805d-9ed5-ff9811dfc3a0" dir="auto"/><h2 id="36f92e76-6b9d-802d-b114-d773d2a43604" class="" dir="auto">7. ¿Redis tiene persistencia? Describir los mecanismos disponibles (RDB y AOF) e indicar las diferencias entre ellos.</h2><p id="36f92e76-6b9d-8068-acbe-c525e6825352" class="" dir="auto">Sí, Redis posee dos mecanismos principales de persistencia.</p><h2 id="36f92e76-6b9d-80a1-b2c3-e5cf30b2cc77" class="" dir="auto">RDB (Redis Database Backup)</h2><ul id="36f92e76-6b9d-8081-9de3-c7ad2e7ad594" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Genera snapshots completos de memoria.</li></ul><ul id="36f92e76-6b9d-8079-9ff7-c73f9620d654" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Guarda el estado en intervalos determinados.</li></ul><ul id="36f92e76-6b9d-809b-85fe-f5462c73ffd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produce archivos compactos.</li></ul><h3 id="36f92e76-6b9d-8057-a3a3-fd9a63396bb1" class="" dir="auto">Ventajas</h3><ul id="36f92e76-6b9d-808a-8c8d-cf195d45ecb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Alto rendimiento.</li></ul><ul id="36f92e76-6b9d-80cb-9537-fa7fb9bb680f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor uso de disco.</li></ul><ul id="36f92e76-6b9d-80f7-a289-c00cc7b7a49c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recuperación rápida.</li></ul><h3 id="36f92e76-6b9d-8069-a353-f7ee590a4759" class="" dir="auto">Desventajas</h3><ul id="36f92e76-6b9d-80e0-85c2-d13dc296003a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede perder datos recientes entre snapshots.</li></ul><hr id="36f92e76-6b9d-803e-9c5a-dbade46c44a0" dir="auto"/><h2 id="36f92e76-6b9d-80be-9d00-f820a41b454d" class="" dir="auto">AOF (Append Only File)</h2><ul id="36f92e76-6b9d-805f-b282-d17c9c2f890c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Registra cada operación de escritura.</li></ul><ul id="36f92e76-6b9d-80d0-a5f2-ec21ed855e6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Redis reconstruye el estado reejecutando comandos.</li></ul><h3 id="36f92e76-6b9d-80ba-927a-f9db5f1570d7" class="" dir="auto">Ventajas</h3><ul id="36f92e76-6b9d-80b7-a13b-fab3f6cee4ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mayor durabilidad.</li></ul><ul id="36f92e76-6b9d-80b0-9f7c-d930a3117863" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor pérdida de datos.</li></ul><h3 id="36f92e76-6b9d-80c0-9f95-fabf5e085382" class="" dir="auto">Desventajas</h3><ul id="36f92e76-6b9d-80eb-9542-ccd703b7fe2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Archivos más grandes.</li></ul><ul id="36f92e76-6b9d-8094-bc1a-d1e063d407f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor rendimiento.</li></ul><hr id="36f92e76-6b9d-80ba-b9b8-e4e7086fd2f2" dir="auto"/><h2 id="36f92e76-6b9d-8015-8d9a-cbae21fe38d9" class="" dir="auto">Diferencias principales</h2><table id="36f92e76-6b9d-8090-9cc6-d3fc2842096a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36f92e76-6b9d-802b-bbe1-cc0ac298bd99" dir="ltr"><th id="h_ae" class="simple-table-header-color simple-table-header">Aspecto</th><th id="NUwz" class="simple-table-header-color simple-table-header">RDB</th><th id="eoHX" class="simple-table-header-color simple-table-header">AOF</th></tr></thead><tbody><tr id="36f92e76-6b9d-8079-a3e9-cf91dd7e093c" dir="ltr"><td id="h_ae" class="">Método</td><td id="NUwz" class="">Snapshot</td><td id="eoHX" class="">Log de comandos</td></tr><tr id="36f92e76-6b9d-805a-a0b1-e0ea6d8fb592" dir="ltr"><td id="h_ae" class="">Rendimiento</td><td id="NUwz" class="">Mejor</td><td id="eoHX" class="">Menor</td></tr><tr id="36f92e76-6b9d-800d-ac12-f7c539fa77d9" dir="ltr"><td id="h_ae" class="">Durabilidad</td><td id="NUwz" class="">Menor</td><td id="eoHX" class="">Mayor</td></tr><tr id="36f92e76-6b9d-80a8-ad7e-d6367026a171" dir="ltr"><td id="h_ae" class="">Tamaño de archivo</td><td id="NUwz" class="">Más pequeño</td><td id="eoHX" class="">Más grande</td></tr><tr id="36f92e76-6b9d-808c-b702-f99952d05608" dir="ltr"><td id="h_ae" class="">Recuperación</td><td id="NUwz" class="">Más rápida</td><td id="eoHX" class="">Más lenta</td></tr></tbody></table><p id="36f92e76-6b9d-807f-a8f5-f83ff5984f08" class="" dir="auto">Redis permite combinar ambos mecanismos.</p><hr id="36f92e76-6b9d-8002-b58b-d22397cc0a49" dir="auto"/><h2 id="36f92e76-6b9d-8076-842e-d09a7d11a622" class="" dir="auto">8. ¿Cuáles son los principales casos de uso de Redis en aplicaciones reales?</h2><p id="36f92e76-6b9d-804d-bce3-f06bd8cc618e" class="" dir="auto">Redis se utiliza ampliamente en aplicaciones modernas para:</p><h3 id="36f92e76-6b9d-8068-8d08-cbf05092e639" class="" dir="auto">Caché</h3><ul id="36f92e76-6b9d-8000-9fb3-cc767ee2698c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Guardar resultados frecuentes.</li></ul><ul id="36f92e76-6b9d-80a9-991d-ff298e45023f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reducir carga de la base principal.</li></ul><h3 id="36f92e76-6b9d-80ff-92a3-f467674a442b" class="" dir="auto">Gestión de sesiones</h3><ul id="36f92e76-6b9d-80fe-8a4d-eb5223312de1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sesiones de usuarios web.</li></ul><ul id="36f92e76-6b9d-806b-8b9d-ce90832ded5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tokens de autenticación.</li></ul><h3 id="36f92e76-6b9d-80e6-82a7-c925b688deb2" class="" dir="auto">Colas y mensajería</h3><ul id="36f92e76-6b9d-8003-8995-e23303a132b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas Pub/Sub.</li></ul><ul id="36f92e76-6b9d-8053-872a-efc00a20b546" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Procesamiento asíncrono.</li></ul><h3 id="36f92e76-6b9d-80d8-85aa-ce4d841b1aeb" class="" dir="auto">Contadores en tiempo real</h3><ul id="36f92e76-6b9d-809c-887c-e35712aa9285" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Likes.</li></ul><ul id="36f92e76-6b9d-8043-96f6-c03e77bcda43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Visitas.</li></ul><ul id="36f92e76-6b9d-8064-b408-cd2bac12e2f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Métricas.</li></ul><h3 id="36f92e76-6b9d-803b-8d6a-ddd0fd8bbfab" class="" dir="auto">Rankings y leaderboards</h3><ul id="36f92e76-6b9d-80c0-a3e2-fd48700b7a33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Juegos online.</li></ul><ul id="36f92e76-6b9d-80a4-b9c3-f0139c991fb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas de puntuación.</li></ul><h3 id="36f92e76-6b9d-8019-9ee4-f872ff200c80" class="" dir="auto">Streaming y eventos</h3><ul id="36f92e76-6b9d-8084-8fe6-dfb3510e26c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Procesamiento en tiempo real.</li></ul><ul id="36f92e76-6b9d-80c6-95e4-ce3307ad0143" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sistemas de monitoreo.</li></ul><h3 id="36f92e76-6b9d-80fe-82e8-e1fc0b37dce5" class="" dir="auto">Geolocalización</h3><ul id="36f92e76-6b9d-8030-ac5f-f2821110d70d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Búsqueda por proximidad.</li></ul><ul id="36f92e76-6b9d-8047-84c6-d4a5d103c56b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tracking de ubicaciones.</li></ul><h3 id="36f92e76-6b9d-80f1-8e38-d5d44f986cbd" class="" dir="auto">Rate limiting</h3><ul id="36f92e76-6b9d-80e7-9e32-cd082e0b15cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitar cantidad de requests por usuario/API.</li></ul></div></details><p id="36f92e76-6b9d-806a-b1d3-c67fa1628255" class="" dir="auto">
+</p><h3 id="36f92e76-6b9d-8004-b9f3-f2b401d1c5d7" class="" dir="auto">Sección 2 - Manejo de Strings</h3><p id="36f92e76-6b9d-80c4-9193-f1ded050dc79" class="" dir="auto">2.1 Valores de texto<br/></p><p id="36f92e76-6b9d-80a1-b358-d515b3ea36a9" class="" dir="auto">9. Agregar una clave package con el valor &quot;Bariloche 3 days&quot;.<br/>10. Agregar una clave user con el valor &quot;Turismo BD2&quot;. Obtener el valor de la clave user.<br/>11. Obtener todas las claves almacenadas actualmente.<br/>12. Agregar una clave user con el valor &quot;Cronos Turismo&quot;. ¿Cuál es el valor actual de la clave<br/>user?<br/>13. Concatenar &quot; S.A.&quot; a la clave user. ¿Cuál es el valor actual de la clave user?<br/>14. Eliminar la clave user. ¿Qué valor retorna si se intenta obtener la clave user luego de<br/>eliminarla?</p><details id="36f92e76-6b9d-805e-837d-e68b10cbee1b" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h2 id="36f92e76-6b9d-8059-9d65-d1195f467932" class="" dir="auto">9. Agregar una clave <code>package</code> con el valor <code>&quot;Bariloche 3 days&quot;</code></h2><pre id="36f92e76-6b9d-8042-8359-e27f9723ba3e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET package &quot;Bariloche 3 days&quot;</code></pre><p id="36f92e76-6b9d-803c-97ed-f56f17fc2d03" class="" dir="auto">Verificar:</p><pre id="36f92e76-6b9d-800c-a66a-ce866730d3e9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET package</code></pre><p id="36f92e76-6b9d-80d5-afff-f6703cb30329" class="" dir="auto">Resultado esperado:</p><pre id="36f92e76-6b9d-8040-8c3c-ee6f4c41725c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Bariloche 3 days&quot;</code></pre><hr id="36f92e76-6b9d-80ff-a264-d6d9f3fbaf4d" dir="auto"/><h2 id="36f92e76-6b9d-8044-9015-c49c07a36ad1" class="" dir="auto">10. Agregar una clave <code>user</code> con el valor <code>&quot;Turismo BD2&quot;</code> y obtenerla</h2><pre id="36f92e76-6b9d-80ce-b987-d220bb033730" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET user &quot;Turismo BD2&quot;</code></pre><p id="36f92e76-6b9d-8088-bb99-df15966d0f96" class="" dir="auto">Obtener valor:</p><pre id="36f92e76-6b9d-80ca-be4e-d1ffddfef38a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET user</code></pre><p id="36f92e76-6b9d-800f-9a66-ff922b09b7ae" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-8099-9dd3-ce7e7ad76700" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Turismo BD2&quot;</code></pre><hr id="36f92e76-6b9d-80f8-a3ae-f7aa4da22f65" dir="auto"/><h2 id="36f92e76-6b9d-80bb-9c09-f06765c8a9db" class="" dir="auto">11. Obtener todas las claves almacenadas actualmente</h2><pre id="36f92e76-6b9d-8094-a544-c92d2d78c751" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">KEYS *</code></pre><p id="36f92e76-6b9d-8028-862d-c31153021c3c" class="" dir="auto">Resultado aproximado:</p><pre id="36f92e76-6b9d-80b0-838a-f451a54d4dcd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;package&quot;
+2) &quot;user&quot;</code></pre><hr id="36f92e76-6b9d-80ed-af1c-f613bba7f9ac" dir="auto"/><h2 id="36f92e76-6b9d-8079-bf37-dbd4b34e557c" class="" dir="auto">12. Agregar nuevamente la clave <code>user</code> con el valor <code>&quot;Cronos Turismo&quot;</code></h2><pre id="36f92e76-6b9d-808a-9542-fb1e4f0e6d46" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET user &quot;Cronos Turismo&quot;</code></pre><p id="36f92e76-6b9d-8033-8b7d-fe338492038d" class="" dir="auto">Redis reemplaza automáticamente el valor anterior.</p><p id="36f92e76-6b9d-808a-988f-d67346979aa6" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-80f2-9781-c60c4915f21f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET user</code></pre><p id="36f92e76-6b9d-8008-becf-ce85eb73e821" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80c9-b0a2-d8eaf844b8ce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Cronos Turismo&quot;</code></pre><hr id="36f92e76-6b9d-80e3-9fb6-f51fb6f6d5c0" dir="auto"/><h2 id="36f92e76-6b9d-8062-9bb5-ee2687f3b300" class="" dir="auto">13. Concatenar <code>&quot; S.A.&quot;</code> a la clave <code>user</code></h2><pre id="36f92e76-6b9d-80a2-8d3f-e62877a57fbf" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">APPEND user &quot; S.A.&quot;</code></pre><p id="36f92e76-6b9d-80cb-acd0-cce44388537f" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-809a-b1c4-ff7afbf6c22b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET user</code></pre><p id="36f92e76-6b9d-80ee-ab32-ffdd231b56c7" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80d9-b655-f230f1e5582b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Cronos Turismo S.A.&quot;</code></pre><hr id="36f92e76-6b9d-8080-8323-f96c9f09b950" dir="auto"/><h2 id="36f92e76-6b9d-8015-ae72-d9e8cf5cfbd0" class="" dir="auto">14. Eliminar la clave <code>user</code></h2><pre id="36f92e76-6b9d-8048-a6fe-eb232adbd545" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">DEL user</code></pre><p id="36f92e76-6b9d-8009-856c-c900afb888d6" class="" dir="auto">Redis devuelve:</p><pre id="36f92e76-6b9d-80c6-88c1-d03862e8179a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 1</code></pre><p id="36f92e76-6b9d-8090-954c-d69e46664063" class="" dir="auto">porque eliminó 1 clave.</p><p id="36f92e76-6b9d-8050-b3d6-f87c1472eb87" class="" dir="auto">Ahora probar:</p><pre id="36f92e76-6b9d-80c4-b97e-e47da56e35f4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET user</code></pre><p id="36f92e76-6b9d-8081-b818-f1b713144186" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-8072-b0e6-edcfb5ad9d9c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(nil)</code></pre><p id="36f92e76-6b9d-809c-aae9-d34ad2ea0492" class="" dir="auto">Eso significa que la clave ya no existe.</p></div></details><p id="36f92e76-6b9d-80cd-944e-fcb7cdb0b89d" class="" dir="auto">
+</p><h3 id="36f92e76-6b9d-80db-bb38-f203c38d9cb2" class="" dir="auto">2.2 Valores numericos</h3><p id="36f92e76-6b9d-8057-9eda-d2443193e862" class="" dir="auto">15. Verificar si existe la clave visits.<br/>16. Agregar una clave visits con el valor 0.<br/>17. Incrementar en 1 la clave visits. ¿Cuál es el valor actual?<br/>18. Incrementar en 5 la clave visits. ¿Cuál es el valor actual?<br/>19. Decrementar en 1 la clave visits. ¿Cuál es el valor actual?<br/>20. Incrementar en 2 la clave visits. ¿Cuál es el valor actual?<br/>21. Agregar una clave &quot;value package&quot; con el valor 539789.32.<br/>22. Incrementar en 20000 la clave &quot;value package&quot;. ¿Cuál es el valor actual?<br/>23. ¿Cual es el tipo de datos de &quot;value package&quot;, visits y user?</p><details id="36f92e76-6b9d-8036-93b5-e6591829afcf" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h2 id="36f92e76-6b9d-805a-bba7-fd5561fb6c6b" class="" dir="auto">15. Verificar si existe la clave <code>visits</code></h2><pre id="36f92e76-6b9d-807f-bef0-d87a3cae4cf7" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">EXISTS visits</code></pre><p id="36f92e76-6b9d-8003-aa17-d579eec749cd" class="" dir="auto">Resultado esperado si no existe:</p><pre id="36f92e76-6b9d-8051-ba8c-ee7ad3298d01" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 0</code></pre><ul id="36f92e76-6b9d-80d9-acc6-f58e94613230" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → no existe</li></ul><ul id="36f92e76-6b9d-8073-ad07-fa8534e4c846" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → existe</li></ul><hr id="36f92e76-6b9d-8078-95ff-f7c82e53fdb6" dir="auto"/><h2 id="36f92e76-6b9d-80f3-9584-e6bd71e7672c" class="" dir="auto">16. Agregar una clave <code>visits</code> con el valor <code>0</code></h2><pre id="36f92e76-6b9d-8095-a0af-f2f002bfd715" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET visits 0</code></pre><p id="36f92e76-6b9d-803f-9d53-e7a740672941" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-8077-a1d6-cbdd0ee41e0d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET visits</code></pre><p id="36f92e76-6b9d-80e0-9b94-c5853f1c80d2" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80b7-bee4-ca6fb823b802" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;0&quot;</code></pre><hr id="36f92e76-6b9d-807c-a196-d01d60a52196" dir="auto"/><h2 id="36f92e76-6b9d-8015-8171-db484ff45db1" class="" dir="auto">17. Incrementar en 1 la clave <code>visits</code></h2><pre id="36f92e76-6b9d-8038-b1cc-dcfca8d2681d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">INCR visits</code></pre><p id="36f92e76-6b9d-80dd-8f22-f259f5be0779" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-80e9-bd3a-deaf903051a5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET visits</code></pre><p id="36f92e76-6b9d-8077-b161-e235ce41213c" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80cd-bcac-e7e3466f44d4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;1&quot;</code></pre><hr id="36f92e76-6b9d-8065-9e3a-db37c46b9dcc" dir="auto"/><h2 id="36f92e76-6b9d-804a-9fa0-d34d6e877a6c" class="" dir="auto">18. Incrementar en 5 la clave <code>visits</code></h2><pre id="36f92e76-6b9d-800a-adae-d3cc51ee1f96" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">INCRBY visits 5</code></pre><p id="36f92e76-6b9d-809b-b892-d699de326b51" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-80f6-b712-d07d153f1d85" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET visits</code></pre><p id="36f92e76-6b9d-80b8-885d-f7614061c5cc" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-8016-8846-ea9a18ce81b3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;6&quot;</code></pre><hr id="36f92e76-6b9d-80d6-957d-e7e4e57b7bf0" dir="auto"/><h2 id="36f92e76-6b9d-8071-9ec8-ce3ec91ab941" class="" dir="auto">19. Decrementar en 1 la clave <code>visits</code></h2><pre id="36f92e76-6b9d-801c-a58d-e25251f9c015" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">DECR visits</code></pre><p id="36f92e76-6b9d-8028-a08c-e9f9f426fd47" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-8034-b0b6-c8647566fc21" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET visits</code></pre><p id="36f92e76-6b9d-80b5-87e5-c78198afb565" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-808f-a51c-e4ede42bd0e0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;5&quot;</code></pre><hr id="36f92e76-6b9d-8068-bb2c-cee828254fee" dir="auto"/><h2 id="36f92e76-6b9d-800c-bdf9-ca17fa2deff0" class="" dir="auto">20. Incrementar en 2 la clave <code>visits</code></h2><pre id="36f92e76-6b9d-80a8-bfac-dcdad439667b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">INCRBY visits 2</code></pre><p id="36f92e76-6b9d-80fc-94f3-caa8db47acb9" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-807c-b070-cc20ad28f744" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET visits</code></pre><p id="36f92e76-6b9d-8092-a3cc-dc99c0c963e9" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80bc-b126-c292de5bcbe6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;7&quot;</code></pre><hr id="36f92e76-6b9d-802d-a1a9-f986e76dafa8" dir="auto"/><h2 id="36f92e76-6b9d-807a-b4b9-fe600f48a392" class="" dir="auto">21. Agregar una clave <code>&quot;value package&quot;</code> con el valor <code>539789.32</code></h2><pre id="36f92e76-6b9d-804a-a06c-dbda191fc626" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET &quot;value package&quot; 539789.32</code></pre><p id="36f92e76-6b9d-8088-83e5-d770ced67555" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-80f6-9b33-f29dea726e38" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET &quot;value package&quot;</code></pre><p id="36f92e76-6b9d-805a-90d4-c42f7ce9de66" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80e6-8c2f-c1c090ba1e45" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;539789.32&quot;</code></pre><hr id="36f92e76-6b9d-803e-9554-f8b41e69781b" dir="auto"/><h2 id="36f92e76-6b9d-80e4-afa6-dc5346c717fd" class="" dir="auto">22. Incrementar en <code>20000</code> la clave <code>&quot;value package&quot;</code></h2><p id="36f92e76-6b9d-8068-8927-dde1c3a62da1" class="" dir="auto">Como el valor tiene decimales, se usa <code>INCRBYFLOAT</code>:</p><pre id="36f92e76-6b9d-8086-b709-e671b933d449" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">INCRBYFLOAT &quot;value package&quot; 20000</code></pre><p id="36f92e76-6b9d-8092-a0f0-d6b28a3fd4f7" class="" dir="auto">Consultar:</p><pre id="36f92e76-6b9d-8087-bf13-dd1b6414f958" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET &quot;value package&quot;</code></pre><p id="36f92e76-6b9d-8002-90d7-f29dad3d1c3d" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80f3-b902-f90138a443b1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;559789.32&quot;</code></pre><hr id="36f92e76-6b9d-80c7-b298-c1583aee1d34" dir="auto"/><h2 id="36f92e76-6b9d-8060-8287-cd8427abf891" class="" dir="auto">23. ¿Cuál es el tipo de datos de <code>&quot;value package&quot;</code>, <code>visits</code> y <code>user</code>?</h2><p id="36f92e76-6b9d-80e2-8094-c1f364640a3c" class="" dir="auto">Consultar tipos:</p><pre id="36f92e76-6b9d-80dc-9e58-e7b5d081485b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TYPE &quot;value package&quot;</code></pre><pre id="36f92e76-6b9d-807f-8f05-f74c3dd2a176" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TYPE visits</code></pre><pre id="36f92e76-6b9d-80e2-984a-c853be0a43ec" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TYPE user</code></pre><p id="36f92e76-6b9d-809e-b779-d74746e84b23" class="" dir="auto">Resultados esperados:</p><pre id="36f92e76-6b9d-80bb-8d47-caaa56912ea0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">string</code></pre><pre id="36f92e76-6b9d-8028-b2b6-ff90dfdda12d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">string</code></pre><pre id="36f92e76-6b9d-800e-b20e-ed51e4b6ad3f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">none</code></pre><h3 id="36f92e76-6b9d-8007-90e6-eae865d5953e" class="" dir="auto">Explicación</h3><ul id="36f92e76-6b9d-8077-b3a9-fce2a96c575b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>&quot;value package&quot;</code> → <code>string</code></li></ul><ul id="36f92e76-6b9d-800e-a46a-ed422045ef4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>visits</code> → <code>string</code></li></ul><ul id="36f92e76-6b9d-80ff-a739-e80dc0b6ae93" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>user</code> → <code>none</code> porque la eliminaste en el punto 14.</li></ul><p id="36f92e76-6b9d-80a0-83fd-e17279dc0452" class="" dir="auto">En Redis, incluso los números se almacenan internamente como strings si fueron creados con <code>SET</code>.</p></div></details><p id="36f92e76-6b9d-80d5-90a0-ff02c531ea0e" class="" dir="auto">
+</p><h3 id="36f92e76-6b9d-8097-b038-d2ae9eca83d1" class="" dir="auto">Sección 3 - Manejo de Claves</h3><p id="36f92e76-6b9d-801a-a419-f826325bb589" class="" dir="auto">24. Obtener todas las claves que empiecen con &quot;v&quot;.<br/>25. Obtener todas las claves que contengan la letra &quot;t&quot;.<br/>26. Obtener todas las claves que terminan con &quot;age&quot;.<br/>27. Renombrar la clave &quot;package&quot; por &quot;bariloche package&quot;.<br/>28. ¿Qué comando se utiliza para renombrar una clave solo si el nombre destino no existe<br/>aún?<br/>29. Eliminar todas las claves.</p><details id="36f92e76-6b9d-8089-94b4-c3dd670176f6" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="36f92e76-6b9d-80bc-b17e-ee5427c004b6" class="" dir="auto">24. Obtener todas las claves que empiecen con <code>&quot;v&quot;</code></h2><pre id="36f92e76-6b9d-8006-8b16-e14c05c0d7b4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">KEYS v*</code></pre><p id="36f92e76-6b9d-8097-896a-d58f898c31ab" class="" dir="auto">Resultado esperado:</p><pre id="36f92e76-6b9d-807a-b0cf-f4374a2c2f57" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;visits&quot;
+2) &quot;value package&quot;</code></pre><hr id="36f92e76-6b9d-8087-a96e-ce98ef61eeb4" dir="auto"/><h2 id="36f92e76-6b9d-8017-a4af-cb94a297388a" class="" dir="auto">25. Obtener todas las claves que contengan la letra <code>&quot;t&quot;</code></h2><pre id="36f92e76-6b9d-80aa-aeab-c219ceaad188" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">KEYS *t*</code></pre><p id="36f92e76-6b9d-80d6-bb43-d39690f55c68" class="" dir="auto">Resultado aproximado:</p><pre id="36f92e76-6b9d-80fd-ba5c-d5502f16a747" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;visits&quot;
+2) &quot;value package&quot;</code></pre><hr id="36f92e76-6b9d-803a-ae4f-f75b57622789" dir="auto"/><h2 id="36f92e76-6b9d-8020-90c7-e2fe4ac487ea" class="" dir="auto">26. Obtener todas las claves que terminan con <code>&quot;age&quot;</code></h2><pre id="36f92e76-6b9d-80ab-acd9-e50a8e05c866" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">KEYS *age</code></pre><p id="36f92e76-6b9d-80df-8dfe-d078a40cc23e" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-8016-9784-f7b0d211a567" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;package&quot;</code></pre><p id="36f92e76-6b9d-8019-ae1e-de04cc510cc0" class="" dir="auto">(Si todavía no la renombraste.)</p><hr id="36f92e76-6b9d-806f-9e22-c4b68dbc6055" dir="auto"/><h2 id="36f92e76-6b9d-80e1-a82d-c15518430fb9" class="" dir="auto">27. Renombrar la clave <code>&quot;package&quot;</code> por <code>&quot;bariloche package&quot;</code></h2><pre id="36f92e76-6b9d-80f3-b19c-c78afd503de0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RENAME package &quot;bariloche package&quot;</code></pre><p id="36f92e76-6b9d-80fa-acfa-cb20c9320135" class="" dir="auto">Verificar:</p><pre id="36f92e76-6b9d-8088-acd2-fe870ee56e4c" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET &quot;bariloche package&quot;</code></pre><p id="36f92e76-6b9d-80c5-8897-da39def79aeb" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80eb-ad83-cf13be9e2cc7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Bariloche 3 days&quot;</code></pre><hr id="36f92e76-6b9d-80d8-b2a3-f4146c65f134" dir="auto"/><h2 id="36f92e76-6b9d-80f2-9e5d-c774284b4875" class="" dir="auto">28. ¿Qué comando se utiliza para renombrar una clave solo si el nombre destino no existe aún?</h2><p id="36f92e76-6b9d-8075-b7d8-fd2c32dd4d23" class="" dir="auto">El comando es:</p><pre id="36f92e76-6b9d-802d-bd3b-d8f9c6724390" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RENAMENX</code></pre><p id="36f92e76-6b9d-80e1-8523-f10734b896d7" class="" dir="auto">Ejemplo:</p><pre id="36f92e76-6b9d-8055-bc6f-c75f33a10192" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RENAMENX visits contador</code></pre><ul id="36f92e76-6b9d-80d2-8e3f-d4b983cdb40c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Renombra solo si <code>contador</code> no existe.</li></ul><ul id="36f92e76-6b9d-8071-8eb7-db24950a05ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si existe, Redis no hace el cambio.</li></ul><hr id="36f92e76-6b9d-80e8-946e-f313f9a17683" dir="auto"/><h2 id="36f92e76-6b9d-801e-a7ba-cb69edd2ee98" class="" dir="auto">29. Eliminar todas las claves</h2><pre id="36f92e76-6b9d-8017-832b-e407993f7611" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">FLUSHALL</code></pre><p id="36f92e76-6b9d-80e5-9bbe-ef714eb2353b" class="" dir="auto">Esto elimina todas las claves de todas las bases de datos Redis.</p><p id="36f92e76-6b9d-80cb-94d2-d666398d8709" class="" dir="auto">Verificar:</p><pre id="36f92e76-6b9d-80db-be19-c4261048197e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">KEYS *</code></pre><p id="36f92e76-6b9d-8020-a1bf-f7cb7374780a" class="" dir="auto">Resultado:</p><pre id="36f92e76-6b9d-80cc-bf8e-c84b025d2c5f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(empty array)</code></pre></div></details><p id="37592e76-6b9d-808b-baff-c19a59a9536f" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-80da-838b-e3daba478f53" class="" dir="auto">Sección 4 - Expiración de Claves</h3><p id="37592e76-6b9d-8052-894b-f7b4ecf4bd54" class="" dir="auto">30. Agregar una clave agency con el valor &quot;Cronos Tours&quot;.<br/>31. ¿Cuál es el tiempo de vida (TTL) de la clave agency?<br/>32. Agregar una expiración de 30 segundos a la clave agency.<br/>33. ¿Cuál es el tiempo de vida de la clave agency luego de agregar la expiración?<br/>34. Pasados los 30 segundos: ¿cuál es el TTL de agency? ¿Que retorna si se solicita el valor de agency?<br/>35. Agregar una clave agency con el valor &quot;Cronos Tours&quot; que expire en 20 segundos desde su creación.</p><details id="37592e76-6b9d-8073-9f7a-e3c198e739aa" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-8058-8f2b-ca9998368ad4" class="" dir="auto">30. Agregar una clave <code>agency</code> con el valor <code>&quot;Cronos Tours&quot;</code></h2><pre id="37592e76-6b9d-8049-8fe6-d9ab6c51dc6b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET agency &quot;Cronos Tours&quot;</code></pre><p id="37592e76-6b9d-80b7-a45d-c8abdab0ab80" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-80a3-93c5-c42833ee1c0c" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET agency</code></pre><p id="37592e76-6b9d-806f-b7de-e06a7fe4102b" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80ae-961b-efbc116df457" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Cronos Tours&quot;</code></pre><hr id="37592e76-6b9d-8070-8238-e5fc4aaeaa6e" dir="auto"/><h2 id="37592e76-6b9d-80f0-9ef5-d0adea5da3c5" class="" dir="auto">31. ¿Cuál es el tiempo de vida (TTL) de la clave <code>agency</code>?</h2><p id="37592e76-6b9d-808e-b9e3-dc0ba2884ac8" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80bf-a2f7-dc4e73b86326" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TTL agency</code></pre><p id="37592e76-6b9d-8015-99e8-ce414e6ea4e7" class="" dir="auto">Resultado esperado:</p><pre id="37592e76-6b9d-80cc-9272-f1423b4c235e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) -1</code></pre><h3 id="37592e76-6b9d-80e8-9556-d3b1e9567c84" class="" dir="auto">Significado</h3><ul id="37592e76-6b9d-80c4-bdc9-f20e203b6c78" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → la clave existe pero no tiene expiración.</li></ul><ul id="37592e76-6b9d-80c6-ba8f-ec0253754719" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>2</code> → la clave no existe.</li></ul><hr id="37592e76-6b9d-805a-8bb8-f7dcd4c12407" dir="auto"/><h2 id="37592e76-6b9d-80b0-a3a4-e25ab24eb8b0" class="" dir="auto">32. Agregar una expiración de 30 segundos a la clave <code>agency</code></h2><pre id="37592e76-6b9d-803a-9fc6-c0537ed3f82d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">EXPIRE agency 30</code></pre><p id="37592e76-6b9d-80ea-a8fe-cffcba8bcb1d" class="" dir="auto">Redis devuelve:</p><pre id="37592e76-6b9d-8096-a246-d6a9c814653a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 1</code></pre><p id="37592e76-6b9d-8073-b2f6-d992870fb47d" class="" dir="auto">porque la expiración fue aplicada correctamente.</p><hr id="37592e76-6b9d-80b8-89e8-d7fb6b021348" dir="auto"/><h2 id="37592e76-6b9d-807f-82be-f72d870575d2" class="" dir="auto">33. ¿Cuál es el tiempo de vida de la clave <code>agency</code> luego de agregar la expiración?</h2><p id="37592e76-6b9d-80c7-b990-d5234d5ede76" class="" dir="auto">Consultar inmediatamente:</p><pre id="37592e76-6b9d-801a-b613-edfa705ba9f4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TTL agency</code></pre><p id="37592e76-6b9d-8088-84f9-fd8d1aa443bf" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80a8-aff8-ceff53ef2847" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 29</code></pre><p id="37592e76-6b9d-807e-b122-dabf217bdd14" class="" dir="auto">o 30, dependiendo de cuándo ejecutes el comando.</p><hr id="37592e76-6b9d-8071-9873-ee098b2e1332" dir="auto"/><h2 id="37592e76-6b9d-803d-a319-fe5a1378b5f2" class="" dir="auto">34. Pasados los 30 segundos: ¿cuál es el TTL de <code>agency</code>? ¿Qué retorna si se solicita el valor?</h2><p id="37592e76-6b9d-8020-836c-dcae9047e0ab" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80eb-ac61-c9d05e839130" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TTL agency</code></pre><p id="37592e76-6b9d-802a-adc9-eae9c3d25adb" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-803d-b9ff-e1ea9606b1c7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) -2</code></pre><p id="37592e76-6b9d-80d6-a852-cfadf7be8054" class="" dir="auto">Luego:</p><pre id="37592e76-6b9d-8019-ab0f-dc721cabb98d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET agency</code></pre><p id="37592e76-6b9d-8051-9326-fd87d99c0337" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8025-89ad-ce97ee4237c1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(nil)</code></pre><h3 id="37592e76-6b9d-80f1-bb6a-e4bd31a37aa9" class="" dir="auto">Explicación</h3><p id="37592e76-6b9d-8052-87fe-f75dd991a324" class="" dir="auto">La clave expiró y Redis la eliminó automáticamente.</p><hr id="37592e76-6b9d-803d-818f-e80a3284695f" dir="auto"/><h2 id="37592e76-6b9d-80e9-8955-c11e231ece93" class="" dir="auto">35. Agregar una clave <code>agency</code> con el valor <code>&quot;Cronos Tours&quot;</code> que expire en 20 segundos desde su creación</h2><p id="37592e76-6b9d-80cd-926d-c2f703c47f59" class="" dir="auto">Se puede hacer en un solo comando usando <code>SET</code> con la opción <code>EX</code>:</p><pre id="37592e76-6b9d-807e-a625-eb19c32e20d2" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">SET agency &quot;Cronos Tours&quot; EX 20</code></pre><p id="37592e76-6b9d-80c1-a1ee-edac9ebc83c2" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-805d-a53e-fb7db063ee59" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TTL agency</code></pre><p id="37592e76-6b9d-8044-9759-d6ecd9f29a43" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-804a-8f0e-fe7e62e63411" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 19</code></pre><p id="37592e76-6b9d-805f-bf1d-e8748e6104ea" class="" dir="auto">Y consultar el valor:</p><pre id="37592e76-6b9d-80a8-8595-d8bc568b7862" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET agency</code></pre><p id="37592e76-6b9d-80c3-ae53-f0a4b5c421d4" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80e8-97ab-d88435346379" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;Cronos Tours&quot;</code></pre><p id="37592e76-6b9d-8091-a97b-c9d291713a3b" class="" dir="auto">Después de 20 segundos, la clave desaparecerá automáticamente.</p></div></details><p id="37592e76-6b9d-80b4-a3d0-c96b6f16ed00" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-8091-b26b-d7d63c7159b9" class="" dir="auto">Sección 5 - Listas</h3><p id="37592e76-6b9d-8060-83bf-f02c6d2b1fee" class="" dir="auto">36. Insertar una lista llamada pets con el valor &quot;dog&quot;.<br/>37. ¿Qué sucede si se ejecuta el comando GET sobre pets? ¿Cómo se obtienen los valores<br/>de una lista?<br/>38. Agregar a la lista pets el valor &quot;cat&quot; por la izquierda.<br/>39. Agregar a la lista pets el valor &quot;fish&quot; por la derecha.<br/>40. ¿Qué tipo de dato es el valor de pets?<br/>41. Eliminar el valor del extremo izquierdo de la lista.<br/>42. Eliminar el valor del extremo derecho de la lista.<br/>43. Agregar a una clave &quot;vuelo:ar389&quot; los valores: aep, mdz, brc, nqn y mdq.<br/>44. Ordenar los valores de la lista &quot;vuelo:ar389&quot;. ¿Qué sucede si se solicitan todos los<br/>valores de la lista luego de ordenarla?<br/>45. Insertar el valor &quot;fte&quot; inmediatamente después de &quot;brc&quot;.<br/>46. Insertar el valor &quot;ush&quot; inmediatamente antes de &quot;fte&quot;.<br/>47. Modificar el último elemento de la lista por &quot;sla&quot;.<br/>48. Obtener la cantidad de elementos de &quot;vuelo:ar389&quot;.<br/>49. Obtener el tercer valor de &quot;vuelo:ar389&quot;.<br/>50. Eliminar el valor &quot;aep&quot; de &quot;vuelo:ar389&quot;.<br/>51. Quedarse únicamente con los valores de las posiciones 3 a 5 de &quot;vuelo:ar389&quot;.<br/>52. Agregar en &quot;vuelo:ar389&quot; el valor &quot;fte&quot;. ¿Cuántas veces aparece ahora en la lista?</p><details id="37592e76-6b9d-807d-88ba-d296155c02ec" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-807d-8f98-c67583f3e242" class="" dir="auto">36. Insertar una lista llamada <code>pets</code> con el valor <code>&quot;dog&quot;</code></h2><pre id="37592e76-6b9d-8095-a404-d0108632a83b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LPUSH pets &quot;dog&quot;</code></pre><p id="37592e76-6b9d-808f-8992-ebd42d1f2972" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-8086-ae18-eacb06f3c45e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE pets 0 -1</code></pre><p id="37592e76-6b9d-8021-b2d3-ca2ee10bce34" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-801d-ab41-faa1f5b3e478" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;dog&quot;</code></pre><hr id="37592e76-6b9d-80d1-b3e2-fca8dccf98b8" dir="auto"/><h2 id="37592e76-6b9d-80dc-b3ed-ffbf33b2544c" class="" dir="auto">37. ¿Qué sucede si se ejecuta <code>GET pets</code>?</h2><pre id="37592e76-6b9d-80a2-8ee6-c35cb2d6063e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">GET pets</code></pre><p id="37592e76-6b9d-80c9-9953-fdb69df87f44" class="" dir="auto">Redis responde:</p><pre id="37592e76-6b9d-800f-83ca-c607dd8cbe46" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(error) WRONGTYPE Operation against a key holding the wrong kind of value</code></pre><p id="37592e76-6b9d-8035-a472-ea25872f025e" class="" dir="auto">Porque <code>GET</code> solo funciona con strings.</p><p id="37592e76-6b9d-8075-b3a2-d0e8530eccbe" class="" dir="auto">Para obtener valores de una lista:</p><pre id="37592e76-6b9d-80b8-9e94-e8a504804cfb" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE pets 0 -1</code></pre><ul id="37592e76-6b9d-806a-a6bb-ffe6dca04d4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → primer elemento.</li></ul><ul id="37592e76-6b9d-807c-9531-f5ca32b81031" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → último elemento.</li></ul><hr id="37592e76-6b9d-805c-953d-cd18edb6ac16" dir="auto"/><h2 id="37592e76-6b9d-806b-9470-cadb3d1d0e06" class="" dir="auto">38. Agregar a la lista <code>pets</code> el valor <code>&quot;cat&quot;</code> por la izquierda</h2><pre id="37592e76-6b9d-8041-a591-c5357587dfe5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LPUSH pets &quot;cat&quot;</code></pre><p id="37592e76-6b9d-8037-a9c3-f3386146b133" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-800e-993b-eed958a0fa07" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE pets 0 -1</code></pre><p id="37592e76-6b9d-80d1-b523-e7fc34479c1c" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-803a-ba6e-e842f165592e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;cat&quot;
+2) &quot;dog&quot;</code></pre><hr id="37592e76-6b9d-8029-864a-f215d3182115" dir="auto"/><h2 id="37592e76-6b9d-8049-8b99-ec69aaca0b3a" class="" dir="auto">39. Agregar a la lista <code>pets</code> el valor <code>&quot;fish&quot;</code> por la derecha</h2><pre id="37592e76-6b9d-8003-a85d-fc18a196491d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RPUSH pets &quot;fish&quot;</code></pre><p id="37592e76-6b9d-8054-95ff-e5949407d9c6" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8099-a0ec-f0a1bca70774" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE pets 0 -1</code></pre><p id="37592e76-6b9d-8030-97b9-e92503f1952d" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8029-851b-dbe77437d81b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;cat&quot;
+2) &quot;dog&quot;
+3) &quot;fish&quot;</code></pre><hr id="37592e76-6b9d-806c-809f-e360d99388c7" dir="auto"/><h2 id="37592e76-6b9d-80b5-843c-d6bf6a014f13" class="" dir="auto">40. ¿Qué tipo de dato es el valor de <code>pets</code>?</h2><pre id="37592e76-6b9d-8023-9b16-e2e3f1822d93" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">TYPE pets</code></pre><p id="37592e76-6b9d-8096-b7f5-db529c085081" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8029-bfee-f9425731adcb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">list</code></pre><hr id="37592e76-6b9d-8000-bdff-ed285f43b6e8" dir="auto"/><h2 id="37592e76-6b9d-80d2-9cd3-cf948bac6351" class="" dir="auto">41. Eliminar el valor del extremo izquierdo de la lista</h2><pre id="37592e76-6b9d-8031-85fd-c91188819cbf" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LPOP pets</code></pre><p id="37592e76-6b9d-8078-88b6-f57c487f8d49" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80f6-ae97-ce6a63745262" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;cat&quot;</code></pre><p id="37592e76-6b9d-8086-b2c4-dee5dbe9d1eb" class="" dir="auto">Lista actual:</p><pre id="37592e76-6b9d-80fe-a44f-c71b6b981d83" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE pets 0 -1</code></pre><pre id="37592e76-6b9d-8063-ab53-f2b4bae5d8c9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;dog&quot;
+2) &quot;fish&quot;</code></pre><hr id="37592e76-6b9d-80eb-acfa-d3d126be4d94" dir="auto"/><h2 id="37592e76-6b9d-80b9-8f3a-ff1896088e21" class="" dir="auto">42. Eliminar el valor del extremo derecho de la lista</h2><pre id="37592e76-6b9d-80f8-b0ae-cc3f39f76125" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RPOP pets</code></pre><p id="37592e76-6b9d-80fc-81a9-cc786b289d9e" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-807d-9552-cc58c3c6999d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;fish&quot;</code></pre><p id="37592e76-6b9d-80c3-89c3-d3a02a341d95" class="" dir="auto">Lista actual:</p><pre id="37592e76-6b9d-80e2-96ad-eed7f6baa2aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;dog&quot;</code></pre><hr id="37592e76-6b9d-8008-9e79-ffd7b7f2c20e" dir="auto"/><h1 id="37592e76-6b9d-8075-b31b-fab043865d3c" class="" dir="auto">Lista de vuelos</h1><h2 id="37592e76-6b9d-800c-a5dd-e84db46f330b" class="" dir="auto">43. Agregar a una clave <code>&quot;vuelo:ar389&quot;</code> los valores: aep, mdz, brc, nqn y mdq</h2><pre id="37592e76-6b9d-809f-b599-df9c54948a24" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RPUSH vuelo:ar389 aep mdz brc nqn mdq</code></pre><p id="37592e76-6b9d-80f1-9c29-ef56e8665316" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80d1-96b6-c404d89ee742" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-80c4-88e9-deb50327fb3d" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-802c-aa38-ce613fc1a1ba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;mdz&quot;
+3) &quot;brc&quot;
+4) &quot;nqn&quot;
+5) &quot;mdq&quot;</code></pre><hr id="37592e76-6b9d-801d-be36-c1ca48818514" dir="auto"/><h2 id="37592e76-6b9d-80ef-904f-c8860ed81320" class="" dir="auto">44. Ordenar los valores de la lista <code>&quot;vuelo:ar389&quot;</code></h2><p id="37592e76-6b9d-80da-8b2e-db67f648e461" class="" dir="auto">Para ordenar alfabéticamente tenés que usar la opción <strong>ALPHA</strong>:</p><pre id="37592e76-6b9d-8032-bd43-fc2eb3055977" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SORT vuelo:ar389 ALPHA</code></pre><p id="37592e76-6b9d-80ed-a43d-f1f68c4440f0" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80b3-bf14-e383b80ed93e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;brc&quot;
+3) &quot;mdq&quot;
+4) &quot;mdz&quot;
+5) &quot;nqn&quot;</code></pre><p id="37592e76-6b9d-80cf-a1e7-d1d789412ac5" class="" dir="auto">Y si después consultás la lista:</p><pre id="37592e76-6b9d-80ff-81f3-c108c3a30555" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-807c-b758-d6ac8cb8330c" class="" dir="auto">seguirás viendo:</p><pre id="37592e76-6b9d-807a-aa53-ff4ec25950b5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;mdz&quot;
+3) &quot;brc&quot;
+4) &quot;nqn&quot;
+5) &quot;mdq&quot;</code></pre><p id="37592e76-6b9d-8047-b7cb-c23b565521cd" class="" dir="auto">porque <code><strong>SORT</strong></code><strong> no modifica la lista</strong>, solo devuelve los elementos ordenados. Si quisieras guardar el resultado ordenado en otra clave, podrías usar:</p><pre id="37592e76-6b9d-80d8-8bb3-f5da2ca71a8d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SORT vuelo:ar389 ALPHA STORE vuelo:ar389:ordenado</code></pre><p id="37592e76-6b9d-80f6-8332-fdad5d546409" class="" dir="auto">y luego consultar:</p><pre id="37592e76-6b9d-80ea-9336-e09c175a431f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389:ordenado 0 -1</code></pre><hr id="37592e76-6b9d-80e2-90f4-e5f5b997162c" dir="auto"/><h2 id="37592e76-6b9d-8081-acf7-e6bc2a18ca5a" class="" dir="auto">45. Insertar el valor <code>&quot;fte&quot;</code> inmediatamente después de <code>&quot;brc&quot;</code></h2><pre id="37592e76-6b9d-801d-9e42-e159db2cb0d9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LINSERT vuelo:ar389 AFTER brc fte</code></pre><p id="37592e76-6b9d-80b8-b9a4-eea3be6f6bfd" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8097-ae94-cc42785f2159" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;mdz&quot;
+3) &quot;brc&quot;
+4) &quot;fte&quot;
+5) &quot;nqn&quot;
+6) &quot;mdq&quot;</code></pre><hr id="37592e76-6b9d-80bf-ab1a-ef6498b1aa2c" dir="auto"/><h2 id="37592e76-6b9d-800f-bf10-c765d86ddd28" class="" dir="auto">46. Insertar el valor <code>&quot;ush&quot;</code> inmediatamente antes de <code>&quot;fte&quot;</code></h2><pre id="37592e76-6b9d-8078-ba5f-ffc775ed4338" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LINSERT vuelo:ar389 BEFORE fte ush</code></pre><p id="37592e76-6b9d-8000-a937-d33fa104a6ce" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8094-a600-fa0f0a45e1ba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;mdz&quot;
+3) &quot;brc&quot;
+4) &quot;ush&quot;
+5) &quot;fte&quot;
+6) &quot;nqn&quot;
+7) &quot;mdq&quot;</code></pre><hr id="37592e76-6b9d-8096-a986-d44a0914f196" dir="auto"/><h2 id="37592e76-6b9d-80c8-a2c0-e9d3f9d6e5f4" class="" dir="auto">47. Modificar el último elemento de la lista por <code>&quot;sla&quot;</code></h2><p id="37592e76-6b9d-8047-a10f-eb3b14d26ce5" class="" dir="auto">El último elemento tiene índice <code>-1</code>, pero <code>LSET</code> requiere índice positivo.</p><p id="37592e76-6b9d-800f-a56e-ce2d1f2905a7" class="" dir="auto">Actualmente:</p><pre id="37592e76-6b9d-803f-8076-eb01d04e3fee" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0 aep
+1 mdz
+2 brc
+3 ush
+4 fte
+5 nqn
+6 mdq</code></pre><p id="37592e76-6b9d-8093-b050-eb018e864e64" class="" dir="auto">Entonces:</p><pre id="37592e76-6b9d-80dd-803f-c4fccd4ef749" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LSET vuelo:ar389 6 sla</code></pre><p id="37592e76-6b9d-808b-aaf0-c4edda3aaae0" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8025-b948-ca05f8f56beb" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-8009-aefd-f04f34e1c7fc" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80c3-b3b6-de76eed6e44f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;aep&quot;
+2) &quot;mdz&quot;
+3) &quot;brc&quot;
+4) &quot;ush&quot;
+5) &quot;fte&quot;
+6) &quot;nqn&quot;
+7) &quot;sla&quot;</code></pre><hr id="37592e76-6b9d-809c-a40f-c28609fa417f" dir="auto"/><h2 id="37592e76-6b9d-80da-b45b-cf0a06de6df8" class="" dir="auto">48. Obtener la cantidad de elementos de <code>&quot;vuelo:ar389&quot;</code></h2><pre id="37592e76-6b9d-8020-aa96-d08953f5c153" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LLEN vuelo:ar389</code></pre><p id="37592e76-6b9d-80cb-b790-d3464b95146b" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-807d-b711-e01b1b7bee9f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 7</code></pre><hr id="37592e76-6b9d-8002-b01b-cbfbebd907b6" dir="auto"/><h2 id="37592e76-6b9d-8073-8338-ca88e7461c26" class="" dir="auto">49. Obtener el tercer valor de <code>&quot;vuelo:ar389&quot;</code></h2><p id="37592e76-6b9d-80ab-8dab-f6d981e72301" class="" dir="auto">Los índices empiezan en 0:</p><pre id="37592e76-6b9d-809b-a738-ee50d2630b70" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0 aep
+1 mdz
+2 brc</code></pre><p id="37592e76-6b9d-804f-9884-c261c2139521" class="" dir="auto">Entonces:</p><pre id="37592e76-6b9d-808f-8d08-d8f6ba519408" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LINDEX vuelo:ar389 2</code></pre><p id="37592e76-6b9d-80a3-810d-ed160fda9a7e" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8095-9fc0-e23db13d629e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;brc&quot;</code></pre><hr id="37592e76-6b9d-809d-900f-ecfbadefb1b8" dir="auto"/><h2 id="37592e76-6b9d-8054-bc9c-d709cb5abca1" class="" dir="auto">50. Eliminar el valor <code>&quot;aep&quot;</code> de <code>&quot;vuelo:ar389&quot;</code></h2><pre id="37592e76-6b9d-8054-ba1c-f33b177acaa5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LREM vuelo:ar389 1 aep</code></pre><p id="37592e76-6b9d-80f6-9798-f8640fb1e939" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8035-b952-e0fdf07bd32f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-804c-b234-cfae1e3056eb" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8044-ae02-f962cebae748" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;mdz&quot;
+2) &quot;brc&quot;
+3) &quot;ush&quot;
+4) &quot;fte&quot;
+5) &quot;nqn&quot;
+6) &quot;sla&quot;</code></pre><hr id="37592e76-6b9d-806a-a6ba-d3e02bb345f7" dir="auto"/><h2 id="37592e76-6b9d-8024-9242-e9cc0a8d3a23" class="" dir="auto">51. Quedarse únicamente con los valores de las posiciones 3 a 5</h2><p id="37592e76-6b9d-806d-b5a5-d71948bdb639" class="" dir="auto">Tomando la lista actual:</p><pre id="37592e76-6b9d-808b-b38a-dfe88797bf81" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0 mdz
+1 brc
+2 ush
+3 fte
+4 nqn
+5 sla</code></pre><pre id="37592e76-6b9d-80cd-a4eb-fb1c2c843c3f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LTRIM vuelo:ar389 3 5</code></pre><p id="37592e76-6b9d-8000-b0f9-da61ec52f38f" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80c9-bd92-e0b561cfd3be" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-801c-8844-cdd96c28baec" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-802c-b375-c565e4b04710" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;fte&quot;
+2) &quot;nqn&quot;
+3) &quot;sla&quot;</code></pre><hr id="37592e76-6b9d-80c1-9215-eaa668f2aaab" dir="auto"/><h2 id="37592e76-6b9d-8038-85b9-d9a2b85718a7" class="" dir="auto">52. Agregar en <code>&quot;vuelo:ar389&quot;</code> el valor <code>&quot;fte&quot;</code></h2><pre id="37592e76-6b9d-800f-a359-ec59d01d3327" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">RPUSH vuelo:ar389 fte</code></pre><p id="37592e76-6b9d-8028-9733-e1e1bf4ef52f" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8051-8427-f0e48d9815a2" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">LRANGE vuelo:ar389 0 -1</code></pre><p id="37592e76-6b9d-8037-b19b-ddcfa1dda298" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8090-83bf-eae82fd0bd02" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;fte&quot;
+2) &quot;nqn&quot;
+3) &quot;sla&quot;
+4) &quot;fte&quot;</code></pre><h3 id="37592e76-6b9d-80fe-a07d-c6cb162c20cb" class="" dir="auto">¿Cuántas veces aparece ahora?</h3><pre id="37592e76-6b9d-809c-b459-ccc33a38a42d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">2 veces</code></pre><p id="37592e76-6b9d-8004-825b-d7411e19d88d" class="" dir="auto">(<code>fte</code> aparece en la posición 0 y en la posición 3).</p></div></details><p id="37592e76-6b9d-8070-8a1c-f2833e311584" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-809d-ada0-efc8153e6982" class="" dir="auto">Sección 6 - Conjuntos (Sets)</h3><p id="37592e76-6b9d-8013-bf35-e456c22ac451" class="" dir="auto">53. Agregar un conjunto llamado airports con los siguientes valores:<br/>eze aep nqn mdz mdq ush fte sla aep nqn brc cpc juj aep tuc eqs<br/>54. ¿Cuántos valores tiene el conjunto? ¿Por qué puede diferir de la cantidad de valores<br/>ingresados?<br/>55. Listar los valores del conjunto airports.<br/>56. Quitar el valor &quot;cpc&quot; del conjunto airports.<br/>57. Quitar un valor aleatorio del conjunto airports.<br/>58. ¿Qué cantidad de valores tiene airports ahora?<br/>59. Comprobar si &quot;cpc&quot; es miembro del conjunto airports.<br/>60. Mover los valores &quot;sla&quot; y &quot;juj&quot; a un nuevo conjunto denominado noa_airports.<br/>61. Obtener la unión de los conjuntos airports y noa_airports. ¿Modifica los conjuntos<br/>originales?<br/>62. Realizar la unión de airports y noa_airports y almacenar el resultado en un nuevo<br/>conjunto llamado total_airports.<br/>63. Realizar la intersección entre total_airports y noa_airports.<br/>64. Realizar la diferencia entre total_airports y noa_airports.</p><details id="37592e76-6b9d-80c5-b96a-e23c8227f3db" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-800c-a31c-c98e17cca424" class="" dir="auto">53. Agregar un conjunto llamado <code>airports</code></h2><pre id="37592e76-6b9d-8008-a356-d4cecd640e4a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SADD airports eze aep nqn mdz mdq ush fte sla aep nqn brc cpc juj aep tuc eqs</code></pre><p id="37592e76-6b9d-80dc-b767-c86039e7678d" class="" dir="auto">Redis devolverá la cantidad de elementos <strong>únicos</strong> agregados.</p><hr id="37592e76-6b9d-8068-b550-f3423674b048" dir="auto"/><h2 id="37592e76-6b9d-80d1-87fb-d878318cb1e5" class="" dir="auto">54. ¿Cuántos valores tiene el conjunto? ¿Por qué puede diferir?</h2><p id="37592e76-6b9d-80f8-a97d-c4e931406eaa" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80cf-95d7-cd4b08ef103c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SCARD airports</code></pre><p id="37592e76-6b9d-803d-861b-d9fdb6fa2a44" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8076-863b-f0571b03774f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 13</code></pre><h3 id="37592e76-6b9d-802e-9e71-e1a8b48f5512" class="" dir="auto">¿Por qué?</h3><p id="37592e76-6b9d-80b0-83af-cec2ad3de823" class="" dir="auto">Porque un <strong>Set no permite duplicados</strong>.</p><p id="37592e76-6b9d-8050-951c-dddac315f450" class="" dir="auto">En los datos ingresados:</p><pre id="37592e76-6b9d-80b4-b739-e915460b6797" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">eze aep nqn mdz mdq ush fte sla aep nqn brc cpc juj aep tuc eqs</code></pre><ul id="37592e76-6b9d-8071-a1a4-e8feb544ede8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>aep</code> aparece 3 veces.</li></ul><ul id="37592e76-6b9d-80d7-a698-f9b360fdf0ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>nqn</code> aparece 2 veces.</li></ul><p id="37592e76-6b9d-8024-bec1-d50176bbcaa4" class="" dir="auto">Redis almacena una sola copia de cada valor.</p><hr id="37592e76-6b9d-80a9-a313-c300834d130f" dir="auto"/><h2 id="37592e76-6b9d-8019-b360-e50587a3d9ad" class="" dir="auto">55. Listar los valores del conjunto <code>airports</code></h2><pre id="37592e76-6b9d-8091-b160-c8eb6bfcab52" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMEMBERS airports</code></pre><p id="37592e76-6b9d-80e0-8254-d2318007478d" class="" dir="auto">⚠️ El orden puede variar porque los Sets son conjuntos no ordenados.</p><hr id="37592e76-6b9d-804d-971e-d776fb294e4f" dir="auto"/><h2 id="37592e76-6b9d-80cc-8f29-e2eba6725632" class="" dir="auto">56. Quitar el valor <code>&quot;cpc&quot;</code></h2><pre id="37592e76-6b9d-80c5-a208-ce714e8dcf34" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SREM airports cpc</code></pre><p id="37592e76-6b9d-8047-aaac-eebd597d30fc" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-8083-b19a-d38f39185b86" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMEMBERS airports</code></pre><hr id="37592e76-6b9d-80f4-a818-e9343c2457ae" dir="auto"/><h2 id="37592e76-6b9d-8052-8e6e-f1f5838f69df" class="" dir="auto">57. Quitar un valor aleatorio del conjunto</h2><pre id="37592e76-6b9d-8074-9da4-eb94da37e82a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SPOP airports</code></pre><p id="37592e76-6b9d-805f-99a3-ea7d64fc97a8" class="" dir="auto">Redis devolverá un elemento cualquiera y lo eliminará.</p><p id="37592e76-6b9d-801f-a623-cf28f43c3451" class="" dir="auto">Ejemplo:</p><pre id="37592e76-6b9d-80b5-8ec3-e827a75b6a92" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;mdq&quot;</code></pre><p id="37592e76-6b9d-80b2-9179-f22bb43f572a" class="" dir="auto">(El valor real puede ser otro.)</p><hr id="37592e76-6b9d-802d-8ae0-ef58f078d6e6" dir="auto"/><h2 id="37592e76-6b9d-8093-97a3-f50e14b9b002" class="" dir="auto">58. ¿Qué cantidad de valores tiene ahora?</h2><p id="37592e76-6b9d-8055-bd08-de724d11f866" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8065-a997-c84295c99f1c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SCARD airports</code></pre><p id="37592e76-6b9d-809e-9583-cd962ea4e788" class="" dir="auto">Si inicialmente había 13:</p><ul id="37592e76-6b9d-803e-a23e-ce79d9c8c83c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Eliminaste <code>cpc</code> → 12</li></ul><ul id="37592e76-6b9d-8060-a3df-e074ccc2e3f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Eliminaste uno aleatorio → 11</li></ul><p id="37592e76-6b9d-80d1-8f10-e4d117c3a8c7" class="" dir="auto">Resultado esperado:</p><pre id="37592e76-6b9d-8049-8326-df45ad1d4522" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 11</code></pre><hr id="37592e76-6b9d-8074-a423-ebdf7010f74c" dir="auto"/><h2 id="37592e76-6b9d-8089-b183-c1f4778293f2" class="" dir="auto">59. Comprobar si <code>&quot;cpc&quot;</code> es miembro del conjunto</h2><pre id="37592e76-6b9d-8040-8bcb-d1928dfa9ddf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SISMEMBER airports cpc</code></pre><p id="37592e76-6b9d-80ca-935b-e34e5c62c5ea" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-809b-a279-e4ae102d7b28" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 0</code></pre><ul id="37592e76-6b9d-8061-85bf-d5f6fede5810" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → pertenece</li></ul><ul id="37592e76-6b9d-80cd-ae91-cba5169ba4a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → no pertenece</li></ul><hr id="37592e76-6b9d-80be-ba06-e99427c3416e" dir="auto"/><h2 id="37592e76-6b9d-80ca-9f48-e258a3f1f1a3" class="" dir="auto">60. Mover <code>&quot;sla&quot;</code> y <code>&quot;juj&quot;</code> a un nuevo conjunto <code>noa_airports</code></h2><p id="37592e76-6b9d-8085-8daa-e37fe8821ad5" class="" dir="auto">Crear primero el conjunto destino moviendo cada elemento:</p><pre id="37592e76-6b9d-806b-8bf8-c04950b3a992" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMOVE airports noa_airports sla</code></pre><pre id="37592e76-6b9d-8011-815b-dc1b0b0bd933" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMOVE airports noa_airports juj</code></pre><p id="37592e76-6b9d-8061-8c01-fccc28cd4c0e" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-809e-bb93-d2b476a2bdcf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMEMBERS noa_airports</code></pre><p id="37592e76-6b9d-809a-ab46-dbcbdb2f9573" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8026-903f-cf88f3893436" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;sla&quot;
+2) &quot;juj&quot;</code></pre><hr id="37592e76-6b9d-8001-92ff-cc71ce52b85b" dir="auto"/><h2 id="37592e76-6b9d-8068-b766-f0e2fd406981" class="" dir="auto">61. Obtener la unión de <code>airports</code> y <code>noa_airports</code></h2><pre id="37592e76-6b9d-8096-acfd-e7deb473353e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SUNION airports noa_airports</code></pre><h3 id="37592e76-6b9d-800a-a12a-d519c9e4f64c" class="" dir="auto">¿Modifica los conjuntos originales?</h3><p id="37592e76-6b9d-80d8-bfc0-cf42f470d31d" class="" dir="auto"><strong>No.</strong></p><p id="37592e76-6b9d-8068-be70-ca2b79aa11e4" class="" dir="auto"><code>SUNION</code> solamente devuelve el resultado.</p><p id="37592e76-6b9d-80dc-a126-f921210a5c06" class="" dir="auto">Verificando:</p><pre id="37592e76-6b9d-8082-8ef2-e9784e237da7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SCARD airports</code></pre><p id="37592e76-6b9d-80f6-9e2d-d95bbea0ed23" class="" dir="auto">y</p><pre id="37592e76-6b9d-80c6-a310-fec5f68e657a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SCARD noa_airports</code></pre><p id="37592e76-6b9d-80be-8aed-d5d3c1bd28a7" class="" dir="auto">verás que siguen iguales.</p><hr id="37592e76-6b9d-806a-b50b-d7635c2c709a" dir="auto"/><h2 id="37592e76-6b9d-8042-9b34-f98fd9d14687" class="" dir="auto">62. Realizar la unión y almacenarla en <code>total_airports</code></h2><pre id="37592e76-6b9d-805b-a5fd-f325af3995a2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SUNIONSTORE total_airports airports noa_airports</code></pre><p id="37592e76-6b9d-8087-899c-e1e51da14141" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-804c-8c8d-f712bb0c6318" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SMEMBERS total_airports</code></pre><hr id="37592e76-6b9d-805d-8052-e3674b70c9b5" dir="auto"/><h2 id="37592e76-6b9d-80d3-9940-ff0a29639370" class="" dir="auto">63. Realizar la intersección entre <code>total_airports</code> y <code>noa_airports</code></h2><pre id="37592e76-6b9d-80bc-82fa-ff4ac34a4008" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SINTER total_airports noa_airports</code></pre><p id="37592e76-6b9d-8041-8161-f02b9a9791ee" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8032-9355-fa1119a3b319" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;sla&quot;
+2) &quot;juj&quot;</code></pre><p id="37592e76-6b9d-80a0-8682-e411009e6032" class="" dir="auto">porque ambos pertenecen a los dos conjuntos.</p><hr id="37592e76-6b9d-80e6-b261-db5dc5718f3f" dir="auto"/><h2 id="37592e76-6b9d-8069-9763-f5812dfb76d7" class="" dir="auto">64. Realizar la diferencia entre <code>total_airports</code> y <code>noa_airports</code></h2><pre id="37592e76-6b9d-801b-b656-fae219b3484d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SDIFF total_airports noa_airports</code></pre><p id="37592e76-6b9d-80e9-abe9-fafaa49772f9" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80c2-8995-d88200cf8547" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;eze&quot;
+2) &quot;aep&quot;
+3) &quot;mdz&quot;
+4) &quot;nqn&quot;
+5) &quot;fte&quot;
+6) &quot;tuc&quot;
+7) &quot;eqs&quot;
+8) &quot;ush&quot;
+9) &quot;brc&quot;</code></pre><p id="37592e76-6b9d-8062-aecc-c94ebaecabf0" class="" dir="auto">(Dependiendo de cuál haya sido el elemento eliminado aleatoriamente en el punto 57, puede variar uno de los valores.)</p><h3 id="37592e76-6b9d-8042-a9b2-ea9a6b5629be" class="" dir="auto">Resumen de comandos de Sets usados</h3><table id="37592e76-6b9d-80d6-a056-c9ed3d48ccae" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37592e76-6b9d-800c-bd34-ca7ca31d5bcb" dir="ltr"><th id="PCU=" class="simple-table-header-color simple-table-header">Operación</th><th id="s[ci" class="simple-table-header-color simple-table-header">Comando</th></tr></thead><tbody><tr id="37592e76-6b9d-8080-8207-cce235990005" dir="ltr"><td id="PCU=" class="">Agregar</td><td id="s[ci" class=""><code>SADD</code></td></tr><tr id="37592e76-6b9d-805a-9108-db677d6bd00a" dir="ltr"><td id="PCU=" class="">Listar</td><td id="s[ci" class=""><code>SMEMBERS</code></td></tr><tr id="37592e76-6b9d-80f5-bb9c-fdd2c3940dea" dir="ltr"><td id="PCU=" class="">Cantidad</td><td id="s[ci" class=""><code>SCARD</code></td></tr><tr id="37592e76-6b9d-80de-bf30-dae6f9a1ea06" dir="ltr"><td id="PCU=" class="">Eliminar</td><td id="s[ci" class=""><code>SREM</code></td></tr><tr id="37592e76-6b9d-80b2-a8c0-e9f5deb8dc5b" dir="ltr"><td id="PCU=" class="">Eliminar aleatorio</td><td id="s[ci" class=""><code>SPOP</code></td></tr><tr id="37592e76-6b9d-80fc-b020-d84a51a1df53" dir="ltr"><td id="PCU=" class="">Verificar pertenencia</td><td id="s[ci" class=""><code>SISMEMBER</code></td></tr><tr id="37592e76-6b9d-80ba-b14e-e45c1cfcce98" dir="ltr"><td id="PCU=" class="">Mover entre sets</td><td id="s[ci" class=""><code>SMOVE</code></td></tr><tr id="37592e76-6b9d-80c9-975d-f6f1d301bbe7" dir="ltr"><td id="PCU=" class="">Unión</td><td id="s[ci" class=""><code>SUNION</code></td></tr><tr id="37592e76-6b9d-8017-b870-c007cd6d69cb" dir="ltr"><td id="PCU=" class="">Unión almacenada</td><td id="s[ci" class=""><code>SUNIONSTORE</code></td></tr><tr id="37592e76-6b9d-80bc-81a9-c3f1154023be" dir="ltr"><td id="PCU=" class="">Intersección</td><td id="s[ci" class=""><code>SINTER</code></td></tr><tr id="37592e76-6b9d-80c8-a920-d866f2323343" dir="ltr"><td id="PCU=" class="">Diferencia</td><td id="s[ci" class=""><code>SDIFF</code></td></tr></tbody></table></div></details><p id="37592e76-6b9d-807e-afa1-df283c2410b7" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-80f3-8b4a-fb8057923eb0" class="" dir="auto">Sección 7 - Conjuntos Ordenados (Sorted Sets)</h3><p id="37592e76-6b9d-80a9-b614-cdf373a6f383" class="" dir="auto">65. Agregar a un conjunto ordenado llamado passengers los siguientes datos (score<br/>nombre):<br/>2.5 federico 4 alejandra 3 julian 1 ivan 2 tomas 2 luciana 2.4<br/>natalia<br/>66. Obtener los valores del conjunto passengers.<br/>67. Actualizar el score de luciana a 2.7.<br/>68. Agregar al conjunto passengers a silvia con score 5.1.<br/>69. Incrementar en 2 el score de alejandra.<br/>70. Obtener los valores del conjunto passengers con sus scores.<br/>71. Obtener los valores del conjunto passengers con sus scores en orden inverso.<br/>72. Obtener la cantidad de elementos del conjunto passengers.<br/>73. Obtener la cantidad de elementos que tienen scores entre 2 y 3.<br/>74. Obtener el ranking de julian en el conjunto passengers.<br/>75. Obtener el score de tomas en el conjunto passengers.<br/>76. Extraer el elemento con menor score del conjunto passengers.<br/>77. Extraer el elemento con mayor score del conjunto passengers.<br/>78. Eliminar del conjunto passengers al valor silvia.</p><details id="37592e76-6b9d-80a9-93f6-d6beb44427e2" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-80ea-a5a4-cdb16bdda35b" class="" dir="auto">65. Agregar al conjunto ordenado <code>passengers</code></h2><pre id="37592e76-6b9d-80ed-a72c-c2989b4ca823" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZADD passengers \
+2.5 federico \
+4 alejandra \
+3 julian \
+1 ivan \
+2 tomas \
+2 luciana \
+2.4 natalia</code></pre><p id="37592e76-6b9d-8086-b657-e3ed32422d02" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-8005-9f82-fbc8a7366022" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE passengers 0 -1</code></pre><hr id="37592e76-6b9d-8026-be1f-d0f833466997" dir="auto"/><h2 id="37592e76-6b9d-80a8-b6b1-e343af26b13f" class="" dir="auto">66. Obtener los valores del conjunto <code>passengers</code></h2><pre id="37592e76-6b9d-80b5-b17f-d9f41363f5d3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE passengers 0 -1</code></pre><p id="37592e76-6b9d-8047-9935-eef85e39bcef" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80af-84e8-f4de045ef0f6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;ivan&quot;
+2) &quot;tomas&quot;
+3) &quot;luciana&quot;
+4) &quot;natalia&quot;
+5) &quot;federico&quot;
+6) &quot;julian&quot;
+7) &quot;alejandra&quot;</code></pre><p id="37592e76-6b9d-807b-a52d-fe5173d66137" class="" dir="auto">Se ordenan automáticamente por score ascendente.</p><hr id="37592e76-6b9d-8072-ba8e-ca37400ca1e1" dir="auto"/><h2 id="37592e76-6b9d-803f-ac99-d10913f63dee" class="" dir="auto">67. Actualizar el score de <code>luciana</code> a 2.7</h2><pre id="37592e76-6b9d-8040-8348-d41ee747f09e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZADD passengers 2.7 luciana</code></pre><p id="37592e76-6b9d-801d-89da-fb1233d22728" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-8086-bcca-c5a87d17455a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZSCORE passengers luciana</code></pre><p id="37592e76-6b9d-80df-abe1-c991c8413490" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8014-9153-c37347344a4e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;2.7&quot;</code></pre><hr id="37592e76-6b9d-809c-9b9c-ee9c5e1556d2" dir="auto"/><h2 id="37592e76-6b9d-8091-b120-d23ee40a0b5f" class="" dir="auto">68. Agregar a <code>silvia</code> con score 5.1</h2><pre id="37592e76-6b9d-80cf-a997-c7845a398c5c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZADD passengers 5.1 silvia</code></pre><hr id="37592e76-6b9d-8072-b37e-f74e7152407a" dir="auto"/><h2 id="37592e76-6b9d-80b4-8882-dbd5f4be11a9" class="" dir="auto">69. Incrementar en 2 el score de <code>alejandra</code></h2><pre id="37592e76-6b9d-80a9-bdb9-ed5c85534e08" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZINCRBY passengers 2 alejandra</code></pre><p id="37592e76-6b9d-8067-895e-f305a203f934" class="" dir="auto">Consultar:</p><pre id="37592e76-6b9d-80a7-978f-fb33fb2fcf2f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZSCORE passengers alejandra</code></pre><p id="37592e76-6b9d-80a5-89b1-fe40c4d6d2a1" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8057-a6e5-d1dae8558c42" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;6&quot;</code></pre><p id="37592e76-6b9d-8085-bc0d-dbd2741a2116" class="" dir="auto">(4 + 2)</p><hr id="37592e76-6b9d-80b1-8839-d1f1316e28ec" dir="auto"/><h2 id="37592e76-6b9d-801c-a70d-c857a353f458" class="" dir="auto">70. Obtener los valores con sus scores</h2><pre id="37592e76-6b9d-8006-9b00-edfbca0ba0e9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE passengers 0 -1 WITHSCORES</code></pre><p id="37592e76-6b9d-8075-9120-c2cfe51b225f" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80dd-b2a9-e39ecac60525" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;ivan&quot;
+2) &quot;1&quot;
+3) &quot;tomas&quot;
+4) &quot;2&quot;
+5) &quot;natalia&quot;
+6) &quot;2.4&quot;
+7) &quot;federico&quot;
+8) &quot;2.5&quot;
+9) &quot;luciana&quot;
+10) &quot;2.7&quot;
+11) &quot;julian&quot;
+12) &quot;3&quot;
+13) &quot;silvia&quot;
+14) &quot;5.1&quot;
+15) &quot;alejandra&quot;
+16) &quot;6&quot;</code></pre><hr id="37592e76-6b9d-801b-9a6b-cb936535be15" dir="auto"/><h2 id="37592e76-6b9d-80b4-aceb-f2f680bcae88" class="" dir="auto">71. Obtener los valores con sus scores en orden inverso</h2><pre id="37592e76-6b9d-8017-9d96-d8173d198688" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZREVRANGE passengers 0 -1 WITHSCORES</code></pre><p id="37592e76-6b9d-80b7-84f0-d7c230f70167" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80ec-8f79-da3853d824b2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;alejandra&quot;
+2) &quot;6&quot;
+3) &quot;silvia&quot;
+4) &quot;5.1&quot;
+5) &quot;julian&quot;
+6) &quot;3&quot;
+...</code></pre><hr id="37592e76-6b9d-80c2-a002-fd239a991fbd" dir="auto"/><h2 id="37592e76-6b9d-80fe-9d88-d0a108d97804" class="" dir="auto">72. Obtener la cantidad de elementos</h2><pre id="37592e76-6b9d-8026-9c41-c417d1e49ae0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZCARD passengers</code></pre><p id="37592e76-6b9d-80a0-b6e9-ec750bf1a56f" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8041-a08f-e5355bde3c86" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 8</code></pre><hr id="37592e76-6b9d-8010-8934-db595e7d0d1a" dir="auto"/><h2 id="37592e76-6b9d-80b1-ab92-e9916d3bc42a" class="" dir="auto">73. Obtener la cantidad de elementos con score entre 2 y 3</h2><pre id="37592e76-6b9d-8073-b1f3-d1cfc7001351" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZCOUNT passengers 2 3</code></pre><p id="37592e76-6b9d-80eb-8c5f-cfa02955ed68" class="" dir="auto">Elementos:</p><pre id="37592e76-6b9d-8078-aa96-c131886913ba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">tomas     2
+natalia   2.4
+federico  2.5
+luciana   2.7
+julian    3</code></pre><p id="37592e76-6b9d-80a1-ad0f-c25f77de2b4a" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8064-b293-eee0e03804b4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 5</code></pre><hr id="37592e76-6b9d-80f9-9aac-de3d2eab8f66" dir="auto"/><h2 id="37592e76-6b9d-80c2-9f27-ca9c99071ca1" class="" dir="auto">74. Obtener el ranking de <code>julian</code></h2><pre id="37592e76-6b9d-80a2-b68d-d3d6d6639891" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANK passengers julian</code></pre><p id="37592e76-6b9d-800a-b5ab-e53691258591" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-805e-afab-cdc87fff86d9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 5</code></pre><p id="37592e76-6b9d-8023-ad91-edd44d0d5c3a" class="" dir="auto">⚠️ Redis comienza a contar desde 0.</p><p id="37592e76-6b9d-807e-be94-ccd180f8319c" class="" dir="auto">Posición humana:</p><pre id="37592e76-6b9d-80c9-ab78-c6333ccab578" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">6°</code></pre><p id="37592e76-6b9d-80c5-bda8-dc161c05238d" class="" dir="auto">Si querés el ranking descendente:</p><pre id="37592e76-6b9d-8095-b014-e401945ec363" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZREVRANK passengers julian</code></pre><hr id="37592e76-6b9d-8083-a63b-f95551997635" dir="auto"/><h2 id="37592e76-6b9d-80bf-945a-d0c6e37ff011" class="" dir="auto">75. Obtener el score de <code>tomas</code></h2><pre id="37592e76-6b9d-8001-8df1-da65aa575b22" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZSCORE passengers tomas</code></pre><p id="37592e76-6b9d-800a-a7b5-c9115fd263f3" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8074-ac16-cd4d7d2fc8ca" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;2&quot;</code></pre><hr id="37592e76-6b9d-8033-95c1-d2a028c802fc" dir="auto"/><h2 id="37592e76-6b9d-80d3-b00b-d5d5e5629764" class="" dir="auto">76. Extraer el elemento con menor score</h2><pre id="37592e76-6b9d-8036-9521-f9ae0f347c23" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZPOPMIN passengers</code></pre><p id="37592e76-6b9d-8017-b3b4-f99d27fadc8a" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-800d-8eff-f55ec87fcf63" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;ivan&quot;
+2) &quot;1&quot;</code></pre><p id="37592e76-6b9d-8062-987d-d9a7304807ad" class="" dir="auto">Y además queda eliminado del conjunto.</p><hr id="37592e76-6b9d-8055-af9d-c939872e5177" dir="auto"/><h2 id="37592e76-6b9d-809b-868a-d5d33103a6f5" class="" dir="auto">77. Extraer el elemento con mayor score</h2><p id="37592e76-6b9d-80e8-bec5-d70b4286f8b6" class="" dir="auto">Luego del paso anterior el mayor sigue siendo alejandra.</p><pre id="37592e76-6b9d-8001-b85c-df0824db9dc4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZPOPMAX passengers</code></pre><p id="37592e76-6b9d-80b8-98ac-e295106af2e0" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80fd-a53b-dd221f5c245d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;alejandra&quot;
+2) &quot;6&quot;</code></pre><p id="37592e76-6b9d-80b9-abc3-e66adf6bc029" class="" dir="auto">También queda eliminado.</p><hr id="37592e76-6b9d-8092-ba0f-f7f5092d8902" dir="auto"/><h2 id="37592e76-6b9d-80c0-bc20-cce3d2587773" class="" dir="auto">78. Eliminar a <code>silvia</code></h2><p id="37592e76-6b9d-8059-a081-e1abf6b4a850" class="" dir="auto">Si todavía existe:</p><pre id="37592e76-6b9d-80e0-96cd-f696d097cc57" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZREM passengers silvia</code></pre><p id="37592e76-6b9d-80b0-897c-f5fc8a78bcdb" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80f7-927c-dba83dfe53de" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 1</code></pre><p id="37592e76-6b9d-80fe-8d9e-e30521fc8600" class="" dir="auto">Si ya la eliminaste previamente o no existe:</p><pre id="37592e76-6b9d-8048-8777-c32e8e986cd8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 0</code></pre><p id="37592e76-6b9d-806a-9510-c973c5f519ce" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-8028-a29e-e977bd5f0f10" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE passengers 0 -1 WITHSCORES</code></pre><hr id="37592e76-6b9d-8087-8929-fbea6998ff07" dir="auto"/><h3 id="37592e76-6b9d-8055-8eec-d5d43421f5c0" class="" dir="auto">Resumen de comandos de Sorted Sets</h3><table id="37592e76-6b9d-8003-87b4-c31685a200cd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37592e76-6b9d-8030-a6f9-d7988c6b1f88" dir="ltr"><th id="qi?p" class="simple-table-header-color simple-table-header">Operación</th><th id="G:dc" class="simple-table-header-color simple-table-header">Comando</th></tr></thead><tbody><tr id="37592e76-6b9d-8060-8373-c839b58910fc" dir="ltr"><td id="qi?p" class="">Agregar</td><td id="G:dc" class=""><code>ZADD</code></td></tr><tr id="37592e76-6b9d-809d-8719-de890819ce60" dir="ltr"><td id="qi?p" class="">Actualizar score</td><td id="G:dc" class=""><code>ZADD</code></td></tr><tr id="37592e76-6b9d-8087-9c8c-dcbfcec94f12" dir="ltr"><td id="qi?p" class="">Incrementar score</td><td id="G:dc" class=""><code>ZINCRBY</code></td></tr><tr id="37592e76-6b9d-8006-88cd-ce0f7e2fb7a8" dir="ltr"><td id="qi?p" class="">Obtener elementos</td><td id="G:dc" class=""><code>ZRANGE</code></td></tr><tr id="37592e76-6b9d-80dc-9686-dacee62b2d88" dir="ltr"><td id="qi?p" class="">Obtener elementos + scores</td><td id="G:dc" class=""><code>ZRANGE ... WITHSCORES</code></td></tr><tr id="37592e76-6b9d-8003-a2e5-c01720d0b1c2" dir="ltr"><td id="qi?p" class="">Orden inverso</td><td id="G:dc" class=""><code>ZREVRANGE</code></td></tr><tr id="37592e76-6b9d-8099-b45f-d94d8b39b5a0" dir="ltr"><td id="qi?p" class="">Cantidad total</td><td id="G:dc" class=""><code>ZCARD</code></td></tr><tr id="37592e76-6b9d-80ca-9551-d995ea700947" dir="ltr"><td id="qi?p" class="">Cantidad por rango de scores</td><td id="G:dc" class=""><code>ZCOUNT</code></td></tr><tr id="37592e76-6b9d-8002-8028-f18ed7fefefd" dir="ltr"><td id="qi?p" class="">Ranking</td><td id="G:dc" class=""><code>ZRANK</code></td></tr><tr id="37592e76-6b9d-80cb-a9cc-ddf5624d4319" dir="ltr"><td id="qi?p" class="">Score de un elemento</td><td id="G:dc" class=""><code>ZSCORE</code></td></tr><tr id="37592e76-6b9d-80dc-81f7-d072a352dfcf" dir="ltr"><td id="qi?p" class="">Eliminar elemento</td><td id="G:dc" class=""><code>ZREM</code></td></tr><tr id="37592e76-6b9d-8056-90a1-c2c98f1f9d8b" dir="ltr"><td id="qi?p" class="">Extraer mínimo</td><td id="G:dc" class=""><code>ZPOPMIN</code></td></tr><tr id="37592e76-6b9d-8080-ad11-e70ad109a695" dir="ltr"><td id="qi?p" class="">Extraer máximo</td><td id="G:dc" class=""><code>ZPOPMAX</code></td></tr></tbody></table></div></details><p id="37592e76-6b9d-808d-a76a-cc36fd7233c6" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-80b8-851d-cca01692f46e" class="" dir="auto">Sección 8 - Hashes</h3><p id="37592e76-6b9d-80c5-ab21-f6912ae85c7c" class="" dir="auto">79. Agregar a un hash llamado user:cronos los siguientes campos:<br/>&quot;razon social&quot; &quot;cronos s.a&quot;<br/>domicilio &quot;47 236 La Plata&quot;<br/>&quot;telefono&quot; 2215556677<br/>80. Agregar el campo mail con el valor <a href="mailto:info@cronos.com.ar">info@cronos.com.ar</a> al hash user:cronos.<br/>81. Obtener todos los campos y valores de user:cronos.<br/>82. Obtener únicamente el valor del campo mail de user:cronos.<br/>83. Eliminar el campo teléfono de user:cronos.<br/>84. Obtener la cantidad de campos de user:cronos.<br/>85. Obtener las claves (nombres de campos) de user:cronos.<br/>86. Determinar si existe el campo cuil en user:cronos.<br/>87. Obtener todos los valores (sin los nombres de campos) de user:cronos.<br/>88. Obtener la longitud del valor del campo mail de user:cronos.</p><details id="37592e76-6b9d-8061-8532-ce6aec032799" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-8036-8c08-dc82f21aa7cf" class="" dir="auto">79. Agregar al hash <code>user:cronos</code></h2><p id="37592e76-6b9d-8035-abf5-f3d8c90a6fa7" class="" dir="auto">Podés hacerlo en un solo comando:</p><pre id="37592e76-6b9d-8020-97e3-c9be723715a6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HSET user:cronos &quot;razon social&quot; &quot;cronos s.a&quot; domicilio &quot;47 236 La Plata&quot; telefono 2215556677</code></pre><p id="37592e76-6b9d-801a-9cec-cb7b65d15af3" class="" dir="auto">Verificar:</p><pre id="37592e76-6b9d-8002-b8f7-ef6bdbf129ea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HGETALL user:cronos</code></pre><hr id="37592e76-6b9d-8001-804c-f7d8c2815b55" dir="auto"/><h2 id="37592e76-6b9d-80b9-9e8a-fc0da5f5b482" class="" dir="auto">80. Agregar el campo <code>mail</code></h2><pre id="37592e76-6b9d-80ef-953c-d1624d8e36de" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HSET user:cronos mail info@cronos.com.ar</code></pre><hr id="37592e76-6b9d-802f-b676-fbc2658ea61a" dir="auto"/><h2 id="37592e76-6b9d-801c-9d77-f3ad7f0749c2" class="" dir="auto">81. Obtener todos los campos y valores de <code>user:cronos</code></h2><pre id="37592e76-6b9d-803f-9d01-ebcaf95466ff" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HGETALL user:cronos</code></pre><p id="37592e76-6b9d-80ce-a2db-fc9468255697" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80f0-8377-e061fff128b5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;razon social&quot;
+2) &quot;cronos s.a&quot;
+3) &quot;domicilio&quot;
+4) &quot;47 236 La Plata&quot;
+5) &quot;telefono&quot;
+6) &quot;2215556677&quot;
+7) &quot;mail&quot;
+8) &quot;info@cronos.com.ar&quot;</code></pre><hr id="37592e76-6b9d-803d-b0e7-f22609e6e7df" dir="auto"/><h2 id="37592e76-6b9d-8096-99f7-d259dde20fbd" class="" dir="auto">82. Obtener únicamente el valor del campo <code>mail</code></h2><pre id="37592e76-6b9d-80f3-83da-c0929f6a6115" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HGET user:cronos mail</code></pre><p id="37592e76-6b9d-80ea-88a3-d4ee73188ca3" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80b0-b85f-f6b1f99b46d2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;info@cronos.com.ar&quot;</code></pre><hr id="37592e76-6b9d-80fc-a920-dc03d5a80b33" dir="auto"/><h2 id="37592e76-6b9d-806d-a1f5-f231106d8d98" class="" dir="auto">83. Eliminar el campo <code>telefono</code></h2><pre id="37592e76-6b9d-80f1-b5b9-d5c851470272" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HDEL user:cronos telefono</code></pre><p id="37592e76-6b9d-806a-9528-d11caaf255ce" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8084-9aea-cfae6dd9ebce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 1</code></pre><hr id="37592e76-6b9d-80cd-b173-cf793a472253" dir="auto"/><h2 id="37592e76-6b9d-80f7-9c85-e36715bb4ef7" class="" dir="auto">84. Obtener la cantidad de campos de <code>user:cronos</code></h2><pre id="37592e76-6b9d-80eb-abec-c0530c72349e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HLEN user:cronos</code></pre><p id="37592e76-6b9d-80d3-8348-c37cfecd5a10" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-805d-8d74-c0f33ec53259" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 3</code></pre><p id="37592e76-6b9d-8032-9569-f1262bbab075" class="" dir="auto">(razon social, domicilio y mail)</p><hr id="37592e76-6b9d-80e3-8897-d8ba930f5f20" dir="auto"/><h2 id="37592e76-6b9d-80c3-b7d4-d08d04b3b1ca" class="" dir="auto">85. Obtener las claves (nombres de campos)</h2><pre id="37592e76-6b9d-808c-910a-c8ab73ce98fa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HKEYS user:cronos</code></pre><p id="37592e76-6b9d-80ba-a58f-ecec3367fd9c" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80ed-a791-ded3fc6b5e4c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;razon social&quot;
+2) &quot;domicilio&quot;
+3) &quot;mail&quot;</code></pre><hr id="37592e76-6b9d-8021-bee9-cfe28e5b38c5" dir="auto"/><h2 id="37592e76-6b9d-80ec-a020-d085c1ef9042" class="" dir="auto">86. Determinar si existe el campo <code>cuil</code></h2><pre id="37592e76-6b9d-80b2-9776-e9c266ff1564" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HEXISTS user:cronos cuil</code></pre><p id="37592e76-6b9d-80a6-954a-f40d1f128cf5" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80bb-91b6-e5106656977d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 0</code></pre><ul id="37592e76-6b9d-803e-8cc2-cd232c96e27d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → existe</li></ul><ul id="37592e76-6b9d-80f1-9777-ecfb5b3aafad" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → no existe</li></ul><hr id="37592e76-6b9d-8039-8fc1-f8b372221519" dir="auto"/><h2 id="37592e76-6b9d-8059-aba2-f3c8e6606a8f" class="" dir="auto">87. Obtener todos los valores (sin los nombres de campos)</h2><pre id="37592e76-6b9d-80d4-ac1c-d25ec9f19ec5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HVALS user:cronos</code></pre><p id="37592e76-6b9d-803b-b41e-e33a5d8ee00a" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8042-90b8-f469612e5ec4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;cronos s.a&quot;
+2) &quot;47 236 La Plata&quot;
+3) &quot;info@cronos.com.ar&quot;</code></pre><hr id="37592e76-6b9d-800c-b853-d0f074a90d75" dir="auto"/><h2 id="37592e76-6b9d-80e7-b590-f19763f027e8" class="" dir="auto">88. Obtener la longitud del valor del campo <code>mail</code></h2><pre id="37592e76-6b9d-80ca-9043-d2e086832138" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HSTRLEN user:cronos mail</code></pre><p id="37592e76-6b9d-80ab-a8a0-dc6574875720" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-8076-b4d5-f80f0ac47c34" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(integer) 18</code></pre><p id="37592e76-6b9d-8091-b865-ed398865d67e" class="" dir="auto">Porque:</p><pre id="37592e76-6b9d-80ca-974d-c4a68f48aace" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">info@cronos.com.ar</code></pre><p id="37592e76-6b9d-8064-ba13-ec30105b6c56" class="" dir="auto">tiene 18 caracteres.</p><h3 id="37592e76-6b9d-8019-97ba-c1d9b764eb80" class="" dir="auto">Resumen de comandos Hash</h3><table id="37592e76-6b9d-8041-885c-cfe04d4585c0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37592e76-6b9d-80ff-abaa-c3d02ad65ae2" dir="ltr"><th id="C=C`" class="simple-table-header-color simple-table-header">Operación</th><th id="@O&gt;j" class="simple-table-header-color simple-table-header">Comando</th></tr></thead><tbody><tr id="37592e76-6b9d-802d-9eac-e66c8a88bb53" dir="ltr"><td id="C=C`" class="">Agregar/Modificar campo</td><td id="@O&gt;j" class=""><code>HSET</code></td></tr><tr id="37592e76-6b9d-80a9-a162-c68ced331f85" dir="ltr"><td id="C=C`" class="">Obtener un campo</td><td id="@O&gt;j" class=""><code>HGET</code></td></tr><tr id="37592e76-6b9d-80a4-9edc-c33531c91eeb" dir="ltr"><td id="C=C`" class="">Obtener todos</td><td id="@O&gt;j" class=""><code>HGETALL</code></td></tr><tr id="37592e76-6b9d-807f-a454-c32818db3acb" dir="ltr"><td id="C=C`" class="">Eliminar campo</td><td id="@O&gt;j" class=""><code>HDEL</code></td></tr><tr id="37592e76-6b9d-801c-8e97-d16ff25c1e6a" dir="ltr"><td id="C=C`" class="">Cantidad de campos</td><td id="@O&gt;j" class=""><code>HLEN</code></td></tr><tr id="37592e76-6b9d-806e-a04a-d7fc95ef99d3" dir="ltr"><td id="C=C`" class="">Listar campos</td><td id="@O&gt;j" class=""><code>HKEYS</code></td></tr><tr id="37592e76-6b9d-80ee-81ef-e4edc846e765" dir="ltr"><td id="C=C`" class="">Verificar existencia</td><td id="@O&gt;j" class=""><code>HEXISTS</code></td></tr><tr id="37592e76-6b9d-8044-8c9d-e1c1906600d2" dir="ltr"><td id="C=C`" class="">Obtener valores</td><td id="@O&gt;j" class=""><code>HVALS</code></td></tr><tr id="37592e76-6b9d-80b8-9b50-cb8a347f40d3" dir="ltr"><td id="C=C`" class="">Longitud de un valor</td><td id="@O&gt;j" class=""><code>HSTRLEN</code></td></tr></tbody></table></div></details><p id="37592e76-6b9d-80aa-b4f9-dc2df5c6ea2b" class="" dir="auto">
+</p><h3 id="37592e76-6b9d-80af-9792-f43d42128044" class="" dir="auto">Sección 9 - Geospatial</h3><p id="37592e76-6b9d-802d-816d-c828c3f3be0b" class="" dir="auto">89. Agregar en un conjunto denominado cities las siguientes localidades con sus<br/>coordenadas (longitud, latitud):<br/>Ciudad Latitud Longitud<br/>Buenos Aires -34.61315 -58.37723<br/>Cordoba -31.41350 -64.18105<br/>Rosario -32.94682 -60.63932<br/>Mendoza -32.89084 -68.82717<br/>San Miguel de Tucuman -26.82414 -65.22260<br/>La Plata -34.92145 -57.95453<br/>Mar del Plata -38.00042 -57.55620<br/>Salta -24.78590 -65.41166<br/>Santa Fe -31.64881 -60.70868<br/>San Juan -31.53750 -68.53639<br/>Resistencia -27.46056 -58.98389<br/>Santiago del Estero -27.79511 -64.26149<br/>Posadas -27.36708 -55.89608<br/>San Salvador de Jujuy -24.19457 -65.29712<br/>Bahia Blanca -38.71959 -62.27243<br/>Parana -31.73271 -60.52897<br/>Atencion En Redis, los datos geoespaciales se almacenan como conjuntos ordenados (Sorted Sets). Las coordenadas se pasan en el orden longitud, latitud (no latitud, longitud).<br/>90. Obtener todos los miembros del conjunto cities.<br/>91. Obtener las coordenadas almacenadas de Santa Fe.<br/>92. Obtener la distancia en kilómetros entre Buenos Aires y Córdoba.<br/>93. Obtener las ciudades que se encuentran en un radio de 100 km de la coordenada<br/>(-27.37, -55.9), incluyendo la distancia de cada una.<br/>94. Obtener las ciudades que se encuentran a menos de 700 km de Córdoba.</p><details id="37592e76-6b9d-806f-a2f9-e85a135acba4" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h2 id="37592e76-6b9d-80f8-a668-d9b0a85a3613" class="" dir="auto">89. Agregar las ciudades al conjunto geoespacial <code>cities</code></h2><p id="37592e76-6b9d-80a5-a31c-f301ee197229" class="" dir="auto">⚠️ Recordá que Redis usa:</p><pre id="37592e76-6b9d-8038-9c74-e57ccaa46ad4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">LONGITUD LATITUD NOMBRE</code></pre><p id="37592e76-6b9d-8038-8704-d6d1aa4f9990" class="" dir="auto">No al revés.</p><pre id="37592e76-6b9d-80f3-8048-ddbaea211a6a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEOADD cities \
+-58.37723 -34.61315 &quot;Buenos Aires&quot; \
+-64.18105 -31.41350 &quot;Cordoba&quot; \
+-60.63932 -32.94682 &quot;Rosario&quot; \
+-68.82717 -32.89084 &quot;Mendoza&quot; \
+-65.22260 -26.82414 &quot;San Miguel de Tucuman&quot; \
+-57.95453 -34.92145 &quot;La Plata&quot; \
+-57.55620 -38.00042 &quot;Mar del Plata&quot; \
+-65.41166 -24.78590 &quot;Salta&quot; \
+-60.70868 -31.64881 &quot;Santa Fe&quot; \
+-68.53639 -31.53750 &quot;San Juan&quot; \
+-58.98389 -27.46056 &quot;Resistencia&quot; \
+-64.26149 -27.79511 &quot;Santiago del Estero&quot; \
+-55.89608 -27.36708 &quot;Posadas&quot; \
+-65.29712 -24.19457 &quot;San Salvador de Jujuy&quot; \
+-62.27243 -38.71959 &quot;Bahia Blanca&quot; \
+-60.52897 -31.73271 &quot;Parana&quot;</code></pre><p id="37592e76-6b9d-8029-ab69-fcca024c183d" class="" dir="auto">Si estás en <code>redis-cli</code>, podés ponerlo en <strong>una sola línea</strong> (más fácil).</p><hr id="37592e76-6b9d-800c-a883-e819eb953ed0" dir="auto"/><h2 id="37592e76-6b9d-8041-906e-c9881cc9b4ce" class="" dir="auto">90. Obtener todos los miembros del conjunto <code>cities</code></h2><p id="37592e76-6b9d-8066-b16b-ef97695b3919" class="" dir="auto">Como los datos geoespaciales internamente son Sorted Sets:</p><pre id="37592e76-6b9d-8033-b276-cf4a134e5e60" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE cities 0 -1</code></pre><p id="37592e76-6b9d-8039-9757-ed6150dd6d0b" class="" dir="auto">o bien:</p><pre id="37592e76-6b9d-805e-8d80-f532c154542d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEOSEARCH cities FROMLONLAT 0 0 BYRADIUS 20000 km</code></pre><p id="37592e76-6b9d-808c-a1a3-d1eab0825654" class="" dir="auto">La forma más habitual para listar todos es:</p><pre id="37592e76-6b9d-8005-af6c-c228201389bb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ZRANGE cities 0 -1</code></pre><hr id="37592e76-6b9d-8004-ab20-f963358727cc" dir="auto"/><h2 id="37592e76-6b9d-8040-8a90-ea815e89cbd1" class="" dir="auto">91. Obtener las coordenadas almacenadas de Santa Fe</h2><pre id="37592e76-6b9d-80bf-8467-f450913f6ce5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEOPOS cities &quot;Santa Fe&quot;</code></pre><p id="37592e76-6b9d-8069-b694-ce6ea36c7d28" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80d3-b0a9-e33fa92c37df" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) 1) &quot;-60.70867925882339478&quot;
+   2) &quot;-31.64880995458420853&quot;</code></pre><hr id="37592e76-6b9d-801c-b43b-db50dd7eaeaf" dir="auto"/><h2 id="37592e76-6b9d-806a-a508-dcb2205029e5" class="" dir="auto">92. Obtener la distancia en kilómetros entre Buenos Aires y Córdoba</h2><pre id="37592e76-6b9d-80e0-b231-e74f6ddd494d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEODIST cities &quot;Buenos Aires&quot; &quot;Cordoba&quot; km</code></pre><p id="37592e76-6b9d-8059-a8df-c2e0905394bc" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-8092-882c-daffe86bdcb4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;646.7&quot;</code></pre><p id="37592e76-6b9d-8014-b422-e1754a6a8a08" class="" dir="auto">(Puede variar unas décimas según el redondeo interno.)</p><hr id="37592e76-6b9d-80b7-a929-e8b2a9179b09" dir="auto"/><h2 id="37592e76-6b9d-8053-af09-eea0dcf2351d" class="" dir="auto">93. Obtener las ciudades que se encuentran en un radio de 100 km de la coordenada (-27.37, -55.9), incluyendo la distancia</h2><p id="37592e76-6b9d-8054-a421-f7654b46977e" class="" dir="auto">Recordá:</p><pre id="37592e76-6b9d-80b1-992d-eb4c9db66508" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">longitud = -55.9
+latitud  = -27.37</code></pre><pre id="37592e76-6b9d-8077-a7d7-d27ad9273da4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEOSEARCH cities
+FROMLONLAT -55.9 -27.37
+BYRADIUS 100 km
+WITHDIST</code></pre><p id="37592e76-6b9d-80a6-880f-dbc30c78cee7" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-80c0-9d49-e4bd3cb47aef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) 1) &quot;Posadas&quot;
+   2) &quot;0.5&quot;</code></pre><p id="37592e76-6b9d-807b-a95b-d6d173998ea7" class="" dir="auto">Posadas está prácticamente en esas coordenadas.</p><hr id="37592e76-6b9d-8048-aaf2-c58fe6bd6fa1" dir="auto"/><h2 id="37592e76-6b9d-803d-a0d8-c8b1f66683a5" class="" dir="auto">94. Obtener las ciudades que se encuentran a menos de 700 km de Córdoba</h2><pre id="37592e76-6b9d-80d5-bc03-c6571380ea78" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GEOSEARCH cities
+FROMMEMBER &quot;Cordoba&quot;
+BYRADIUS 700 km
+WITHDIST</code></pre><p id="37592e76-6b9d-8044-994a-eefc7a433192" class="" dir="auto">Resultado aproximado:</p><pre id="37592e76-6b9d-805f-b4ce-ed5ba470c4d5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1) &quot;Cordoba&quot;
+2) &quot;Rosario&quot;
+3) &quot;Santa Fe&quot;
+4) &quot;Parana&quot;
+5) &quot;Buenos Aires&quot;
+6) &quot;La Plata&quot;
+7) &quot;San Luis&quot; (si existiera)
+8) &quot;Santiago del Estero&quot;</code></pre><p id="37592e76-6b9d-8016-a3d0-def5d46f3716" class="" dir="auto">En tu conjunto aparecerán únicamente las ciudades que cargaste y cuya distancia a Córdoba sea menor o igual a 700 km.</p><hr id="37592e76-6b9d-809b-8ea2-e53585bcac95" dir="auto"/><h3 id="37592e76-6b9d-8042-ac4b-c9e01eba02a9" class="" dir="auto">Resumen de comandos GEO</h3><table id="37592e76-6b9d-8014-91c0-c9ac46170368" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37592e76-6b9d-8051-baa9-ce1232bef00c" dir="ltr"><th id="][bw" class="simple-table-header-color simple-table-header">Operación</th><th id="N&gt;]p" class="simple-table-header-color simple-table-header">Comando</th></tr></thead><tbody><tr id="37592e76-6b9d-80b9-85c6-e9f97c9ba968" dir="ltr"><td id="][bw" class="">Agregar coordenadas</td><td id="N&gt;]p" class=""><code>GEOADD</code></td></tr><tr id="37592e76-6b9d-80dd-81d7-f68880e99b66" dir="ltr"><td id="][bw" class="">Obtener coordenadas</td><td id="N&gt;]p" class=""><code>GEOPOS</code></td></tr><tr id="37592e76-6b9d-80c0-b8f3-c1423300d920" dir="ltr"><td id="][bw" class="">Calcular distancia</td><td id="N&gt;]p" class=""><code>GEODIST</code></td></tr><tr id="37592e76-6b9d-8079-bc42-fef4c603326d" dir="ltr"><td id="][bw" class="">Buscar por radio desde coordenadas</td><td id="N&gt;]p" class=""><code>GEOSEARCH FROMLONLAT</code></td></tr><tr id="37592e76-6b9d-8033-a4f7-f557372bf754" dir="ltr"><td id="][bw" class="">Buscar por radio desde una ciudad</td><td id="N&gt;]p" class=""><code>GEOSEARCH FROMMEMBER</code></td></tr><tr id="37592e76-6b9d-80c3-a755-d3ce9d43c9e3" dir="ltr"><td id="][bw" class="">Mostrar distancia en resultados</td><td id="N&gt;]p" class=""><code>WITHDIST</code></td></tr><tr id="37592e76-6b9d-80a5-9e44-eb49d043ab03" dir="ltr"><td id="][bw" class="">Listar miembros</td><td id="N&gt;]p" class=""><code>ZRANGE</code></td></tr></tbody></table></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

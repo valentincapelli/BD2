@@ -1,0 +1,1373 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="32f92e76-6b9d-80a6-9d9b-e9493142333c" class="page sans"><header><h1 class="page-title" dir="auto">Practica 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="34292e76-6b9d-80af-867a-e3348b441db9" class="" dir="auto">¿Cuándo SÍ conviene usar <code>@Column</code>? Tenés que usarlo cuando querés <strong>definir restricciones o comportamiento explícito</strong></p><h2 id="32f92e76-6b9d-80ce-89c6-eaaff6809b96" class="" dir="auto">Ejercicio 1</h2><p id="32f92e76-6b9d-8006-9345-f11c5bbe2ae8" class="" dir="auto">¿Qué problema concreto resuelve un ORM? Describir al menos 3 (tres) inconvenientes<br/>que aparecen al intentar persistir objetos directamente con JDBC puro</p><p id="32f92e76-6b9d-8064-b18f-c44f38b4da76" class="" dir="auto">Un ORM reduce el trabajo manual necesario para persistir objetos, automatizando el mapeo objeto-relacional, disminuyendo código repetitivo y simplificando el manejo de relaciones y consultas.</p><p id="32f92e76-6b9d-809c-b3aa-c27aac1a8eda" class="" dir="auto">Con JDBC hay que escribir manualmente:</p><ul id="32f92e76-6b9d-80cd-8343-e27487b548ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">las consultas <strong>SQL</strong></li></ul><ul id="32f92e76-6b9d-8078-821f-c4a161bd2a3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la apertura y cierre de <strong>conexiones</strong></li></ul><ul id="32f92e76-6b9d-8091-a484-f3e796673287" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el manejo de <strong>PreparedStatement</strong></li></ul><ul id="32f92e76-6b9d-802a-8d58-c5881854235d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la lectura de <strong>ResultSet</strong></li></ul><p id="32f92e76-6b9d-80a6-bac4-e12723c844b0" class="" dir="auto">Esto genera <strong>mucho código repetitivo</strong>, lo que aumenta la complejidad y hace el código más difícil de mantener.</p><h2 id="32f92e76-6b9d-8000-9d28-dcbaa7d6b637" class="" dir="auto">Ejercicio 2</h2><p id="32f92e76-6b9d-8053-b969-dd3c3bf62289" class="" dir="auto">El modelo relacional y el modelo OO presentan tensiones conocidas como impedance<br/>mismatch. Identificar cómo se manifiesta cada una en el modelo dado:<br/>a) Identidad: cómo es posible identificar un objeto Purchase en Java vs. en la base de<br/>datos?<br/>b) Relaciones: cómo se navega de una Purchase a sus ItemService en Java vs. en<br/>SQL?<br/>c) Herencia: ¿cómo podría representarse la jerarquía User/DriverUser/TourGuideUser<br/>en una tabla relacional?<br/>d) Ciclos de referencia: ¿existe algún ciclo en el modelo? ¿Cómo impacta en la<br/>persistencia?</p><ol type="a" id="32f92e76-6b9d-802a-b71c-f29e719f87d0" class="numbered-list" start="1" dir="auto"><li>En Java Purchase es una clase, y en la base de datos es una tabla.</li></ol><ol type="a" id="32f92e76-6b9d-80c5-a6fd-c9b9acadc232" class="numbered-list" start="2" dir="auto"><li>En Java se accede al atributo de la clase que es una lista de ItemService, mientras que en SQL a traves de INNER JOINS entre las dos tablas.</li></ol><ol type="a" id="32f92e76-6b9d-808b-9316-cfa588f77550" class="numbered-list" start="3" dir="auto"><li>Podriamos quedarnos solo con la tabla User (Single Table Inheritance), agregando una columna como discriminante para saber que tipo de usuario es y agregar los atributos de las tablas DriverUser y TourGuideUser y sus repectivas relaciones. La segunda opcion podria ser quedarnos con las tablas DriverUser y TourGuideUser (Table per Concrete Class), pero agregando en ellas los atributos que estaban en la tabla User y sus relaciones.  Y la tercera opcion seria quedarse con las tres tablas (Table per Subclass) y en DriverUser y TourGuideUser usar claves foraneas de User.</li></ol><ol type="a" id="32f92e76-6b9d-80a2-81a0-c5c2be0fa821" class="numbered-list" start="4" dir="auto"><li>Podria existir un ciclo en el modelo relacional, dependiendo como resolvamos la jerarquia del modelo entidad/relacion. Si optamos por la opcion de Table per Subclass, este ciclo ocurriria.<br/>CONSULTAR EN LA PRACTICA.</li></ol><p id="33092e76-6b9d-806a-bcd1-d65f73a6b5ce" class="" dir="auto">
+</p><h2 id="33092e76-6b9d-8032-8dcc-fe7ac719ba8c" class="" dir="auto">Ejercicio 3</h2><p id="33092e76-6b9d-800d-bd17-d8a454cc1edf" class="" dir="auto">Describir las ventajas y desventajas concretas de usar un ORM en un proyecto como este.</p><p id="33092e76-6b9d-80ef-9804-d9fcd51bb5b0" class="" dir="auto">En un proyecto como este, el uso de un ORM aporta beneficios importantes:</p><ul id="33092e76-6b9d-8000-b4d6-ef6275e41b64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">simplifica la persistencia de objetos</li></ul><ul id="33092e76-6b9d-804a-9e8a-e9d6a0362799" class="bulleted-list" dir="auto"><li style="list-style-type:disc">facilita el manejo de relaciones complejas</li></ul><ul id="33092e76-6b9d-803a-989c-d67c1e9c1ca2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permite trabajar directamente con el modelo de dominio</li></ul><p id="33092e76-6b9d-80ec-821a-de2b64567326" class="" dir="auto">Sin embargo, también introduce desafíos relacionados con:</p><ul id="33092e76-6b9d-804e-97f1-f14a06ae7c4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rendimiento</li></ul><ul id="33092e76-6b9d-8012-979a-ca580ef26684" class="bulleted-list" dir="auto"><li style="list-style-type:disc">complejidad del framework</li></ul><ul id="33092e76-6b9d-803f-87fb-ef3bf55b4df6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor control sobre las consultas SQL generadas.</li></ul><p id="33092e76-6b9d-8089-abbe-dbcc00ad44a2" class="" dir="auto">Por lo tanto, el ORM resulta muy útil para aplicaciones orientadas a objetos como esta, siempre que se utilice con una <strong>configuración adecuada y buen conocimiento de su funcionamiento interno</strong>.</p><h2 id="33092e76-6b9d-8071-b69a-c0aa89c8e791" class="" dir="auto">Ejercicio 4</h2><p id="33092e76-6b9d-80bc-9ec9-ce270477baef" class="" dir="auto">¿Qué es JPA? ¿Qué nos permite definir? ¿Por qué se dice que es una especificación y no una implementación?</p><p id="33092e76-6b9d-80f6-8a61-cc3f3f6531d4" class="" dir="auto">JPA es la <strong>especificación estándar de Java para la persistencia de objetos</strong>, que define cómo mapear entidades, relaciones y consultas en bases de datos relacionales. Se la considera una <strong>especificación</strong> porque establece las reglas y la API, mientras que frameworks como Hibernate son las <strong>implementaciones concretas</strong> que ejecutan esa funcionalidad.</p><h2 id="33092e76-6b9d-8046-b027-c8f0d5ab9324" class="" dir="auto">Ejercicio 5</h2><p id="33092e76-6b9d-8091-8031-cb9de9e5e7ca" class="" dir="auto">¿Cuál es la relación entre JPA e Hibernate? ¿Puede usarse JPA sin Hibernate o Hibernate sin JPA?</p><p id="33092e76-6b9d-802e-98c5-c10a6a0dc5ea" class="" dir="auto">La relación entre ambos es que <strong>JPA es la especificación y Hibernate es una de sus implementaciones más utilizadas</strong>.</p><ul id="33092e76-6b9d-803f-98d7-e649dc17d193" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>JPA sin Hibernate:</strong> sí, usando otra implementación de la especificación.</li></ul><ul id="33092e76-6b9d-80b7-b0ec-c4515e2d6d9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Hibernate sin JPA:</strong> sí, usando su API propia, aunque hoy en día suele utilizarse Hibernate como proveedor de JPA.</li></ul><p id="33092e76-6b9d-8059-9f67-f5d7a1b84979" class="" dir="auto">
+</p><h2 id="33092e76-6b9d-80cc-8e13-c007275d817a" class="" dir="auto">Ejercicio 6</h2><p id="33092e76-6b9d-80c3-b6e7-e3c07a06e106" class="" dir="auto">¿Qué es la SessionFactory? ¿Qué patrón de diseño implementa? Justificar por qué se crea una sola instancia durante todo el ciclo de vida de la aplicación y no una por operación.</p><p id="33092e76-6b9d-801c-ae35-c41d8cc22122" class="" dir="auto">La <strong>SessionFactory </strong>en Hibernate es el componente encargado de <strong>crear sesiones para interactuar con la base de datos</strong>. Implementa principalmente el <strong>patrón Factory</strong>, y se utiliza como <strong>Singleton </strong>porque su creación es costosa y contiene metadatos y configuraciones que deben reutilizarse durante todo el ciclo de vida de la aplicación. <br/>Las <strong>Session</strong> son objetos livianos y se crean y destruyen frecuentemente, mientras que la <strong>SessionFactory se inicializa una sola vez al arrancar la aplicación</strong>.<br/></p><h2 id="33092e76-6b9d-80a1-8282-e15c25dec040" class="" dir="auto">Ejercicio 7</h2><p id="33092e76-6b9d-80fb-a765-ee2b894a1092" class="" dir="auto">La SessionFactory ofrece dos formas de obtener una Session: openSession() y getCurrentSession(). Responder:<br/>a) ¿Cuál es la diferencia entre ambos métodos? ¿Qué ocurre con el ciclo de vida de la Session en cada caso?<br/>b) ¿Qué condición debe cumplirse para poder usar getCurrentSession()? ¿Que configuración requiere en Hibernate?<br/>c) ¿Quién es responsable de cerrar la Session cuando se usa<br/>getCurrentSession()? ¿Y cuando se usa openSession()?<br/>d) ¿Cuál de los dos métodos resulta más adecuado para usar en los repositorios de esta práctica y por qué?</p><ol type="a" id="33092e76-6b9d-809d-a418-e73c7e2d5272" class="numbered-list" start="1" dir="auto"><li>La diferencia principal es que <code><strong>openSession()</strong></code><strong> crea una sesión nueva cuyo ciclo de vida debe manejar el programador</strong>, mientras que <code><strong>getCurrentSession()</strong></code><strong> devuelve una sesión asociada al contexto de ejecución y su ciclo de vida es administrado automáticamente por Hibernate o el framework</strong>. En aplicaciones modernas (como la del TP con Spring), <strong>se utiliza generalmente </strong><code><strong>getCurrentSession()</strong></code>, ya que simplifica la gestión de sesiones y reduce errores en el manejo de recursos.</li></ol><ol type="a" id="33092e76-6b9d-8096-9418-de3878a3169d" class="numbered-list" start="2" dir="auto"><li><code>getCurrentSession()</code> solo puede utilizarse cuando Hibernate tiene configurado un <strong>contexto de sesión</strong> que permita asociar la sesión al hilo o a una transacción. Esto se logra configurando la propiedad <code>hibernate.current_session_context_class</code>, lo que permite que Hibernate gestione automáticamente el ciclo de vida de la sesión.</li></ol><ol type="a" id="33092e76-6b9d-80d7-880d-d2388a8d25e0" class="numbered-list" start="3" dir="auto"><li>Cuando se utiliza <code><strong>getCurrentSession()</strong></code>, el cierre de la sesión es gestionado automáticamente por Hibernate o el framework que maneja las transacciones. En cambio, cuando se usa <code><strong>openSession()</strong></code>, el desarrollador es responsable de cerrar la sesión manualmente mediante <code>session.close()</code>.</li></ol><ol type="a" id="33092e76-6b9d-80f5-add1-e1039769787e" class="numbered-list" start="4" dir="auto"><li>Para los repositorios de esta práctica es más adecuado utilizar <code><strong>getCurrentSession()</strong></code>, porque permite que <strong>Hibernate y Spring gestionen automáticamente la Session dentro del contexto de una transacción</strong>, evitando errores de manejo manual de recursos y simplificando el código de acceso a datos.</li></ol><h2 id="33092e76-6b9d-8069-9d78-ecd22fc12f1a" class="" dir="auto">Ejercicio 8</h2><table id="33092e76-6b9d-80d4-ac91-dedae2a1fc88" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="33092e76-6b9d-80f4-b435-e95acc799b6c" dir="ltr"><th id="G&gt;]O" class="simple-table-header-color simple-table-header">Aspecto</th><th id="O[KF" class="simple-table-header-color simple-table-header">JPA</th><th id="O&gt;Ii" class="simple-table-header-color simple-table-header">Hibernate</th></tr></thead><tbody><tr id="33092e76-6b9d-809a-b679-e1c03d3bd409" dir="ltr"><td id="G&gt;]O" class=""><strong>Tipo</strong></td><td id="O[KF" class="">Es una <strong>especificación (estándar)</strong> de persistencia para Java</td><td id="O&gt;Ii" class="">Es una <strong>implementación ORM</strong> que implementa la especificación JPA (un FW)</td></tr><tr id="33092e76-6b9d-80dd-83a3-e2a491ff1e17" dir="ltr"><td id="G&gt;]O" class=""><strong>Define interfaces y anotaciones</strong></td><td id="O[KF" class="">Sí. </td><td id="O&gt;Ii" class="">No</td></tr><tr id="33092e76-6b9d-80d5-ad1f-d59f206a7234" dir="ltr"><td id="G&gt;]O" class=""><strong>Proporciona implementaciones concretas</strong></td><td id="O[KF" class="">No. Solo define el contrato de cómo debe funcionar</td><td id="O&gt;Ii" class="">Sí. Proporciona la <strong>implementación real del ORM</strong></td></tr><tr id="33092e76-6b9d-8055-9f43-c7da4ee0c11a" dir="ltr"><td id="G&gt;]O" class=""><strong>Genera SQL a partir de consultas JPQL/HQL</strong></td><td id="O[KF" class="">No. Define <strong>JPQL</strong> y cómo deberían interpretarse las consultas</td><td id="O&gt;Ii" class="">Si. Implementa el motor que <strong>traduce JPQL/HQL a SQL real</strong></td></tr><tr id="33092e76-6b9d-80a3-8cf9-fbced4e00037" dir="ltr"><td id="G&gt;]O" class=""><strong>Maneja el Persistence Context</strong></td><td id="O[KF" class="">No. Define el concepto de <strong>Persistence Context</strong> mediante <code>EntityManager</code></td><td id="O&gt;Ii" class="">Si. Implementa ese contexto internamente mediante <strong>Session / SessionFactory</strong></td></tr></tbody></table><p id="33092e76-6b9d-80f1-ba59-e41623bf953f" class="" dir="auto">El <strong>contexto de persistencia</strong> es un concepto definido por <strong>Java Persistence API</strong> que representa <strong>un conjunto de entidades gestionadas por el framework de persistencia durante una sesión o transacción</strong>. En términos simples, es <strong>un espacio en memoria donde el ORM mantiene y controla los objetos persistentes de la aplicación</strong> mientras se interactúa con la base de datos.</p><p id="33092e76-6b9d-80e3-a2c3-fb727c215de4" class="" dir="auto">
+</p><h2 id="33092e76-6b9d-8039-ba81-c0762449697c" class="" dir="auto">Ejercicio 9</h2><p id="33692e76-6b9d-80f2-94df-ce2b4e92a6a6" class="" dir="auto">Describir los cuatro estados posibles de una entidad en Hibernate (transient, managed, detached, removed) e indicar qué operación dispara cada transición entre ellos.</p><p id="33092e76-6b9d-8051-a675-e679ecfad378" class="" dir="auto">En <strong>Hibernate</strong> (siguiendo el modelo de <strong>Java Persistence API</strong>), las entidades pueden encontrarse en <strong>cuatro estados dentro de su ciclo de vida</strong>. Estos estados describen <strong>si el objeto está asociado o no al contexto de persistencia y a la base de datos</strong>.</p><p id="33092e76-6b9d-8071-b9b8-c5d512297a2d" class="" dir="auto">Transient</p><p id="33092e76-6b9d-80e3-aa06-f63a817494ae" class="" dir="auto">Definición</p><p id="33092e76-6b9d-801c-b74c-d58320ea66d4" class="" dir="auto">Una entidad está en estado <strong>transient</strong> cuando:</p><ul id="33092e76-6b9d-8049-b806-c6d5e8d343b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acaba de ser creada con <code>new</code></li></ul><ul id="33092e76-6b9d-807c-80ea-c7bb9e9896df" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>no está asociada al contexto de persistencia</strong></li></ul><ul id="33092e76-6b9d-8017-8f28-fbcec0fe0fb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>no existe aún en la base de datos</strong></li></ul><p id="33092e76-6b9d-8051-80c8-f9639771a19c" class="" dir="auto">El objeto existe <strong>solo en memoria</strong>.</p><p id="33092e76-6b9d-8097-a869-f075de1be37e" class="" dir="auto">Managed (o Persistent)</p><p id="33092e76-6b9d-80ce-93e3-efe553a60865" class="" dir="auto">Definición</p><p id="33092e76-6b9d-806a-aa12-f5d508bac7ca" class="" dir="auto">Una entidad está <strong>managed</strong> cuando:</p><ul id="33092e76-6b9d-80b4-b45e-e80c7074343d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">está <strong>asociada al contexto de persistencia</strong></li></ul><ul id="33092e76-6b9d-801f-a27b-c0eb47b40e48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hibernate <strong>la gestiona automáticamente</strong></li></ul><ul id="33092e76-6b9d-80f1-9769-da713e9e9920" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cualquier cambio se sincroniza con la base de datos al hacer <code>commit</code></li></ul><p id="33092e76-6b9d-80e3-a479-d5c5c8dbb084" class="" dir="auto">Detached</p><p id="33092e76-6b9d-80f6-a0d3-f52bcab35345" class="" dir="auto">Una entidad está <strong>detached</strong> cuando:</p><ul id="33092e76-6b9d-805d-bbb4-f4062a10ed3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene identidad en la base de datos</li></ul><ul id="33092e76-6b9d-8067-b164-d0c7ec7d8b10" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ya no está asociada al contexto de persistencia</strong></li></ul><ul id="33092e76-6b9d-8015-9a69-c9ea025fb0e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los cambios que se hagan <strong>no se guardan automáticamente</strong></li></ul><p id="33092e76-6b9d-80a1-a52c-ffaa79bfe45c" class="" dir="auto">Esto sucede cuando la sesión se cierra o el objeto se desacopla del contexto.</p><p id="33092e76-6b9d-8082-8695-c147cf059777" class="" dir="auto">Removed</p><p id="33092e76-6b9d-8065-8a4f-e7feffee5c7e" class="" dir="auto">Una entidad está <strong>removed</strong> cuando:</p><ul id="33092e76-6b9d-80ca-9ccd-e786091b9c35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">está marcada para eliminación</li></ul><ul id="33092e76-6b9d-80b5-bc27-f29d7ae2a6f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el ORM la eliminará de la base de datos al hacer <strong>commit de la transacción</strong></li></ul><figure id="33092e76-6b9d-80fa-959f-f1640d5b025b" class="image" data-notion-image="Practica%201/image.png" dir="ltr"><a href="Practica%201/image.png"><img style="width:246.98611450195312px" src="Practica%201/image.png"/></a></figure><p id="33492e76-6b9d-80b7-8ff8-ddeb7d8b2213" class="" dir="auto">
+</p><h2 id="33092e76-6b9d-80a1-b01b-e8498443902f" class="" dir="auto">Ejercicio 10</h2><ol type="1" id="33492e76-6b9d-80c5-adbc-feac3c8a29cd" class="numbered-list" start="1" dir="auto"><li>Describir el ciclo de vida completo de una entidad persistente, tome como ejemplo un objeto de la clase Purchase: desde que se instancia con new, pasando por su<br/>persistencia, hasta que se elimina. Indicar explícitamente en qué estado se encuentra el objeto en cada paso.</li></ol><table id="33492e76-6b9d-8013-87c3-f87321a3bbf7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="33492e76-6b9d-8090-9e3c-cc8f4f57d49a" dir="ltr"><th id="C_{z" class="simple-table-header-color simple-table-header">Paso</th><th id="?i&gt;\" class="simple-table-header-color simple-table-header">Operación</th><th id="zLxs" class="simple-table-header-color simple-table-header">Estado</th></tr></thead><tbody><tr id="33492e76-6b9d-8076-9cec-ebcb76fdc74a" dir="ltr"><td id="C_{z" class="">Crear objeto</td><td id="?i&gt;\" class=""><code>new Purchase()</code></td><td id="zLxs" class=""><strong>Transient</strong></td></tr><tr id="33492e76-6b9d-80aa-9dae-f1649687beae" dir="ltr"><td id="C_{z" class="">Persistir</td><td id="?i&gt;\" class=""><code>persist()</code> / <code>save()</code></td><td id="zLxs" class=""><strong>Managed</strong></td></tr><tr id="33492e76-6b9d-80d8-9139-d0f12953b388" dir="ltr"><td id="C_{z" class="">Cerrar sesión</td><td id="?i&gt;\" class=""><code>session.close()</code></td><td id="zLxs" class=""><strong>Detached</strong></td></tr><tr id="33492e76-6b9d-8063-83a2-f24d9d87d71c" dir="ltr"><td id="C_{z" class="">Eliminar</td><td id="?i&gt;\" class=""><code>remove()</code> / <code>delete()</code></td><td id="zLxs" class=""><strong>Removed</strong></td></tr></tbody></table><hr id="33492e76-6b9d-8011-8497-fb5e53ad119d" dir="auto"/><p id="33492e76-6b9d-80bb-a87d-ff0dafd282cd" class="" dir="auto">Ejemplo completo típico</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="33492e76-6b9d-8098-aa2b-dd7ccafbee29" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Session session = sessionFactory.getCurrentSession();
+Transaction tx = session.beginTransaction();
+
+// TRANSIENT
+Purchase purchase = newPurchase();
+
+// MANAGED
+session.save(purchase);
+
+// cambios automáticos
+purchase.setTotalPrice(2000);
+
+tx.commit();// flush a la BD
+
+session.close();// DETACHED
+
+// luego...
+session=sessionFactory.openSession();
+session.beginTransaction();
+
+// reatachar
+session.merge(purchase);
+
+// REMOVED
+session.delete(purchase);
+
+session.getTransaction().commit();</code></pre><p id="33492e76-6b9d-8057-a923-c9ee9b29f218" class="" dir="auto">
+</p><h2 id="33492e76-6b9d-80f8-b75f-c3ffbe22f447" class="" dir="auto">Ejercicio 11</h2><p id="33492e76-6b9d-8098-9520-ee1109496035" class="" dir="auto">Investigue sobre los métodos de Session: session.save(), session.persist(), session.merge() y session.saveOrUpdate(). ¿Qué permite hacer cada uno y cuál es la diferencia entre ellos? Indicar en qué estado debe estar un objeto para usar cada uno<br/>correctamente.</p><p id="33492e76-6b9d-80b5-9b14-f1af85b87f02" class="" dir="auto">1. <code>session.save()</code></p><p id="33492e76-6b9d-8051-8ab0-eb282bdef8e5" class="" dir="auto">Qué hace</p><p id="33492e76-6b9d-8007-b7f6-fead86185341" class="" dir="auto">Inserta una nueva entidad en la base de datos.</p><ul id="33492e76-6b9d-80bb-b152-cc9c966bb374" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Genera un <strong>INSERT</strong>.</li></ul><ul id="33492e76-6b9d-80c1-9306-e5f7487b8e04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Devuelve el <strong>identificador (id)</strong> generado.</li></ul><ul id="33492e76-6b9d-8037-a025-ccaa4b18458c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El objeto pasa a estar <strong>managed/persistent</strong> dentro de la sesión.</li></ul><p id="33492e76-6b9d-806e-b4f3-e59074933a65" class="" dir="auto">Estado esperado del objeto</p><p id="33492e76-6b9d-80a2-af13-ed86d252cb96" class="" dir="auto"><strong>Transient</strong></p><p id="33492e76-6b9d-80b7-bbb9-e4a61e34a8e4" class="" dir="auto">Características</p><ul id="33492e76-6b9d-8064-b297-d9d6b114c2ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Método específico de Hibernate.</li></ul><ul id="33492e76-6b9d-80f9-899b-e7b01160ab67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se usa para <strong>crear entidades nuevas</strong>.</li></ul><ul id="33492e76-6b9d-801e-ad99-ca1a54ac66e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede forzar la generación inmediata del identificador.</li></ul><hr id="33492e76-6b9d-80b4-863c-df4fa45756a7" dir="auto"/><p id="33492e76-6b9d-807f-9aa6-dd5e6a4839f4" class="" dir="auto">2. <code>session.persist()</code></p><p id="33492e76-6b9d-8059-afdb-d94977116b9c" class="" dir="auto">Qué hace</p><p id="33492e76-6b9d-803e-afc5-f044787c7fe1" class="" dir="auto">Hace que una entidad <strong>transient pase a estado managed</strong> y se inserte en la base.</p><p id="33792e76-6b9d-805c-8545-c7b21750a8c4" class="" dir="auto">Estado esperado del objeto</p><p id="33492e76-6b9d-8049-8f44-c356bea1d938" class="" dir="auto"><strong>Transient</strong></p><p id="33792e76-6b9d-8001-957b-c2d65d024a09" class="" dir="auto">Características</p><ul id="33492e76-6b9d-8038-b426-f7c606f4013b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es el equivalente al <code>persist()</code> de <strong>JPA</strong>.</li></ul><ul id="33492e76-6b9d-8096-a7a1-db1fb1a5d75f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No devuelve el id.</li></ul><ul id="33492e76-6b9d-80a6-b69d-fb01342ae8b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El <code>INSERT</code> puede ejecutarse recién al <strong>flush o commit</strong>.</li></ul><p id="33792e76-6b9d-80cd-bf22-f2b6d4c8ad87" class="" dir="auto">Diferencia con <code>save()</code></p><ul id="33492e76-6b9d-80eb-b60d-f50880a1aa30" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>persist()</code> es <strong>estándar JPA</strong>.</li></ul><ul id="33492e76-6b9d-804c-9e27-dbc5b5e9a1dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>save()</code> es <strong>propio de Hibernate</strong>.</li></ul><ul id="33492e76-6b9d-8047-bbe0-d568d9204db8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>save()</code> devuelve el id; <code>persist()</code> no.</li></ul><hr id="33492e76-6b9d-8091-a16e-dd297c9d6e13" dir="auto"/><p id="33492e76-6b9d-80a5-968e-dc98197ea356" class="" dir="auto">3. <code>session.merge()</code></p><p id="33492e76-6b9d-8004-ac87-fe369f708cac" class="" dir="auto">Qué hace</p><p id="33492e76-6b9d-8076-b672-db6e90369d9d" class="" dir="auto">Permite <strong>reconectar una entidad detached</strong> con la sesión.</p><ul id="33492e76-6b9d-80b6-9650-ede1aa3e94cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Copia el estado del objeto detached a una entidad <strong>managed</strong> dentro de la sesión.</li></ul><ul id="33492e76-6b9d-803d-8610-cded7db8e409" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Devuelve la instancia <strong>managed</strong>.</li></ul><p id="33492e76-6b9d-8081-871f-df12a296dfce" class="" dir="auto">Estado esperado del objeto</p><p id="33492e76-6b9d-8044-990d-f0b22481f000" class="" dir="auto"><strong>Detached</strong></p><p id="33792e76-6b9d-8001-ac8a-e6aa2a6ac2b5" class="" dir="auto">Características</p><ul id="33492e76-6b9d-8097-ba3c-ce224a737cb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si la entidad existe en la base → <strong>UPDATE</strong></li></ul><ul id="33492e76-6b9d-80e3-898b-c51f04de385f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si no existe → <strong>INSERT</strong></li></ul><ul id="33492e76-6b9d-8024-a17f-d043b2bed591" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El objeto original <strong>sigue detached</strong>, la sesión trabaja con la copia.</li></ul><hr id="33492e76-6b9d-80df-af78-c6f2f433ec0a" dir="auto"/><p id="33492e76-6b9d-80d7-a8aa-eba5c284c5d0" class="" dir="auto">4. <code>session.saveOrUpdate()</code></p><p id="33492e76-6b9d-80cb-85bb-dc2a05e9ca58" class="" dir="auto">Qué hace</p><p id="33492e76-6b9d-8070-a3a0-fbaf3a7fa4dc" class="" dir="auto">Hibernate decide automáticamente si debe hacer:</p><ul id="33492e76-6b9d-8016-ad0e-c25fe60bcab5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>INSERT</strong> (si el objeto es nuevo)</li></ul><ul id="33492e76-6b9d-805f-b6bc-e33038e8b717" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>UPDATE</strong> (si ya existe)</li></ul><p id="33492e76-6b9d-80a9-a8ce-e962e7e45215" class="" dir="auto">Estado esperado del objeto</p><p id="33492e76-6b9d-80d2-bde2-c1e7e867dc7b" class="" dir="auto">Puede estar:</p><ul id="33492e76-6b9d-801e-bea0-c67e54744dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Transient</strong></li></ul><ul id="33492e76-6b9d-8032-966e-cb38b9224a1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Detached</strong></li></ul><h3 id="33492e76-6b9d-804c-8474-c388d1567948" class="" dir="auto">Características</h3><ul id="33492e76-6b9d-8055-9b64-fcafd3fa83d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si el objeto <strong>no tiene id → INSERT</strong></li></ul><ul id="33492e76-6b9d-80a1-b686-c021c957995e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si <strong>tiene id → UPDATE</strong></li></ul><ul id="33492e76-6b9d-80f1-9a66-fd2f6efa41f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El mismo objeto pasa a estado <strong>managed</strong>.</li></ul><p id="33492e76-6b9d-80ef-91c5-ce9d3b4b467a" class="" dir="auto">
+</p><h2 id="33492e76-6b9d-806a-8e93-c0cd9035d625" class="" dir="auto">Ejercicio 12</h2><p id="33492e76-6b9d-80c4-86f5-c9c5f4b2065f" class="" dir="auto">¿Cuál es el conjunto mínimo de anotaciones que debe tener una clase para ser persistente con JPA?</p><ol type="1" id="33492e76-6b9d-809f-a95a-ced315371714" class="numbered-list" start="1" dir="auto"><li>@Entity</li></ol><p id="33492e76-6b9d-809f-8bc7-f3897fba5967" class="" dir="auto">La anotación <code>@Entity</code> indica que la clase <strong>representa una entidad persistente</strong> y que debe mapearse a una tabla de la base de datos.</p><ol type="1" id="33492e76-6b9d-8084-899f-c8aef3729043" class="numbered-list" start="2" dir="auto"><li>@Id</li></ol><p id="33492e76-6b9d-80eb-bc89-d841f548dcc3" class="" dir="auto">Toda entidad debe tener <strong>un identificador único</strong> que permita distinguir cada instancia en la base de datos. Ese atributo se marca con la anotación <code>@Id</code>. El identificador puede generarse automáticamente si se usa <code>@GeneratedValue</code>, pero <strong>no es obligatorio</strong> para que la entidad sea válida.</p><p id="33492e76-6b9d-807f-b00e-ddd8317360e9" class="" dir="auto">Otros requisitos (aunque no son anotaciones)</p><p id="33492e76-6b9d-804d-9dce-db3a800e21fa" class="" dir="auto">Además, JPA recomienda que la clase:</p><ul id="33492e76-6b9d-80c9-93bd-cf00d26240c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tenga <strong>constructor sin argumentos</strong></li></ul><ul id="33492e76-6b9d-8076-a6ad-e9c4757df6b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no sea <code>final</code></li></ul><ul id="33492e76-6b9d-8075-88c1-ecf7f95cef82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tenga <strong>getters y setters</strong></li></ul><h2 id="33492e76-6b9d-80b7-af68-db7927384769" class="" dir="auto">Ejercicio 13 </h2><p id="33492e76-6b9d-80fa-a5ce-d9d172f68765" class="" dir="auto">¿Qué significa que JPA use persistencia por alcance (persistence by reachability)? ¿Qué consecuencia tiene si un objeto referenciado no está todavía persistido?</p><p id="33492e76-6b9d-807a-ace8-da7b4bc38725" class="" dir="auto"><br/>El concepto de <strong>persistencia por alcance (persistence by reachability)</strong> significa que <strong>cuando una entidad es persistida, todas las entidades que están referenciadas por ella también pueden persistirse automáticamente</strong>, siempre que la relación tenga configurada la operación de <em>cascade</em> correspondiente. Si un objeto no esta todavia persistido: </p><p id="33492e76-6b9d-800e-8e5c-ef8015aa485c" class="" dir="auto">Caso 1 — Sin cascade</p><p id="33492e76-6b9d-80cc-96b9-ee76cc46d51b" class="" dir="auto">Si se intenta persistir una entidad que referencia otra entidad <strong>transient</strong> (no persistida), JPA produce una excepción.</p><p id="33492e76-6b9d-803a-9c6b-ea76d66b851a" class="" dir="auto">Caso 2 — Con cascade</p><p id="33492e76-6b9d-8028-9fa9-d6e35c88da85" class="" dir="auto">Si la relación tiene:</p><pre id="33492e76-6b9d-8076-affa-cd84583d4086" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cascade = CascadeType.PERSIST</code></pre><p id="33492e76-6b9d-8001-a57f-fcdc27513796" class="" dir="auto">o</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js" integrity="sha512-sijCOJblSCXYYmXdwvqV0tak8QJW5iy2yLB1wAbbLc3OOIueqymizRFWUS/mwKctnzPKpNdPJV3aK1zlDMJmXQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="33492e76-6b9d-8007-9a7c-eb4157db4961" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">cascade = CascadeType.ALL</code></pre><p id="33492e76-6b9d-80a1-9e41-c8e70a7b806d" class="" dir="auto">entonces:</p><pre id="33492e76-6b9d-8049-8096-ecbfe16335bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.persist(purchase);</code></pre><p id="33492e76-6b9d-80dd-9f4e-dc74be1725eb" class="" dir="auto">provoca:</p><ol type="1" id="33492e76-6b9d-80e3-8aae-ddba56f6a461" class="numbered-list" start="1" dir="auto"><li>INSERT de <code>supplier</code></li></ol><ol type="1" id="33492e76-6b9d-80e9-97c3-ee66b5f2eba5" class="numbered-list" start="2" dir="auto"><li>INSERT de <code>purchase</code></li></ol><p id="33492e76-6b9d-8085-b048-eee5d0437f05" class="" dir="auto">automáticamente.</p><h2 id="33492e76-6b9d-8030-9962-d0f4b4262309" class="" dir="auto">Ejercicio 14</h2><p id="33492e76-6b9d-80c1-9f07-c9a2d4c0b842" class="" dir="auto">¿Qué diferencia hay entre las estrategias IDENTITY, SEQUENCE y TABLE para la generación de IDs? ¿Cuál tiene mejor rendimiento en inserciones masivas y por qué?</p><p id="33492e76-6b9d-8066-99d7-e9b168bc0ece" class="" dir="auto">Las estrategias más comunes son <strong>IDENTITY, SEQUENCE y TABLE</strong>, y se diferencian en <strong>cómo obtienen el valor del identificador y dónde se genera</strong>.</p><p id="33492e76-6b9d-80b2-8ae3-ed0eaf78eea7" class="" dir="auto">1. Estrategia <strong>IDENTITY</strong></p><p id="33492e76-6b9d-80ba-9a45-f4983ff0ac0b" class="" dir="auto">Cómo funciona: El <strong>ID lo genera automáticamente la base de datos</strong> mediante una columna auto-incremental.</p><h3 id="33492e76-6b9d-8089-af44-c7e22c20c3c0" class="" dir="auto">Características</h3><ul id="33492e76-6b9d-80b2-bdcd-ebc4ed0b842a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El ID se genera <strong>cuando se ejecuta el INSERT</strong>.</li></ul><ul id="33492e76-6b9d-807c-b258-d145b8c14395" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hibernate debe <strong>insertar inmediatamente el registro</strong> para conocer el ID.</li></ul><ul id="33492e76-6b9d-80cd-84ba-f708b1aea5f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No puede agrupar múltiples inserts en batch.</li></ul><h3 id="33492e76-6b9d-801a-a5f4-c95dc74def9b" class="" dir="auto">Ventajas</h3><ul id="33492e76-6b9d-8029-b54b-eefbd50dbcd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy simple de configurar.</li></ul><ul id="33492e76-6b9d-80c1-bd7e-e986c478e244" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy soportada por motores de base de datos.</li></ul><h3 id="33492e76-6b9d-8070-8bd6-d2c5ac90258d" class="" dir="auto">Desventajas</h3><ul id="33492e76-6b9d-8039-9256-f7ef2d4ef2b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Peor rendimiento en inserciones masivas</strong>, porque cada <code>INSERT</code> debe ejecutarse inmediatamente para obtener el ID.</li></ul><p id="33492e76-6b9d-8082-a2b8-ca2a90f0639c" class="" dir="auto">2. Estrategia <strong>SEQUENCE</strong></p><p id="33492e76-6b9d-809a-ad85-f9fb5ba7eac4" class="" dir="auto">Cómo funciona: El ID se obtiene a partir de una <strong>secuencia de base de datos</strong>.</p><p id="33492e76-6b9d-80e2-97bd-f60edb241c45" class="" dir="auto">La base de datos tiene un objeto:</p><pre id="33492e76-6b9d-80e9-9267-db2aa255a844" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CREATE SEQUENCE purchase_seq;</code></pre><p id="33492e76-6b9d-806e-9fb5-e274183afc1b" class="" dir="auto">Hibernate consulta la secuencia:</p><pre id="33492e76-6b9d-80fe-b9be-d53834f3bca3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SELECT nextval(&#x27;purchase_seq&#x27;);</code></pre><h3 id="33492e76-6b9d-8090-980a-dd6eb22a50a2" class="" dir="auto">Características</h3><ul id="33492e76-6b9d-8064-9275-e27aadb3314b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El ID se obtiene <strong>antes del INSERT</strong>.</li></ul><ul id="33492e76-6b9d-8013-b202-ce513a7698c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hibernate puede <strong>preasignar bloques de IDs</strong>.</li></ul><ul id="33492e76-6b9d-801e-b0b4-c9f8e150cbcd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite <strong>batch inserts</strong>.</li></ul><h3 id="33492e76-6b9d-80e8-8d3c-d1ae13e5a84a" class="" dir="auto">Ventajas</h3><ul id="33492e76-6b9d-8016-baca-f09e0438a2d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Muy buen rendimiento</strong></li></ul><ul id="33492e76-6b9d-80d2-8064-c7157d8425be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compatible con optimizaciones como <strong>allocationSize</strong>.</li></ul><h3 id="33492e76-6b9d-8007-a538-f84dd971307a" class="" dir="auto">Desventajas</h3><ul id="33492e76-6b9d-8095-b274-ed0e46dd113f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requiere soporte de secuencias en la base de datos.</li></ul><p id="33492e76-6b9d-80f5-8564-f81dd4172451" class="" dir="auto">3. Estrategia <strong>TABLE</strong></p><p id="33492e76-6b9d-8007-b4eb-fdc14f038202" class="" dir="auto">Cómo funciona: El ID se genera usando <strong>una tabla especial que guarda contadores</strong>.</p><p id="33492e76-6b9d-80d7-ab72-c3998b3bdb2a" class="" dir="auto">Hibernate hace:</p><ol type="1" id="33492e76-6b9d-805e-8745-f88fbe1643df" class="numbered-list" start="1" dir="auto"><li>leer valor</li></ol><ol type="1" id="33492e76-6b9d-8098-b77f-f1b2a3429932" class="numbered-list" start="2" dir="auto"><li>incrementarlo</li></ol><ol type="1" id="33492e76-6b9d-803b-acbc-e6ed847e0ce1" class="numbered-list" start="3" dir="auto"><li>guardarlo</li></ol><h3 id="33492e76-6b9d-80f1-a091-cced7a287a9a" class="" dir="auto">Características</h3><ul id="33492e76-6b9d-80a6-9aad-d6b7bc115d6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Funciona en cualquier base de datos.</li></ul><ul id="33492e76-6b9d-8052-b8ce-d7e87b1300b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simula el comportamiento de una secuencia usando una tabla.</li></ul><h3 id="33492e76-6b9d-8052-9a32-ef94b4c3f144" class="" dir="auto">Ventajas</h3><ul id="33492e76-6b9d-8094-83ba-f9f6b4b7ebe7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Portabilidad entre bases de datos.</li></ul><h3 id="33492e76-6b9d-80bd-9789-f269919c70ca" class="" dir="auto">Desventajas</h3><ul id="33492e76-6b9d-8097-b2dd-e8e3b723ebc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Muy bajo rendimiento</strong></li></ul><ul id="33492e76-6b9d-80d6-b31a-cc617920e2a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Genera <strong>bloqueos y accesos adicionales a la tabla</strong></li></ul><p id="33492e76-6b9d-8025-8b4b-ede09b978a8a" class="" dir="auto">
+</p><p id="33492e76-6b9d-80f9-ab9d-e4070d90a795" class="" dir="auto">La estrategia <strong>SEQUENCE es la que tiene mejor rendimiento para inserciones masivas</strong>.</p><p id="33492e76-6b9d-80a5-87f1-c26a2366af61" class="" dir="auto">Porque:</p><ul id="33492e76-6b9d-8059-93ea-c654f78d4a80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hibernate puede <strong>obtener varios IDs de una vez</strong>.</li></ul><ul id="33492e76-6b9d-80ec-9b81-c9602ec21621" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite <strong>batch inserts</strong>.</li></ul><ul id="33492e76-6b9d-8078-a341-fc0c64482775" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No necesita ejecutar un <code>INSERT</code> inmediato para obtener el ID.</li></ul><p id="33492e76-6b9d-809c-8ce0-e2f843d00c35" class="" dir="auto">En cambio:</p><ul id="33492e76-6b9d-80c0-bf96-f3ffd25ce78a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>IDENTITY</strong> obliga a ejecutar cada <code>INSERT</code> individualmente.</li></ul><ul id="33492e76-6b9d-802e-afcf-ee0c666ceab2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>TABLE</strong> genera overhead adicional por el acceso y bloqueo de la tabla generadora.</li></ul><h2 id="33492e76-6b9d-805d-958d-fb1de0afcc24" class="" dir="auto">Ejercicio 15</h2><p id="33492e76-6b9d-80ea-ba64-da80ae7493ff" class="" dir="auto">Implementar el mapeo completo de la entidad Service según el diagrama. La implementación debe incluir:<br/>e) Clave primaria con estrategia de generación automática. Elegir entre IDENTITY, SEQUENCE o TABLE y justificar la elección.<br/>f) Atributos: name (no nulo, max. 100 caracteres), description (opcional), price (no nulo).<br/>g) Al menos una restricción de unicidad a nivel de columna.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" integrity="sha512-xKcnbsdT0KMoA4yrozkqZM1XJVTrPsjdQwvigxlAlxEDu8YDvC/jl+LfVqn0fY3Vs6m2y4a89JCHEIA/Z9zpmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="33492e76-6b9d-8015-973b-cf55f71ac300" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;services&quot;)
+public class Service {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE)
+	private Long id;
+	
+	@Column(nullable = false, length = 100, unique = true)
+  private String name;
+	
+	@Column(nullable = false)
+  private Float price;
+  
+  public Service() {}
+  
+  // getters and setters
+}</code></pre><h2 id="33792e76-6b9d-8085-9773-f53fd3b546c2" class="" dir="auto"> Ejercicio 16</h2><ol type="1" id="33792e76-6b9d-801c-9f89-d4b907bbab47" class="numbered-list" start="1" dir="auto"><li>Para la relación Purchase -&gt; ItemService (composición uno-a-muchos):<br/>h) ¿Qué anotaciones se necesitan en cada lado?<br/>i) ¿Qué columna o tabla aparece en la base de datos para representar esta relación?<br/>j) ¿Qué es mappedBy y en qué lado de la relación va? ¿Qué ocurre si se omite en ambos lados?<br/>k) ¿Es esta relación bidireccional o unidireccional según el diagrama? ¿Cómo se refleja en el código Java?<p id="33792e76-6b9d-8024-b74e-feb4350fe6d5" class="" dir="auto">
+</p><p id="33792e76-6b9d-80fd-8150-e4b0cc2469ee" class="" dir="auto">h) ¿Qué anotaciones se necesitan en cada lado?</p><p id="33792e76-6b9d-80a8-9113-ff2610ca1928" class="" dir="auto">Lado <strong>Purchase (uno)</strong></p><pre id="33792e76-6b9d-807a-844e-d142a3a413fd" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">@Entity
+public class Purchase {
+
+		@OneToMany(mappedBy = &quot;purchase&quot;, cascade=CascadeType.ALL)
+		privateList &lt;ItemService&gt; items;
+}</code></pre><p id="33792e76-6b9d-80a9-86b4-dfe53d81c366" class="" dir="auto">Anotaciones:</p><ul id="33792e76-6b9d-80bb-817f-c053c77e0e5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@OneToMany</code></li></ul><ul id="33792e76-6b9d-8014-959b-d6b50ce75ac9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>mappedBy</code></li></ul><ul id="33792e76-6b9d-802b-a07a-c56e5c203774" class="bulleted-list" dir="auto"><li style="list-style-type:disc">opcionalmente <code>cascade</code> y <code>fetch</code></li></ul><hr id="33792e76-6b9d-8019-bc4a-c60366e0af96" dir="auto"/><p id="33792e76-6b9d-8056-95c0-e4cbb2e7a185" class="" dir="auto">Lado <strong>ItemService (muchos)</strong></p><pre id="33792e76-6b9d-8043-b1a6-f24c3bedf8a6" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">@Entity
+public class ItemService {
+
+    @ManyToOne
+    @JoinColumn(name=&quot;purchase_id&quot;)
+		private Purchase purchase;
+}</code></pre><p id="33792e76-6b9d-8099-9717-c30fd8b236c0" class="" dir="auto">Anotaciones:</p><ul id="33792e76-6b9d-8063-b684-e2e89f824b01" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@ManyToOne</code></li></ul><ul id="33792e76-6b9d-808b-97d0-f8ae1a647e95" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@JoinColumn</code></li></ul><hr id="33792e76-6b9d-800e-b0f6-f94689c79558" dir="auto"/><p id="33792e76-6b9d-804a-8b85-d0c58c28d99a" class="" dir="auto">i) ¿Qué columna o tabla aparece en la base de datos?</p><p id="33792e76-6b9d-8003-b3cf-c2c0bf8b203d" class="" dir="auto">En una relación <strong>One-to-Many con Many-to-One</strong>, lo normal es que la relación se represente con una <strong>clave foránea</strong>.</p><p id="33792e76-6b9d-808c-8efb-dc78f9c961b5" class="" dir="auto">En este caso aparece:</p><pre id="33792e76-6b9d-8062-8e83-df0c9134ae5e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ITEM_SERVICE
+----------------
+id
+purchase_id   ← FK
+service_id
+quantity</code></pre><p id="33792e76-6b9d-8019-9cf1-dab8dee2e635" class="" dir="auto">La columna:</p><pre id="33792e76-6b9d-8090-b08b-f6d5c38ba499" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">purchase_id</code></pre><p id="33792e76-6b9d-80a0-8126-ff602446c7ed" class="" dir="auto">es una <strong>clave foránea que referencia a la tabla PURCHASE</strong>.</p><p id="33792e76-6b9d-8074-bfa3-feebb2b79ede" class="" dir="auto">No se necesita tabla intermedia porque la relación ya está modelada con <code>ItemService</code>.</p><hr id="33792e76-6b9d-80b8-b0da-fda200a27a66" dir="auto"/><p id="33792e76-6b9d-803c-88e4-e102d4c6cc3c" class="" dir="auto">j) ¿Qué es <code>mappedBy</code> y en qué lado va?</p><p id="33792e76-6b9d-8004-bbb5-f032a2e9e19d" class="" dir="auto"><code>mappedBy</code> indica <strong>qué atributo es el dueño real de la relación</strong>.</p><p id="33792e76-6b9d-8040-a138-e4f097dde8aa" class="" dir="auto">En JPA, solo <strong>un lado de la relación escribe la FK en la base de datos</strong>.</p><p id="33792e76-6b9d-80f7-87d4-caf13cb5b32f" class="" dir="auto">En este caso:</p><ul id="33792e76-6b9d-800a-a386-e1e548843e16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ItemService es el dueño de la relación</strong> porque tiene la FK.</li></ul><ul id="33792e76-6b9d-8028-a717-ff56bf91637e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Purchase</code> es el lado inverso.</li></ul><p id="33792e76-6b9d-80ea-8520-e4a37fa33114" class="" dir="auto">Por eso:</p><pre id="33792e76-6b9d-801f-a1e9-dc73d1d649db" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@OneToMany(mappedBy=&quot;purchase&quot;)</code></pre><p id="33792e76-6b9d-80cc-81b7-fd7d94e9da8b" class="" dir="auto">significa:</p><blockquote id="33792e76-6b9d-80cd-81f2-cb4f6c4d0833" class="" dir="auto">La relación está mapeada por el atributo <code>purchase</code> en <code>ItemService</code>.</blockquote><hr id="33792e76-6b9d-806c-8128-d636465a12fa" dir="auto"/><p id="33792e76-6b9d-800b-9897-c0ec6c94f5bb" class="" dir="auto">¿Qué pasa si se omite <code>mappedBy</code> en ambos lados?</p><p id="33792e76-6b9d-80d7-b8e6-ef9a0ffb97dd" class="" dir="auto">Hibernate interpreta que hay <strong>dos relaciones independientes</strong>.</p><p id="33792e76-6b9d-8052-839a-e75bfd29476e" class="" dir="auto">Entonces crea una <strong>tabla intermedia innecesaria</strong>:</p><pre id="33792e76-6b9d-8027-aadc-cb1c45774061" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">purchase_itemservice
+--------------------
+purchase_id
+itemservice_id</code></pre><p id="33792e76-6b9d-80f4-894b-efa0b2668b79" class="" dir="auto">Esto rompe el modelo esperado y genera redundancia.</p><hr id="33792e76-6b9d-80cd-9a92-d3d8b2c6ae0e" dir="auto"/><p id="33792e76-6b9d-8093-91e8-d34acbe4a8ff" class="" dir="auto">k) ¿Es bidireccional o unidireccional según el diagrama?</p><p id="33792e76-6b9d-8033-aaa7-cd64bf4508ec" class="" dir="auto">Según el diagrama del TP, la relación es <strong>bidireccional</strong>.</p><p id="33792e76-6b9d-8034-9ca8-fce2dfe1f194" class="" dir="auto">Porque:</p><ul id="33792e76-6b9d-8099-86d3-f25430eab9d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Purchase</code> conoce sus <code>ItemService</code></li></ul><ul id="33792e76-6b9d-8093-86a0-ccf15015fe4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>ItemService</code> conoce a qué <code>Purchase</code> pertenece.</li></ul><hr id="33792e76-6b9d-8017-b7c1-c200c1045ef7" dir="auto"/><p id="33792e76-6b9d-8098-aae1-e2b3fbae18a4" class="" dir="auto">¿Cómo se refleja en el código?</p><p id="33792e76-6b9d-802d-9753-cb0e8443f72a" class="" dir="auto">Purchase</p><pre id="33792e76-6b9d-800a-bacf-c33dd93a124d" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">@OneToMany(mappedBy=&quot;purchase&quot;)
+privateList &lt;ItemService&gt; items;</code></pre><p id="33792e76-6b9d-80d2-b0e2-fbe7fc100e25" class="" dir="auto">ItemService</p><pre id="33792e76-6b9d-80f4-889f-fa63ff673ef2" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">@ManyToOne
+@JoinColumn(name = &quot;purchase_id&quot;)
+private Purchase purchase;</code></pre><p id="33792e76-6b9d-800d-bf0c-fe9b833efc34" class="" dir="auto">Ambas clases tienen referencia entre sí.</p></li></ol><details id="33792e76-6b9d-8021-9899-c3627a71288e" open="" class="toggle" dir="auto"><summary>Como quedarian las clases Purchase e ItemService</summary><div class="indented"><pre id="33792e76-6b9d-80fc-a9f6-cd33b83652ec" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;purchase&quot;)
+public class Purchase {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String code;
+    
+    @Column(nullable = false)
+    private float totalPrice;
+
+    @Column(nullable = false)
+    private LocalDate date;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;user_id&quot;)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;route_id&quot;)
+    private Route route;
+
+    @OneToOne(mappedBy = &quot;purchase&quot;)
+    private Review review;
+
+    @OneToMany(mappedBy = &quot;purchase&quot;,
+               cascade = CascadeType.ALL)
+    private List&lt;ItemService&gt; items = new ArrayList&lt;&gt;();
+
+    public Purchase() {
+    }
+
+    // getters y setters
+}</code></pre><pre id="33792e76-6b9d-80e9-a140-c4f16141b39d" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;item_service&quot;)
+public class ItemService {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false)
+    private Integer quantity;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;purchase_id&quot;, nullable = false)
+    private Purchase purchase;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;service_id&quot;, nullable = false)
+    private Service service;
+
+    public ItemService() {
+    }
+    
+		// getters y setters
+}</code></pre></div></details><h2 id="33792e76-6b9d-8030-ab66-fac806627331" class="" dir="auto">Ejercicio 17</h2><p id="33792e76-6b9d-80a7-b978-d3a0f7de90ad" class="" dir="auto">Para las relaciones Route &lt;-&gt; DriverUser y Route &lt;-&gt; TourGuideUser (muchos-a-muchos):<br/>l) ¿Qué anotaciones se usan?<br/>m) ¿Qué tabla adicional genera JPA? ¿Qué columnas tiene? Definirla explícitamente usando @JoinTable.<br/>n) ¿Pueden ambas relaciones compartir la misma tabla join? ¿Por qué?</p><details id="33792e76-6b9d-806c-93ab-c2be95b0b4e2" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><p id="33792e76-6b9d-8081-9110-f96302622c81" class="" dir="auto">l) ¿Qué anotaciones se usan?</p><p id="33792e76-6b9d-80e3-ab68-ed17dc6a864b" class="" dir="auto">Para una relación <strong>muchos-a-muchos (Many-to-Many)</strong> se utilizan:</p><p id="33792e76-6b9d-807f-9b83-cba1e6ea117b" class="" dir="auto">En el lado dueño de la relación</p><pre id="33792e76-6b9d-8054-af55-dc16ffb32d30" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@ManyToMany
+@JoinTable(...)</code></pre><p id="33792e76-6b9d-80b5-a6cc-d542d09115bf" class="" dir="auto">En el lado inverso</p><pre id="33792e76-6b9d-805a-ba3c-e09f0ec48057" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@ManyToMany(mappedBy=&quot;routes&quot;)</code></pre><hr id="33792e76-6b9d-8043-be14-e20c6768160f" dir="auto"/><p id="33792e76-6b9d-80b0-8f3f-c8d32ec4b4d3" class="" dir="auto">Ejemplo Route → DriverUser</p><pre id="33792e76-6b9d-8086-b8e9-c4179aca0b00" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@ManyToMany
+@JoinTable(
+name=&quot;route_driver&quot;,
+joinColumns= @JoinColumn(name=&quot;route_id&quot;),
+inverseJoinColumns= @JoinColumn(name=&quot;driver_id&quot;)
+)
+privateSet&lt;DriverUser&gt;drivers;</code></pre><p id="33792e76-6b9d-809e-9743-dc47b28b67f3" class="" dir="auto">En <code>DriverUser</code>:</p><pre id="33792e76-6b9d-80e2-ad7f-ca335a98101d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@ManyToMany(mappedBy=&quot;drivers&quot;)
+privateSet&lt;Route&gt;routes;</code></pre><hr id="33792e76-6b9d-8055-837c-f0e5506583bf" dir="auto"/><p id="33792e76-6b9d-8038-bf15-e743682f6834" class="" dir="auto">m) ¿Qué tabla adicional genera JPA? ¿Qué columnas tiene?</p><p id="33792e76-6b9d-8037-bdb8-cb50a3e27f96" class="" dir="auto">En relaciones <strong>Many-to-Many</strong>, JPA genera una <strong>tabla intermedia (join table)</strong> que contiene las claves foráneas de ambas entidades.</p><p id="33792e76-6b9d-80a8-b602-efecf3b660cc" class="" dir="auto">Para <code>Route</code> y <code>DriverUser</code>, por ejemplo:</p><pre id="33792e76-6b9d-8014-b0a1-d6ec59b79be8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">route_driver
+------------
+route_id
+driver_id</code></pre><p id="33792e76-6b9d-8052-b16d-f00c5d08c0cc" class="" dir="auto">La definición explícita con <code>@JoinTable</code> sería:</p><pre id="33792e76-6b9d-80bd-b86b-fcac0c93a435" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@JoinTable(
+name=&quot;route_driver&quot;,
+joinColumns= @JoinColumn(name=&quot;route_id&quot;),
+inverseJoinColumns= @JoinColumn(name=&quot;driver_id&quot;)
+)</code></pre><p id="33792e76-6b9d-80b6-9086-e521ab1e9e21" class="" dir="auto">Lo mismo sucede con la relación <code>Route</code> ↔ <code>TourGuideUser</code>.</p><p id="33792e76-6b9d-8033-807e-e418b1a93039" class="" dir="auto">Ejemplo de tabla:</p><pre id="33792e76-6b9d-8049-8709-f9eb247cfd48" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">route_tourguide
+---------------
+route_id
+tourguide_id</code></pre><hr id="33792e76-6b9d-80ad-a54e-e93cf1db6846" dir="auto"/><p id="33792e76-6b9d-80da-a963-d2f2a753c722" class="" dir="auto">n) ¿Pueden ambas relaciones compartir la misma tabla join? ¿Por qué?</p><p id="33792e76-6b9d-80e4-b4a7-d8bcf5c1041b" class="" dir="auto">❌ <strong>No deberían compartir la misma tabla join.</strong></p><h3 id="33792e76-6b9d-800d-b83f-fcfa6ce332d7" class="" dir="auto">Motivo</h3><p id="33792e76-6b9d-80ef-bc11-df0116b5d742" class="" dir="auto">Las relaciones representan <strong>conceptos distintos del dominio</strong>:</p><ul id="33792e76-6b9d-80a1-9753-eaf3ae3baac8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">choferes del recorrido</li></ul><ul id="33792e76-6b9d-8087-8425-cc6d63a678a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">guías turísticos del recorrido</li></ul><p id="33792e76-6b9d-80bd-a826-e487780305a6" class="" dir="auto">Aunque ambas relacionan <code>Route</code> con usuarios, <strong>son roles diferentes</strong>.</p><p id="33792e76-6b9d-80d1-a8cd-f3e322ff4fc4" class="" dir="auto">Si se utilizara una misma tabla:</p><pre id="33792e76-6b9d-8008-b038-d944a1a47a91" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">route_user
+----------
+route_id
+user_id</code></pre><p id="33792e76-6b9d-8071-ad2b-c4c5cf100e9b" class="" dir="auto">no habría forma de distinguir si el usuario es:</p><ul id="33792e76-6b9d-80fb-953d-c58dccc93c57" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Driver</strong></li></ul><ul id="33792e76-6b9d-808f-880d-c51ddf441c3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>TourGuide</strong></li></ul><p id="33792e76-6b9d-80cd-a521-f0915d8e5c9c" class="" dir="auto">Esto rompe la semántica del modelo.</p><hr id="33792e76-6b9d-80be-b212-f1ac80ac2fe0" dir="auto"/><p id="33792e76-6b9d-80d3-8611-f6c86455c992" class="" dir="auto">Diseño correcto</p><p id="33792e76-6b9d-8056-9957-c32ee10a701c" class="" dir="auto">Dos tablas diferentes:</p><pre id="33792e76-6b9d-8060-8710-dd353d286810" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">route_driver
+------------
+route_id
+driver_id</code></pre><pre id="33792e76-6b9d-8032-b956-e8a61117b1b0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">route_tourguide
+---------------
+route_id
+tourguide_id</code></pre><p id="33792e76-6b9d-80bc-937d-d9a9bed5e0f8" class="" dir="auto">Cada una representa una <strong>relación distinta del dominio</strong>.</p></div></details><details id="33792e76-6b9d-8048-8058-ebe36e33bb15" open="" class="toggle" dir="auto"><summary>Clases mapeadas</summary><div class="indented"><p id="33792e76-6b9d-805b-8f87-dfd6dd5fb553" class="" dir="auto">Route:</p><pre id="33792e76-6b9d-80da-b04e-d6e0ac834ae5" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;route&quot;)
+public class Route {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false)
+    private String name;
+
+		@Column(nullable = false)
+    private Double price;
+
+		@Column(nullable = false)
+    private Double totalKm;
+    
+    @Column(nullable = false)
+    private int maxNumberUsers;
+
+		@OneToMany(mappedBy = &quot;route&quot;)
+    private List&lt;Stop&gt; stops = new ArrayList&lt;&gt;();
+
+    @ManyToMany
+    @JoinTable(
+        name = &quot;route_driver&quot;,
+        joinColumns = @JoinColumn(name = &quot;route_id&quot;),
+        inverseJoinColumns = @JoinColumn(name = &quot;driver_id&quot;)
+    )
+    private List&lt;DriverUser&gt; drivers = new LinkedList&lt;&gt;();
+
+    @ManyToMany
+    @JoinTable(
+        name = &quot;route_tourguide&quot;,
+        joinColumns = @JoinColumn(name = &quot;route_id&quot;),
+        inverseJoinColumns = @JoinColumn(name = &quot;tourguide_id&quot;)
+    )
+    private List&lt;TourGuideUser&gt; tourGuides = new LinkedList&lt;&gt;();
+
+    public Route() {
+    }
+    
+    // getters y setters
+</code></pre><p id="33792e76-6b9d-8035-b560-cdfe62f8e31b" class="" dir="auto">DriverUser:</p><pre id="33792e76-6b9d-80e0-8414-e1804f98948c" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;driver_user&quot;)
+public class DriverUser extends User{
+
+    @Column
+    private String expedient;
+
+    @ManyToMany(mappedBy = &quot;drivers&quot;)
+    private List&lt;Route&gt; routes = new LinkedList&lt;&gt;();
+
+    public DriverUser() {
+    }
+		
+		// getters y setters
+}</code></pre><p id="33792e76-6b9d-80a3-a507-f784b1ee43ba" class="" dir="auto">TourGuideUser</p><pre id="33792e76-6b9d-801a-84cf-d397b65fc5fa" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;tour_guide_user&quot;)
+public class TourGuideUser extends User{
+		
+		@Column
+    private String education;
+
+    @ManyToMany(mappedBy = &quot;tourGuides&quot;)
+    private List&lt;Route&gt; routes = new LinkedList&lt;&gt;();
+
+    public TourGuideUser() {
+    }
+
+    // Getters and setters
+}</code></pre><p id="33792e76-6b9d-80e8-9a4e-e3d5f7b1b16f" class="" dir="auto"><strong>¿Quién es el dueño de la relación?</strong></p><p id="33792e76-6b9d-809c-898b-dbdc05f8d83a" class="" dir="auto">En <code>@ManyToMany</code> el dueño es el lado que tiene el <code>@JoinTable</code>, en este caso <code><strong>Route</strong></code>. El lado inverso (<code>DriverUser</code> y <code>TourGuideUser</code>) usa <code>mappedBy</code>.</p><hr id="33792e76-6b9d-806d-bce9-f252dac5f841" dir="auto"/><p id="33792e76-6b9d-80b6-aa22-ee52ec1a787a" class="" dir="auto"><strong>Helpers de sincronización:</strong></p><p id="33792e76-6b9d-801d-bcd9-d4a5e581f6a2" class="" dir="auto">Como en toda relación bidireccional, conviene agregar métodos helper en <code>Route</code>:</p><pre id="33792e76-6b9d-80fe-90e5-fd1b00f0a780" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">public void addDriver(DriverUser driver) {
+    drivers.add(driver);
+    driver.getRoutes().add(this); // sincronizamos el otro lado
+}
+
+public void addTourGuide(TourGuideUser guide) {
+    tourGuides.add(guide);
+    guide.getRoutes().add(this); // sincronizamos el otro lado
+}</code></pre></div></details><h2 id="33892e76-6b9d-80e6-8634-ecd19a3325cb" class="" dir="auto">Ejercicio 18</h2><p id="33892e76-6b9d-807a-a6a0-e1422854b93c" class="" dir="auto">La relación Purchase -&gt; Review es opcional (0..1). Implementar el mapeo de ambos lados.<br/>¿Cómo se representa la opcionalidad en JPA?</p><details id="33892e76-6b9d-80c4-b54b-dad46cfe105e" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="33892e76-6b9d-805f-bcc0-c1c02c8aea2d" class="" dir="auto">La opcionalidad se representa con el atributo:</p><pre id="33892e76-6b9d-807e-880a-cc91f8353bdc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">optional=true</code></pre><p id="33892e76-6b9d-80e8-b83e-e04b565f7062" class="" dir="auto">en la anotación <code>@OneToOne</code>.</p><p id="33892e76-6b9d-8067-ae55-e39a158cc129" class="" dir="auto">Ejemplo:</p><pre id="33892e76-6b9d-80bd-98e9-e7e4c2d5c90c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@OneToOne(optional=true)</code></pre><p id="33892e76-6b9d-80b3-b3b8-d3efe24feec5" class="" dir="auto">Esto indica que <strong>la relación puede ser null</strong>.</p><p id="33892e76-6b9d-8004-a0e2-de22479b2f74" class="" dir="auto">En la base de datos esto se refleja como:</p><ul id="33892e76-6b9d-80da-9e9d-e2ea5eee406e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una <strong>foreign key que permite NULL</strong></li></ul></div></details><details id="33892e76-6b9d-803a-8a0d-d6d51e91196e" open="" class="toggle" dir="auto"><summary>Clases mapeadas</summary><div class="indented"><p id="33892e76-6b9d-8027-a922-d2ad94f5e1f9" class="" dir="auto">Purchase</p><pre id="33892e76-6b9d-80d0-9fe1-f3dd4dde5cc2" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;purchase&quot;)
+public class Purchase {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String code;
+    
+    @Column(nullable = false)
+    private float totalPrice;
+
+    @Column(nullable = false)
+    private LocalDate date;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;user_id&quot;)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;route_id&quot;)
+    private Route route;
+
+    @OneToOne(mappedBy = &quot;purchase&quot;)
+    private Review review;
+
+    @OneToMany(mappedBy = &quot;purchase&quot;,
+               cascade = CascadeType.ALL)
+    private List&lt;ItemService&gt; items = new ArrayList&lt;&gt;();
+
+    public Purchase() {
+    }
+
+    // getters y setters
+}</code></pre><p id="33892e76-6b9d-800e-b2a7-e8001c8d15af" class="" dir="auto">Review:</p><pre id="33892e76-6b9d-8048-8bfd-fa6de0ae1f9f" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">@Entity
+@Table(name = &quot;review&quot;)
+public class Review {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+		@Column(nullable = false)
+    private Integer stars;
+
+		@Column
+    private String comment;
+
+    @OneToOne(optional = false)
+    @JoinColumn(name = &quot;purchase_id&quot;)
+    private Purchase purchase;
+
+    public Review() {}
+
+    // Getters and setters
+}</code></pre></div></details><h2 id="33892e76-6b9d-8038-bc03-d8279f92c12c" class="" dir="auto">Ejercicio 19</h2><p id="33b92e76-6b9d-8051-a0c3-c628ecce39a9" class="" dir="auto">ItemService referencia a Service (muchos-a-uno). Analizar el diagrama: ¿es navegable<br/>esta relación desde Service hacia ItemService? Justificar si conviene hacerla bidireccional<br/>o no.</p><p id="33b92e76-6b9d-803d-87c9-caf67053ff32" class="" dir="auto">La relación es navegable desde Service hacia ItemService, ya que Service mantiene una lista de los ItemService que aparece. Sin embargo, no conviene hacerla bidireccional porque el dominio no requiere acceder desde Service a todos los ItemService asociados, y mantener esa relación agrega complejidad y costos de rendimiento innecesarios.</p><h2 id="33b92e76-6b9d-8098-a2d7-d6c0b898b12a" class="" dir="auto">Ejercicio 20</h2><p id="33b92e76-6b9d-80af-a718-fdb52454c69e" class="" dir="auto">Implementar el mapeo completo de las siguientes entidades con todas sus relaciones,<br/>siguiendo las anotaciones y decisiones discutidas: Supplier, Purchase, ItemService,<br/>Route, Stop y Review. Para cada relación bidireccional, incluir las anotaciones en ambos<br/>lados.</p><details id="33b92e76-6b9d-80b3-ad48-f27a494a5138" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="33b92e76-6b9d-80d9-9457-edda64591a14" class="" dir="auto">Supplier</p><pre id="33b92e76-6b9d-8034-961a-c3ef02c30672" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;supplier&quot;)
+public class Supplier {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false)
+    private String businessName;
+
+		@Column(nullable = false)
+    private String authorizationNumber;
+
+		@OneToMany(mappedBy = &quot;supplier&quot;)
+    private List&lt;Service&gt; services = new ArrayList&lt;&gt;();
+    
+    public void addService(Service s) {
+		    this.services.add(s);
+		    s.setSupplier(this);
+    }
+    // getters y setters
+</code></pre><p id="33b92e76-6b9d-8062-a5bf-dfe6a7220eee" class="" dir="auto">Service</p><pre id="33b92e76-6b9d-80e6-9a0c-fc6c168fcabe" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.List;
+import java.util.ArrayList;
+
+@Entity
+public class Service {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable=false, length=100)
+    private String name;
+
+    @Column(nullable=false)
+    private float price;
+
+		@Column
+    private String description;
+
+    @ManyToOne
+    @JoinColumn(name=&quot;supplier_id&quot;, nullable=false)
+    private Supplier supplier;
+
+    @OneToMany(mappedBy=&quot;service&quot;)
+    private List&lt;ItemService&gt; items = new ArrayList&lt;&gt;();
+
+    public void addItem(ItemService item){
+        items.add(item);
+        item.setService(this);
+    }
+    // Getters and setters
+}</code></pre><p id="33b92e76-6b9d-803e-b354-e6cbf39872c7" class="" dir="auto">ItemService</p><pre id="33b92e76-6b9d-80df-8242-e52070532dac" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+
+@Entity
+public class ItemService {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+		@Column(nullable = false)
+    private int quantity;
+
+    @ManyToOne
+    @JoinColumn(name=&quot;purchase_id&quot;, nullable=false)
+    private Purchase purchase;
+
+    @ManyToOne
+    @JoinColumn(name=&quot;service_id&quot;, nullable=false)
+    private Service service;
+    
+    // Getters and setters
+}</code></pre><p id="33b92e76-6b9d-802c-babb-ec20e4d58eeb" class="" dir="auto">Purchase</p><pre id="33b92e76-6b9d-8041-9787-db72d2e402a0" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;purchase&quot;)
+public class Purchase {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
+    private String code;
+    
+    @Column(nullable = false)
+    private float totalPrice;
+
+    @Column(nullable = false)
+    private LocalDate date;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;user_id&quot;)
+    private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;route_id&quot;)
+    private Route route;
+
+    @OneToOne(mappedBy = &quot;purchase&quot;)
+    private Review review;
+
+    @OneToMany(mappedBy = &quot;purchase&quot;,
+               cascade = CascadeType.ALL)
+    private List&lt;ItemService&gt; items = new ArrayList&lt;&gt;();
+
+    public Purchase() {
+    }
+
+    // getters y setters
+}</code></pre><p id="33b92e76-6b9d-8089-b1ef-cb21b0e5bc82" class="" dir="auto">Review</p><pre id="33b92e76-6b9d-8034-91aa-cf4bcb2acb65" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+
+@Entity
+@Table(name = &quot;review&quot;)
+public class Review {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+		@Column(nullable = false)
+    private int rating;
+
+		@Column(nullable = false)
+    private String comment;
+		
+    @OneToOne
+    @JoinColumn(name=&quot;purchase_id&quot;)
+    private Purchase purchase;
+}</code></pre><p id="33b92e76-6b9d-8065-be7c-c0895545d08c" class="" dir="auto">Route</p><pre id="33b92e76-6b9d-802f-b91d-db17c3ace1ed" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;route&quot;)
+public class Route {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+		
+		@Column(nullable = false, unique = true)
+    private String name;
+
+		@Column(nullable = false)
+    private float price;
+		
+		@Column(nullable = false)
+    private float totalKm;
+
+		@Column(nullable = false)
+    private int maxNumberSeats;
+
+    @ManyToMany
+    @JoinTable(
+            name=&quot;route_stop&quot;,
+            joinColumns=@JoinColumn(name=&quot;route_id&quot;),
+            inverseJoinColumns=@JoinColumn(name=&quot;stop_id&quot;)
+    )
+    private List&lt;Stop&gt; stops = new ArrayList&lt;&gt;();
+
+    @ManyToMany
+    @JoinTable(
+            name=&quot;route_driver&quot;,
+            joinColumns=@JoinColumn(name=&quot;route_id&quot;),
+            inverseJoinColumns=@JoinColumn(name=&quot;driver_id&quot;)
+    )
+    private List&lt;DriverUser&gt; drivers = new ArrayList&lt;&gt;();
+
+    @ManyToMany
+    @JoinTable(
+            name=&quot;route_tourguide&quot;,
+            joinColumns=@JoinColumn(name=&quot;route_id&quot;),
+            inverseJoinColumns=@JoinColumn(name=&quot;tourguide_id&quot;)
+    )
+    private List&lt;TourGuideUser&gt; tourGuides = new ArrayList&lt;&gt;();
+    
+    public void addStop(Stop s){
+        stops.add(s);
+        s.getRoutes().add(this);
+    }
+
+    public void addDriver(DriverUser d){
+        drivers.add(d);
+        d.getRoutes().add(this);
+    }
+
+    public void addTourGuide(TourGuideUser g){
+        tourGuides.add(g);
+        g.getRoutes().add(this);
+    }
+    
+    // Getters and setters
+}</code></pre><p id="33b92e76-6b9d-804a-ba1a-e6dc03633795" class="" dir="auto">Stop</p><pre id="33b92e76-6b9d-805c-9a93-c74b84e553c7" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = &quot;stop&quot;)
+public class Stop {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    private Long id;
+
+		@Column(nullable = false, unique = true)
+    private String name;
+
+		@Column(nullable = false)
+    private String description;
+
+    @ManyToMany(mappedBy=&quot;stop&quot;, nullable=false)
+    private List&lt;Route&gt; routes = new ArrayList&lt;&gt;();
+    
+    public void addRoute(Route r){
+        routes.add(r);
+    }
+    // Getters y setters
+}</code></pre></div></details><p id="33b92e76-6b9d-8008-8550-c8925c08132c" class="" dir="auto">
+</p><h2 id="33b92e76-6b9d-8069-8880-e72c7c471521" class="" dir="auto">Ejercicio 21</h2><p id="33b92e76-6b9d-80f6-a783-d4b30e122060" class="" dir="auto">¿Para qué sirve la propiedad fetch en las anotaciones de relación? ¿Cuáles son los<br/>valores posibles? ¿Cuál es el valor por defecto para @OneToMany, para @ManyToOne y<br/>para @ManyToMany?</p><p id="33b92e76-6b9d-802a-a93c-c3f98a539652" class="" dir="auto">La propiedad <code>fetch</code> en las anotaciones de relación de <strong>Java Persistence API</strong> define <strong>cuándo se cargan las entidades relacionadas desde la base de datos</strong>.</p><p id="33b92e76-6b9d-80c6-986d-cc496dc31dd0" class="" dir="auto">Es decir, controla <strong>si la relación se trae inmediatamente o solo cuando se necesita</strong>.</p><p id="33b92e76-6b9d-8067-ad20-e47a33b0a748" class="" dir="auto">Los valores posibles son <code>FetchType.EAGER</code> (carga inmediata) y <code>FetchType.LAZY</code> (carga diferida cuando se accede a la relación).</p><p id="33b92e76-6b9d-8090-95e3-e32fb4398aa2" class="" dir="auto">En JPA los valores por defecto son:</p><ul id="33b92e76-6b9d-80d8-b446-f124fae567cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@OneToMany</code> → LAZY</li></ul><ul id="33b92e76-6b9d-805d-a7f5-c8ac7ddf6c7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@ManyToMany</code> → LAZY</li></ul><ul id="33b92e76-6b9d-80c0-9604-f4a3672b0192" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@ManyToOne</code> → EAGER.</li></ul><ul id="33b92e76-6b9d-8027-8a06-cd35c4609aa9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>@OneToOne</code>  → EAGER.</li></ul><h2 id="33b92e76-6b9d-8079-95ef-f3abca58c593" class="" dir="auto">Ejercicio 22</h2><p id="33b92e76-6b9d-802c-9532-c7a42716f18e" class="" dir="auto">Describir ventajas y desventajas concretas de EAGER y LAZY, en términos de<br/>performance de acceso como de espacio en memoria. ¿Por qué configurar EAGER en<br/>todas las relaciones suele ser una mala idea en aplicaciones reales?</p><p id="33b92e76-6b9d-80cf-af0f-ef2ea9bb1d15" class="" dir="auto"><code>FetchType.EAGER</code> carga las relaciones inmediatamente junto con la entidad principal, lo que facilita el acceso a los datos pero puede generar consultas más pesadas y mayor consumo de memoria.</p><p id="33b92e76-6b9d-80b9-9534-f2212f03873d" class="" dir="auto"><code>FetchType.LAZY</code> carga las relaciones solo cuando se accede a ellas, reduciendo el uso de memoria y mejorando el rendimiento inicial, aunque puede generar consultas adicionales y requiere manejar correctamente el contexto de persistencia.</p><p id="33b92e76-6b9d-8063-a3b1-de2062567a5f" class="" dir="auto">Configurar <code>EAGER</code> en todas las relaciones suele ser una mala práctica porque puede provocar la carga innecesaria de grandes grafos de objetos, consultas SQL complejas y un uso excesivo de memoria, afectando negativamente el rendimiento de aplicaciones reales.</p><h2 id="33b92e76-6b9d-8077-9926-d0a23223a936" class="" dir="auto">Ejercicio 23</h2><p id="33b92e76-6b9d-806d-b96e-c831459d3038" class="" dir="auto">Para cada relación del modelo, elegir el FetchType más adecuado y justificar. Luego<br/>implemente su decisión en el proyecto tours.</p><table id="33b92e76-6b9d-80cc-8cd1-cb832facb59a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="33b92e76-6b9d-80cc-969d-c857cbfb356f" dir="ltr"><th id="I&lt;sO" class="simple-table-header-color simple-table-header">Relación</th><th id="\nxB" class="simple-table-header-color simple-table-header">Tipo de anotación</th><th id="SoRT" class="simple-table-header-color simple-table-header">FetchType elegido</th><th id="xmLo" class="simple-table-header-color simple-table-header">Justificación</th></tr></thead><tbody><tr id="33b92e76-6b9d-8083-9fbf-f0de51784075" dir="ltr"><td id="I&lt;sO" class="">Purchase -&gt; User</td><td id="\nxB" class="">@ManyToOne</td><td id="SoRT" class="">EAGER</td><td id="xmLo" class="">Es común necesitar los datos del usuario al consultar una compra. </td></tr><tr id="33b92e76-6b9d-807c-a3fb-d8386794afa2" dir="ltr"><td id="I&lt;sO" class="">Purchase -&gt; Route</td><td id="\nxB" class="">@ManyToOne</td><td id="SoRT" class="">EAGER</td><td id="xmLo" class="">La compra siempre está asociada a una ruta y suele necesitarse al consultar la compra.</td></tr><tr id="33b92e76-6b9d-80e1-a05d-ed940e77a1e2" dir="ltr"><td id="I&lt;sO" class="">Purchase -&gt; itemServiceList</td><td id="\nxB" class="">@OneToMany</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">Puede haber muchos ItemService y no siempre se necesitan al cargar la compra. Evita cargar colecciones grandes innecesariamente.</td></tr><tr id="33b92e76-6b9d-803d-9e36-fbccc48a3cd6" dir="ltr"><td id="I&lt;sO" class="">Purchase -&gt; Review</td><td id="\nxB" class="">@OneToOne</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">La reseña es opcional (0..1) y no siempre se necesita al consultar la compra.</td></tr><tr id="33b92e76-6b9d-80b5-8522-de1b32c7560d" dir="ltr"><td id="I&lt;sO" class="">ItemService -&gt; Service</td><td id="\nxB" class="">@ManyToOne</td><td id="SoRT" class="">EAGER</td><td id="xmLo" class="">Cada item hace referencia a un servicio específico y suele necesitarse para mostrar información del servicio.</td></tr><tr id="33b92e76-6b9d-802f-92cf-e653c53ee23d" dir="ltr"><td id="I&lt;sO" class="">Route -&gt; stops</td><td id="\nxB" class="">@OneToMany</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">Una ruta puede tener muchas paradas y no siempre se necesitan al cargar la ruta.</td></tr><tr id="33b92e76-6b9d-801e-95b5-d7325eda1d77" dir="ltr"><td id="I&lt;sO" class="">Route -&gt; drivers (DriverUser)</td><td id="\nxB" class="">@ManyToMany</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">Puede haber varios conductores asociados y no siempre se necesitan al cargar la ruta.</td></tr><tr id="33b92e76-6b9d-808b-85ad-c4227fc32fa1" dir="ltr"><td id="I&lt;sO" class="">Route -&gt; tourGuides (TourGuideUser)</td><td id="\nxB" class="">@ManyToMany</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">Puede haber varios guías turísticos asociados y no siempre se necesitan al cargar la ruta.</td></tr><tr id="33b92e76-6b9d-80cb-8fd0-d3baa5e4785e" dir="ltr"><td id="I&lt;sO" class="">User -&gt; purchases</td><td id="\nxB" class="">@OneToMany</td><td id="SoRT" class="">LAZY</td><td id="xmLo" class="">Un usuario puede tener muchas compras, por lo que conviene cargarlas solo cuando se necesiten.</td></tr><tr id="33b92e76-6b9d-80ae-b980-c1d6e8fa0459" dir="ltr"><td id="I&lt;sO" class="">Service -&gt; supplier</td><td id="\nxB" class="">@ManyToOne</td><td id="SoRT" class="">EAGER</td><td id="xmLo" class="">Cada servicio pertenece a un proveedor y generalmente se necesita esa información.</td></tr></tbody></table><h2 id="33b92e76-6b9d-80e8-9448-da20d225f3bf" class="" dir="auto">Ejercicio 24</h2><p id="33b92e76-6b9d-807a-a058-fc0edd177221" class="" dir="auto">¿Cómo podría producirse una LazyInitializationException en el modelo? Investigue de qué<br/>representa esta excepción y escribir un escenario concreto explicando al menos formas de<br/>resolverlo sin cambiar el FetchType a EAGER.</p><p id="33b92e76-6b9d-80ca-9c2e-ff670b578d4b" class="" dir="auto"><br/>Una <code>LazyInitializationException</code> ocurre cuando se intenta acceder a una relación configurada como LAZY fuera del contexto de persistencia activo. En el modelo propuesto podría ocurrir, por ejemplo, al acceder a <code>purchase.getItems()</code> después de que se cierre la sesión de Hibernate. Para resolverlo sin cambiar el <code>FetchType</code> a EAGER se pueden utilizar estrategias como consultas con <code>JOIN FETCH</code>, acceder a las relaciones dentro de una transacción activa, inicializar manualmente las colecciones o utilizar DTOs para traer los datos necesarios desde la base de datos.</p><h2 id="34192e76-6b9d-80d0-8156-faf473c6dae0" class="" dir="auto">Operaciones en cascada - Ejercicio 25</h2><p id="34192e76-6b9d-8007-b94b-d34049a7c39a" class="" dir="auto">Las operaciones en cascada determinan si una operación realizada sobre una entidad (persistir,<br/>eliminar, etc.) debe propagarse automáticamente a las entidades que referencia. Configurarlas<br/>correctamente es fundamental para mantener la consistencia del modelo.<br/>Enumerar todos los valores de CascadeType y explicar qué operación propaga<br/>cada uno sobre las entidades relacionadas.</p><details id="34192e76-6b9d-8093-8380-c399845b29e0" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-80f2-84e1-e3666a54ee48" class="" dir="auto">1️⃣ <code>CascadeType.PERSIST</code></p><p id="34192e76-6b9d-8034-aed1-ff57e661dabc" class="" dir="auto">👉 Propaga la operación de <strong>guardar (persist)</strong>.</p><p id="34192e76-6b9d-8057-bf21-f3c835abd9dd" class="" dir="auto">Qué hace:</p><p id="34192e76-6b9d-808c-989d-daf70dfeedf3" class="" dir="auto">Cuando persistís la entidad padre:</p><pre id="34192e76-6b9d-800f-954e-d5d8230a27d8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.persist(purchase);</code></pre><p id="34192e76-6b9d-80ae-af58-c5bee9d8d722" class="" dir="auto">también se persisten automáticamente las entidades relacionadas.</p><p id="34192e76-6b9d-8050-8b09-f38f19651c8f" class="" dir="auto">Ejemplo:</p><pre id="34192e76-6b9d-8040-841a-c70fe3dc4b52" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@OneToMany(cascade=CascadeType.PERSIST)
+privateList&lt;ItemService&gt;items;</code></pre><p id="34192e76-6b9d-80d6-8f44-eccd589bfc98" class="" dir="auto">✔️ Si guardás <code>Purchase</code>, se guardan sus <code>ItemService</code>.</p><hr id="34192e76-6b9d-80c3-814d-de6c76b66bf1" dir="auto"/><p id="34192e76-6b9d-8007-ab9c-d8c76970378d" class="" dir="auto">2️⃣ <code>CascadeType.MERGE</code></p><p id="34192e76-6b9d-8044-9a52-fb47b1c457be" class="" dir="auto">👉 Propaga la operación de <strong>actualizar (merge)</strong>.</p><p id="34192e76-6b9d-808d-b5a2-fee41351dc5d" class="" dir="auto">Qué hace:</p><p id="34192e76-6b9d-80d8-af40-c0befee12016" class="" dir="auto">Cuando hacés:</p><pre id="34192e76-6b9d-80aa-808d-fd2e70dd28d8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.merge(purchase);</code></pre><p id="34192e76-6b9d-800a-8429-f80c6756c0ce" class="" dir="auto">también se actualizan las entidades relacionadas.</p><hr id="34192e76-6b9d-8081-b0e3-eedc36df873e" dir="auto"/><p id="34192e76-6b9d-80fc-ac94-df975db3db88" class="" dir="auto">3️⃣ <code>CascadeType.REMOVE</code></p><p id="34192e76-6b9d-8014-99bb-fc6ac6b447ea" class="" dir="auto">👉 Propaga la operación de <strong>eliminar (delete)</strong>.</p><p id="34192e76-6b9d-80d1-ac15-c6b578adf512" class="" dir="auto">Qué hace:</p><pre id="34192e76-6b9d-80f8-9234-f2513a6b723a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.remove(purchase);</code></pre><p id="34192e76-6b9d-80d8-a98a-f2c1b43fca80" class="" dir="auto">✔️ También elimina los objetos relacionados.</p><hr id="34192e76-6b9d-80a0-a49d-d6beb7b13664" dir="auto"/><p id="34192e76-6b9d-8001-a656-eff375e112d7" class="" dir="auto">⚠️ Muy importante:</p><p id="34192e76-6b9d-8057-88d2-e0b4f969c60d" class="" dir="auto">Se usa en relaciones de <strong>composición</strong>.</p><p id="34192e76-6b9d-800e-a20c-fbbd36b5dc07" class="" dir="auto">Ejemplo típico:</p><pre id="34192e76-6b9d-803e-ab46-e446d399ea07" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Purchase→ItemService</code></pre><hr id="34192e76-6b9d-809b-ae6c-d5c78391cb3e" dir="auto"/><p id="34192e76-6b9d-8098-85d6-d125cc37d5e2" class="" dir="auto">4️⃣ <code>CascadeType.REFRESH</code></p><p id="34192e76-6b9d-8099-a812-fddf0dd104bd" class="" dir="auto">👉 Propaga la operación de <strong>refrescar desde la base de datos</strong>.</p><p id="34192e76-6b9d-8059-94c6-dd8f0024ab23" class="" dir="auto">Qué hace:</p><pre id="34192e76-6b9d-8081-8d1c-e3c9caa1be84" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.refresh(purchase);</code></pre><p id="34192e76-6b9d-80ae-ac48-f05c11008e34" class="" dir="auto">✔️ También actualiza las entidades relacionadas con los valores de la BD.</p><hr id="34192e76-6b9d-8015-a521-e5aa117958c0" dir="auto"/><p id="34192e76-6b9d-8097-a462-dd5c89c58e4d" class="" dir="auto">5️⃣ <code>CascadeType.DETACH</code></p><p id="34192e76-6b9d-808e-bc26-d9ed7290171c" class="" dir="auto">👉 Propaga la operación de <strong>desasociar del contexto de persistencia</strong>.</p><p id="34192e76-6b9d-80a8-8b9d-dc9c85ec7aeb" class="" dir="auto">Qué hace:</p><pre id="34192e76-6b9d-80b6-b251-cc5fe4ee1bd4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.detach(purchase);</code></pre><p id="34192e76-6b9d-804c-b9a2-d95ec19249bd" class="" dir="auto">✔️ También desacopla las entidades relacionadas.</p><hr id="34192e76-6b9d-80f3-bc0e-cb81d79dc102" dir="auto"/><p id="34192e76-6b9d-804f-b1ad-ead527f06d66" class="" dir="auto">6️⃣ <code>CascadeType.ALL</code></p><p id="34192e76-6b9d-8064-86ac-f459517d3002" class="" dir="auto">👉 Incluye <strong>todas las anteriores</strong>:</p><pre id="34192e76-6b9d-80c5-8892-eb1b87bdf090" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PERSIST+MERGE+REMOVE+REFRESH+DETACH</code></pre></div></details><h2 id="34192e76-6b9d-801b-81ca-db5a276777a0" class="" dir="auto">Ejercicio 26</h2><p id="34192e76-6b9d-80e1-8bf8-fb0747cfada4" class="" dir="auto">¿Cuál es el comportamiento por defecto cuando no se define cascade? ¿Cuál es la<br/>finalidad general de CASCADE? Proponga un caso del modelo donde definir un<br/>CASCADE inadecuado podría traer problemas a la consistencia de la base de datos.</p><details id="34192e76-6b9d-800e-b54b-f51978fe3fdf" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-80d4-a215-cc23fde24327" class="" dir="auto">Cuando no se define <code>cascade</code>, JPA no propaga ninguna operación a las entidades relacionadas, por lo que cada entidad debe ser persistida, actualizada o eliminada manualmente. La finalidad de <code>CASCADE</code> es simplificar la gestión del ciclo de vida de entidades relacionadas y mantener la consistencia entre el modelo de objetos y la base de datos. Un uso inadecuado puede generar inconsistencias, por ejemplo, si se configura <code>CascadeType.REMOVE</code> en una relación muchos-a-muchos como <code>Route</code>–<code>DriverUser</code>, lo que podría provocar la eliminación de usuarios que aún están asociados a otras rutas.</p></div></details><h2 id="34192e76-6b9d-8050-93f7-c999a1d54217" class="" dir="auto">Ejercicio 27</h2><p id="34192e76-6b9d-80dd-b3a2-c7833e79fa27" class="" dir="auto">¿Cuál es la diferencia entre cascade = REMOVE y orphanRemoval = true? ¿Pueden<br/>usarse conjuntamente? Ejemplificar con el par Purchase -&gt; ItemService</p><details id="34192e76-6b9d-80d4-8f4d-f3b8950958f9" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-80b1-9ce3-e75b2a9cfac3" class="" dir="auto"><code>cascade = REMOVE</code> propaga la eliminación de la entidad padre hacia sus entidades relacionadas cuando se invoca la operación <code>remove</code>. En cambio, <code>orphanRemoval = true</code> elimina automáticamente las entidades hijas cuando dejan de estar referenciadas por el padre, por ejemplo al removerlas de una colección. Ambos pueden usarse conjuntamente y es lo recomendado en relaciones de composición como <code>Purchase → ItemService</code>, donde se desea que los hijos se eliminen tanto al borrar el padre como al dejar de formar parte de la relación.<br/><br/></p></div></details><h2 id="34192e76-6b9d-8058-a06a-fe7e3250c339" class="" dir="auto">Ejercicio 28</h2><p id="34192e76-6b9d-80ae-b6d1-e69232ada152" class="" dir="auto">Para la relación Purchase -&gt; ItemService (composición):<br/>o) ¿Qué tipos de cascade configurarías? Justificar cada uno.<br/>p) ¿Usarias orphanRemoval? ¿Por qué?<br/>q) Describir qué ocurre a nivel de base de datos cuan</p><details id="34192e76-6b9d-80cf-b647-eedaf995b3fd" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-8024-899e-f750566210d5" class="" dir="auto"><br/>En una relación de composición como <code>Purchase → ItemService</code>, se debe configurar <code>cascade = CascadeType.ALL</code> para propagar todas las operaciones del ciclo de vida. Además, se utiliza <code>orphanRemoval = true</code> para eliminar automáticamente los ítems que dejan de pertenecer a la compra. Cuando se elimina un <code>ItemService</code> de la colección y Hibernate realiza el flush, se ejecuta un <code>DELETE</code> sobre la tabla correspondiente si <code>orphanRemoval</code> está activo; de lo contrario, se intenta desasociar el objeto mediante un <code>UPDATE</code>, lo que puede generar inconsistencias.<br/><br/></p></div></details><h2 id="34192e76-6b9d-8092-8b10-d3a1f042804c" class="" dir="auto">Ejercicio 29</h2><p id="34192e76-6b9d-80fc-98da-eea0fa16bf8d" class="" dir="auto">Para la relación Purchase -&gt; Review:<br/>r) ¿Qué cascades configurarías?<br/>s) Si se elimina una Purchase, ¿debería eliminarse también su Review? Justificar desde<br/>el modelo de negocio.</p><details id="34192e76-6b9d-8097-92e8-c6ac73d2e747" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-808b-937f-c92cd9901c33" class="" dir="auto">Para la relación <code>Purchase → Review</code> es apropiado configurar <code>cascade = CascadeType.ALL</code>, ya que la review depende directamente de la compra y sus operaciones deben propagarse. Desde el modelo de negocio, si se elimina una <code>Purchase</code>, también debe eliminarse su <code>Review</code>, ya que esta no tiene sentido de existir de forma independiente, dado que representa la valoración de una compra específica.<br/><br/></p></div></details><h2 id="34192e76-6b9d-809e-bc77-f0d610f1ae6a" class="" dir="auto">Ejercicio 30</h2><ol type="1" id="34192e76-6b9d-80f7-83d4-c9bfc2ec2533" class="numbered-list" start="1" dir="auto"><li>Para la relación Supplier -&gt; Service:<br/>t) ¿Qué cascades tienen sentido?<br/>u) Si se elimina un Supplier, ¿qué debería ocurrir con sus Service? ¿Y con las Purchase<br/>que los contienen a través de ItemService?</li></ol><details id="34192e76-6b9d-80bf-aab4-f12337de1657" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-80dd-94c4-f1c5d9c121a7" class="" dir="auto">📌 t) ¿Qué cascades tienen sentido?</p><p id="34192e76-6b9d-8025-a51f-cf59fbfd73cd" class="" dir="auto">Relación:</p><pre id="34192e76-6b9d-80c0-b43c-dae19ce50de9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Supplier 1 -------- * Service</code></pre><p id="34192e76-6b9d-80b0-81c2-d5ea21a19169" class="" dir="auto">Configuración típica:</p><pre id="34192e76-6b9d-8057-a834-f5a12775e30a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@OneToMany(mappedBy=&quot;supplier&quot;)
+privateList&lt;Service&gt;services;</code></pre><hr id="34192e76-6b9d-8067-9535-f861d23ea320" dir="auto"/><p id="34192e76-6b9d-803c-a356-e9a7a32ac5e7" class="" dir="auto">✔️ Cascades recomendados</p><p id="34192e76-6b9d-8037-b6da-e047008f1c21" class="" dir="auto">👉 <strong>NO usar </strong><code><strong>CascadeType.ALL</strong></code></p><p id="34192e76-6b9d-80d4-8d89-fee624637b8a" class="" dir="auto">Lo razonable sería:</p><pre id="34192e76-6b9d-808f-9947-deef91371820" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cascade= {CascadeType.PERSIST,CascadeType.MERGE }</code></pre><hr id="34192e76-6b9d-80a6-98e4-de24660dc276" dir="auto"/><p id="34192e76-6b9d-80b9-a926-fb0f8d7c3752" class="" dir="auto">✔️ Justificación</p><h3 id="34192e76-6b9d-805a-a434-c0b9e1421db3" class="" dir="auto">🔹 <code>PERSIST</code></h3><p id="34192e76-6b9d-80e3-a166-dcb9a4605829" class="" dir="auto">Si creás un <code>Supplier</code> con sus servicios:</p><pre id="34192e76-6b9d-80e4-81d7-d91f9d4ddd0e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">supplier.addService(service);
+entityManager.persist(supplier);</code></pre><p id="34192e76-6b9d-80a5-afb5-ce074b216efa" class="" dir="auto">✔️ Se guardan automáticamente los <code>Service</code>.</p><hr id="34192e76-6b9d-80a6-a5d9-f6a8fa6f8d0a" dir="auto"/><h3 id="34192e76-6b9d-8058-8bdd-fc0de610d955" class="" dir="auto">🔹 <code>MERGE</code></h3><p id="34192e76-6b9d-80f3-a9a9-e77e37d77c81" class="" dir="auto">Si actualizás el proveedor:</p><p id="34192e76-6b9d-808f-ae30-d350e49043f0" class="" dir="auto">✔️ Se actualizan sus servicios.</p><hr id="34192e76-6b9d-80cf-9bb8-d556c6e68ae0" dir="auto"/><p id="34192e76-6b9d-8061-8e81-dd892aadd14c" class="" dir="auto">❌ ¿Por qué NO usar <code>REMOVE</code>?</p><p id="34192e76-6b9d-8024-96c1-dd8d369c2244" class="" dir="auto">Porque los <code>Service</code>:</p><ul id="34192e76-6b9d-80fe-b082-e402506a7dd6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pueden ser usados en muchas compras (<code>ItemService</code>)</li></ul><ul id="34192e76-6b9d-8085-90ea-c3bea5e7295e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no dependen completamente del Supplier en el negocio</li></ul><p id="34192e76-6b9d-8019-b269-edb6bb64e125" class="" dir="auto">👉 No son composición</p><hr id="34192e76-6b9d-8058-89b7-caff1170674b" dir="auto"/><p id="34192e76-6b9d-80c2-9386-c72ae6940c25" class="" dir="auto">📌 u) ¿Qué debería ocurrir al eliminar un Supplier?</p><hr id="34192e76-6b9d-8079-8fb1-eff35cf87779" dir="auto"/><p id="34192e76-6b9d-80ba-9ae1-d15d4128b242" class="" dir="auto">🔴 ¿Qué pasa con los Service?</p><p id="34192e76-6b9d-805d-bdc6-e22ce7d52a20" class="" dir="auto">👉 <strong>No deberían eliminarse automáticamente</strong></p><p id="34192e76-6b9d-80f0-97d9-eaf19936ed0b" class="" dir="auto">Opciones válidas de negocio:</p><ol type="1" id="34192e76-6b9d-801d-b948-c8d06f28b18b" class="numbered-list" start="1" dir="auto"><li>✔️ <strong>Reasignar supplier (nullable)</strong></li></ol><ol type="1" id="34192e76-6b9d-8095-bcb7-df4624086e39" class="numbered-list" start="2" dir="auto"><li>✔️ <strong>Bloquear eliminación si tiene services</strong></li></ol><ol type="1" id="34192e76-6b9d-80ff-9d79-cb9eda207619" class="numbered-list" start="3" dir="auto"><li>✔️ <strong>Eliminar services manualmente si el negocio lo decide</strong></li></ol><hr id="34192e76-6b9d-80e8-b907-d2877005ef5e" dir="auto"/><p id="34192e76-6b9d-80eb-b0b1-f8f2b5e112d9" class="" dir="auto">❌ Lo que NO conviene:</p><pre id="34192e76-6b9d-801e-aee6-fb541c7c0e87" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cascade=REMOVE</code></pre><p id="34192e76-6b9d-8036-9afd-f5beedd12020" class="" dir="auto">porque:</p><pre id="34192e76-6b9d-802e-832d-de94bc6fa848" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Eliminar Supplier → elimina Services → rompe historial</code></pre><hr id="34192e76-6b9d-8094-a693-cad6f1de5fd8" dir="auto"/><p id="34192e76-6b9d-80fc-98aa-c96f172b100b" class="" dir="auto">🔴 ¿Qué pasa con las Purchase (a través de ItemService)?</p><p id="34192e76-6b9d-8043-b22d-cd0b17681e9e" class="" dir="auto">👉 <strong>NO deben afectarse</strong></p><p id="34192e76-6b9d-806a-bd85-eea1ef35f8e7" class="" dir="auto">Porque:</p><ul id="34192e76-6b9d-8030-9d89-ea1a89040207" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Purchase</code> representa una compra histórica</li></ul><ul id="34192e76-6b9d-800f-b08d-c8ae0a12c054" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>ItemService</code> ya registró el servicio comprado</li></ul><ul id="34192e76-6b9d-80aa-ac75-ebc6163fa963" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no tiene sentido borrar compras pasadas</li></ul><hr id="34192e76-6b9d-8072-9291-fa0e278294cb" dir="auto"/><p id="34192e76-6b9d-8087-b9b0-df9ea19723b9" class="" dir="auto">Ejemplo de problema grave</p><p id="34192e76-6b9d-8017-9d3c-d14062dec8b4" class="" dir="auto">Si eliminás Supplier + Service:</p><pre id="34192e76-6b9d-80e2-b4bd-f582fe1e7552" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Purchase → ItemService → Service</code></pre><p id="34192e76-6b9d-8094-bed8-ea43b9cc9ba7" class="" dir="auto">👉 se rompe la referencia:</p><pre id="34192e76-6b9d-800d-ad81-ca344afb2981" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">❌ ItemService queda inválido
+❌ historial inconsistente</code></pre></div></details><h2 id="34192e76-6b9d-80a5-b681-d5c05a689e46" class="" dir="auto">Ejercicio 31</h2><details id="34192e76-6b9d-801e-b579-f85708e56561" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34192e76-6b9d-8019-8205-d1d3d3f89a2e" class="" dir="auto">📌 ¿Por qué <code>CascadeType.REMOVE</code> en <code>@ManyToMany</code> es peligroso?</p><p id="34192e76-6b9d-809f-95df-f6b2f5ffad87" class="" dir="auto">En una relación <strong>muchos-a-muchos</strong>, las entidades de ambos lados:</p><pre id="34192e76-6b9d-80a1-a618-cf9b680f5141" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Route ↔ DriverUser</code></pre><p id="34192e76-6b9d-8017-bed4-e59a1ccd9531" class="" dir="auto">👉 <strong>son independientes y compartidas</strong></p><hr id="34192e76-6b9d-8068-9b38-dd997e418482" dir="auto"/><p id="34192e76-6b9d-80ae-b7bf-cc0a59360fad" class="" dir="auto">🔴 Qué hace <code>CascadeType.REMOVE</code></p><p id="34192e76-6b9d-8081-9580-db48a65a129b" class="" dir="auto">Si configurás:</p><pre id="34192e76-6b9d-8013-99c5-e1a442f60735" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">@ManyToMany(cascade=CascadeType.REMOVE)
+privateList&lt;DriverUser&gt;drivers;</code></pre><p id="34192e76-6b9d-8050-8230-fd11caf33078" class="" dir="auto">y ejecutás:</p><pre id="34192e76-6b9d-8083-b92e-cc1bb250cb8d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.remove(route);</code></pre><p id="34192e76-6b9d-80ce-97d2-c2bf0d1cd604" class="" dir="auto">👉 Hibernate va a:</p><ol type="1" id="34192e76-6b9d-807e-b62b-c063e33cafa3" class="numbered-list" start="1" dir="auto"><li>eliminar la relación (tabla intermedia) ✔️</li></ol><ol type="1" id="34192e76-6b9d-80f4-a0d6-d53aea75ab35" class="numbered-list" start="2" dir="auto"><li><strong>eliminar también los </strong><code><strong>DriverUser</strong></code> ❌</li></ol><hr id="34192e76-6b9d-80a0-9f3e-c9892bff5591" dir="auto"/><p id="34192e76-6b9d-803c-abb7-c67c68aa7778" class="" dir="auto">⚠️ ¿Por qué esto está mal?</p><p id="34192e76-6b9d-80fb-8701-ca1f2d0518f0" class="" dir="auto">Porque:</p><ul id="34192e76-6b9d-8083-a50d-cf1e8cbc91d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un <code>DriverUser</code> puede estar en <strong>muchas rutas</strong></li></ul><ul id="34192e76-6b9d-80d0-b225-e0989f5d1ca9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no depende de una sola <code>Route</code></li></ul><ul id="34192e76-6b9d-80c2-acb3-d75705b7432a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">es una entidad independiente del sistema</li></ul><hr id="34192e76-6b9d-80aa-b1bf-facdab42c788" dir="auto"/><p id="34192e76-6b9d-8068-a8b2-d713302b2ec9" class="" dir="auto">💥 Escenario concreto de pérdida de datos</p><p id="34192e76-6b9d-8058-a5b5-f84375e4e9ca" class="" dir="auto">Supongamos:</p><pre id="34192e76-6b9d-80df-9c14-edfd4830655c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DriverUser: Juan</code></pre><p id="34192e76-6b9d-8067-a88b-c8da4d5ebd2f" class="" dir="auto">Está asociado a:</p><pre id="34192e76-6b9d-8088-adf4-ebd1a02a216a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Route A
+Route B</code></pre><hr id="34192e76-6b9d-80cc-bd97-ee8cdb0b2fd1" dir="auto"/><p id="34192e76-6b9d-8067-a6c2-e4eda534dd49" class="" dir="auto">Paso 1</p><p id="34192e76-6b9d-802d-a7a5-d790f54e2016" class="" dir="auto">Se elimina <code>Route A</code>:</p><pre id="34192e76-6b9d-805c-8deb-dc8d4c044cb0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">entityManager.remove(routeA);</code></pre><hr id="34192e76-6b9d-8031-8024-c8917c7bb9d6" dir="auto"/><p id="34192e76-6b9d-8070-98e1-c654b502bf8b" class="" dir="auto">Paso 2 (con cascade REMOVE)</p><p id="34192e76-6b9d-8093-a6ba-da323b7df44c" class="" dir="auto">Hibernate hace:</p><pre id="34192e76-6b9d-8075-8c90-edb3d670adb3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DELETE route A
+DELETE relación route_driver
+DELETE DriverUser Juan   ❌</code></pre><hr id="34192e76-6b9d-807e-8bf7-fb4a9ab0d46c" dir="auto"/><p id="34192e76-6b9d-8037-a537-c9ab835323d7" class="" dir="auto">🔥 Consecuencia</p><ul id="34192e76-6b9d-803f-9a27-c3c75dd157ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Juan</code> desaparece del sistema</li></ul><ul id="34192e76-6b9d-8091-9731-de6d99323705" class="bulleted-list" dir="auto"><li style="list-style-type:disc">también se pierde su relación con <code>Route B</code></li></ul><ul id="34192e76-6b9d-80db-9813-e18ce4c7aa76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">datos válidos eliminados</li></ul><hr id="34192e76-6b9d-80d0-a53d-f42fafd9adf8" dir="auto"/><p id="34192e76-6b9d-803e-93e4-f572e87c14ac" class="" dir="auto">📉 Impacto en la base de datos</p><ul id="34192e76-6b9d-80df-9b85-dbde7422b5db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pérdida de datos compartidos</li></ul><ul id="34192e76-6b9d-800a-97fe-c2fae4121af1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">inconsistencias</li></ul><ul id="34192e76-6b9d-80fe-91ca-cbc4dbd210ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">posible ruptura de otras relaciones</li></ul><hr id="34192e76-6b9d-808d-877f-d6c83003d872" dir="auto"/><p id="34192e76-6b9d-804d-aa93-e2d6525bf8aa" class="" dir="auto">✔️ Qué debería pasar en realidad</p><p id="34192e76-6b9d-80d9-9198-ec559bb8c5d4" class="" dir="auto">Al eliminar una <code>Route</code>:</p><pre id="34192e76-6b9d-803d-8b77-f607d657f8a4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">✔ eliminar solo la relación en la tabla intermedia
+❌ NO eliminar los DriverUser</code></pre><hr id="34192e76-6b9d-805f-b805-f6fc1f65723a" dir="auto"/><p id="34192e76-6b9d-809f-b4c4-f53b7f586454" class="" dir="auto">🧠 Regla general</p><p id="34192e76-6b9d-80dd-ad6c-f240c64f07f6" class="" dir="auto">👉 En relaciones <code>ManyToMany</code>:</p><pre id="34192e76-6b9d-8099-a079-e75a66f1ffa3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">❌ NO usar CascadeType.REMOVE</code></pre><p id="34192e76-6b9d-8001-9b49-fa9bea96465f" class="" dir="auto">porque:</p><ul id="34192e76-6b9d-8057-858b-c2879c261855" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no hay dependencia de ciclo de vida</li></ul><ul id="34192e76-6b9d-80db-bddb-d9f8860460a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">las entidades son compartidas</li></ul></div></details><h2 id="34292e76-6b9d-80a7-8be4-ed4dc91acf12" class="" dir="auto">Ejercicio 33</h2><p id="37392e76-6b9d-8041-bb54-f33f265a9fbc" class="" dir="auto">Describir las tres estrategias de mapeo de herencia. Para cada una indicar qué tablas se<br/>crean, si aparece columna discriminadora y cómo resuelve Hibernate una consulta<br/>polimórfica. Completar la tabla:</p><details id="34292e76-6b9d-80d4-926a-c3bc87c3e7d2" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34292e76-6b9d-809d-9742-d6728e2063f2" class="" dir="auto">✅ 1. Estrategias de herencia en JPA/Hibernate</p><p id="34292e76-6b9d-80ee-9277-d5a22245b4f2" class="" dir="auto">Según el libro, el problema es cómo mapear una jerarquía OO a tablas relacionales .</p><p id="34292e76-6b9d-80d0-adfe-ea66b45d6dc6" class="" dir="auto">Hibernate soporta 3 estrategias:</p><hr id="34292e76-6b9d-80b7-b255-da1efb27b51b" dir="auto"/><p id="34292e76-6b9d-80bb-ab67-e6e3a985103c" class="" dir="auto">🔹 1. SINGLE_TABLE</p><ul id="34292e76-6b9d-8063-a91e-d3a50f2138fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Toda la jerarquía se guarda en <strong>una sola tabla</strong></li></ul><ul id="34292e76-6b9d-80fe-b525-cf0ea0399a17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se usa una <strong>columna discriminadora</strong> (<code>DTYPE</code>)</li></ul><p id="34292e76-6b9d-8064-809d-f9268fe748b7" class="" dir="auto">Ej:</p><pre id="34292e76-6b9d-8086-8380-c32e00e71f7f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">USER
+id | username | expedient | education | DTYPE</code></pre><p id="34292e76-6b9d-806c-9845-f053acfe247c" class="" dir="auto">✔ Ventaja: simple y rápida</p><p id="34292e76-6b9d-8064-86ca-ebb201a28f6c" class="" dir="auto">❌ Desventaja: muchas columnas NULL</p><hr id="34292e76-6b9d-8074-9ba2-ea72db87eeca" dir="auto"/><p id="34292e76-6b9d-80f6-b62e-f90d62802569" class="" dir="auto">🔹 2. JOINED</p><ul id="34292e76-6b9d-80a3-87b8-cda404819639" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Una tabla para la superclase + una por subclase</li></ul><ul id="34292e76-6b9d-8071-be75-c48fa5fd6a46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relación mediante FK</li></ul><p id="34292e76-6b9d-80eb-a979-c8b9273413ee" class="" dir="auto">Ej:</p><pre id="34292e76-6b9d-80de-9e89-c8cbafab833a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">USER
+id | username
+
+DRIVER_USER
+id | expedient
+
+TOURGUIDE_USER
+id | education</code></pre><p id="34292e76-6b9d-8024-aca0-fc8b6cfc8455" class="" dir="auto">✔ Ventaja: modelo normalizado</p><p id="34292e76-6b9d-8018-9909-eb783782dd7d" class="" dir="auto">❌ Desventaja: joins en consultas</p><hr id="34292e76-6b9d-800f-b68f-ef68aaca33fa" dir="auto"/><p id="34292e76-6b9d-80a2-9adf-c9f4ffbf0d14" class="" dir="auto">🔹 3. TABLE_PER_CLASS</p><ul id="34292e76-6b9d-8043-92c9-e7e5bd9e5d54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cada clase concreta tiene su propia tabla completa</li></ul><p id="34292e76-6b9d-80f7-8b10-d13b213056a2" class="" dir="auto">Ej:</p><pre id="34292e76-6b9d-806e-abfa-eddf6b1acdc1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DRIVER_USER
+id | username | expedient
+
+TOURGUIDE_USER
+id | username | education</code></pre><p id="34292e76-6b9d-80f9-ad68-f43623f97d0b" class="" dir="auto">✔ Ventaja: sin joins</p><p id="34292e76-6b9d-80e3-8010-fad9f2b1f990" class="" dir="auto">❌ Desventaja: duplicación + consultas complejas</p><hr id="34292e76-6b9d-8075-80b8-fdc54c40f476" dir="auto"/><p id="34292e76-6b9d-806c-a598-da4248a14274" class="" dir="auto">✅ 2. TABLA COMPLETA (PARA EL TP)</p><table id="34292e76-6b9d-808e-8c32-d429e77ee667" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34292e76-6b9d-808d-81a2-c0e4bae056e5" dir="ltr"><th id="}od\" class="simple-table-header-color simple-table-header">Aspecto</th><th id="yUb[" class="simple-table-header-color simple-table-header">SINGLE_TABLE</th><th id="SC`y" class="simple-table-header-color simple-table-header">JOINED</th><th id="v|R]" class="simple-table-header-color simple-table-header">TABLE_PER_CLASS</th></tr></thead><tbody><tr id="34292e76-6b9d-809c-8136-ebae9fb55d38" dir="ltr"><td id="}od\" class=""><strong>Tablas creadas en la BD</strong></td><td id="yUb[" class="">1 sola tabla para toda la jerarquía</td><td id="SC`y" class="">1 tabla para superclase + 1 por subclase</td><td id="v|R]" class="">1 tabla por cada clase concreta</td></tr><tr id="34292e76-6b9d-803c-9296-c5eef507bd9a" dir="ltr"><td id="}od\" class=""><strong>Columna discriminadora</strong></td><td id="yUb[" class="">✔ Sí (DTYPE)</td><td id="SC`y" class="">❌ No necesaria</td><td id="v|R]" class="">❌ No</td></tr><tr id="34292e76-6b9d-8047-826f-dab52a2d0bb7" dir="ltr"><td id="}od\" class=""><strong>NULLs en columnas de subclases</strong></td><td id="yUb[" class="">✔ Muchos NULLs</td><td id="SC`y" class="">❌ No</td><td id="v|R]" class="">❌ No</td></tr><tr id="34292e76-6b9d-801a-b615-ff7e2c2cabba" dir="ltr"><td id="}od\" class=""><strong>Consulta polimórfica &quot;todos los Users&quot;</strong></td><td id="yUb[" class="">SELECT simple sobre una tabla</td><td id="SC`y" class="">SELECT con JOIN entre tablas</td><td id="v|R]" class="">UNION entre todas las tablas</td></tr><tr id="34292e76-6b9d-80ef-8e39-ee9dabf50c0d" dir="ltr"><td id="}od\" class=""><strong>Cargar un DriverUser por ID</strong></td><td id="yUb[" class="">SELECT con WHERE DTYPE</td><td id="SC`y" class="">SELECT con JOIN</td><td id="v|R]" class="">SELECT directo a tabla DriverUser</td></tr><tr id="34292e76-6b9d-8063-9559-f147829ca672" dir="ltr"><td id="}od\" class=""><strong>Integridad referencial (FK posibles)</strong></td><td id="yUb[" class="">❌ Limitada</td><td id="SC`y" class="">✔ Sí (FK entre tablas)</td><td id="v|R]" class="">❌ Difícil / no natural</td></tr><tr id="34292e76-6b9d-80cf-b2c5-c8d7d2ebdc56" dir="ltr"><td id="}od\" class=""><strong>Performance en lecturas simples</strong></td><td id="yUb[" class="">✔ Muy alta</td><td id="SC`y" class="">⚠️ Media (joins)</td><td id="v|R]" class="">✔ Alta</td></tr><tr id="34292e76-6b9d-80d5-bf40-fe7b78ec837d" dir="ltr"><td id="}od\" class=""><strong>Agregar nueva subclase</strong></td><td id="yUb[" class="">✔ Fácil (nuevas columnas)</td><td id="SC`y" class="">⚠️ Crear nueva tabla</td><td id="v|R]" class="">⚠️ Nueva tabla + duplicación</td></tr></tbody></table><hr id="34292e76-6b9d-80b3-a523-cda724f817cd" dir="auto"/><p id="34292e76-6b9d-80aa-95fb-c19f70947dc8" class="" dir="auto">🔥 3. Comentario importante (esto suma puntos)</p><p id="34292e76-6b9d-8096-a35a-d08091ff9933" class="" dir="auto">👉 En Hibernate:</p><ul id="34292e76-6b9d-8026-90d2-ec085268b128" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>SINGLE_TABLE</code> → mejor performance general</li></ul><ul id="34292e76-6b9d-80d2-9fd6-e1fcd1f6c903" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>JOINED</code> → mejor diseño (recomendado académicamente)</li></ul><ul id="34292e76-6b9d-803a-83b1-dbf6c122e530" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>TABLE_PER_CLASS</code> → poco usado en la práctica</li></ul><hr id="34292e76-6b9d-8059-b5c5-dc5094fb2643" dir="auto"/><p id="34292e76-6b9d-80c1-ad12-c47f9ec64761" class="" dir="auto">✅ 4. Qué usar en TU TP</p><p id="34292e76-6b9d-80e2-8257-c74ee1efadc0" class="" dir="auto">👉 Lo más correcto para la cátedra:</p><p id="34292e76-6b9d-8031-beb0-d28a74d096c3" class="" dir="auto">✔ <strong>JOINED</strong></p><p id="34292e76-6b9d-80e7-bdf7-ec54a26841f4" class="" dir="auto">Porque:</p><ul id="34292e76-6b9d-80cb-a8e3-d3624f0c7c93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">evita NULLs</li></ul><ul id="34292e76-6b9d-80ca-ae52-ca9e9cbdc694" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mantiene integridad</li></ul><ul id="34292e76-6b9d-80d5-a1f2-cf8ebccfc6ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">respeta diseño OO</li></ul></div></details><h2 id="34292e76-6b9d-803b-bff1-e6ebf3b006f9" class="" dir="auto">Ejercicio 34</h2><details id="34492e76-6b9d-8044-8ad5-e67599637f92" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34492e76-6b9d-8059-a7cf-f839b6deb873" class="" dir="auto">En la estrategia SINGLE_TABLE toda la jerarquía se almacena en una única tabla con una columna discriminadora. Los atributos de las subclases se representan como columnas adicionales que quedan en NULL cuando no corresponden al tipo de entidad almacenada.<br/></p><p id="34492e76-6b9d-80c8-b635-dad593f3624f" class="" dir="auto"><strong>Ventajas</strong><div class="indented"><ul id="34492e76-6b9d-80f1-ba74-d2e95fa32a97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">✔ Muy performante (1 tabla, sin JOINs)</li></ul><ul id="34492e76-6b9d-800b-a491-cd49790e6c9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">✔ Consultas simples</li></ul><ul id="34492e76-6b9d-8033-bc98-d61653ddc71f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">✔ Fácil de implementar</li></ul><p id="34492e76-6b9d-80dc-95d4-dd71d9387e8e" class="" dir="auto"><strong>Desventajas</strong></p><ul id="34492e76-6b9d-80bc-866c-ef27c01ff8c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muchas columnas NULL<figure id="34492e76-6b9d-8069-a167-e38e0410affd" class="image" data-notion-image="https://discord.com/assets/c46a961e385872cf.svg" dir="ltr"><a href="https://discord.com/assets/c46a961e385872cf.svg"><img style="width:22px" src="https://discord.com/assets/c46a961e385872cf.svg"/></a></figure></li></ul><ul id="34492e76-6b9d-80ff-8d45-c12c13e81dd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No está normalizado<figure id="34492e76-6b9d-804a-8886-de9011bc050f" class="image" data-notion-image="https://discord.com/assets/c46a961e385872cf.svg" dir="ltr"><a href="https://discord.com/assets/c46a961e385872cf.svg"><img style="width:22px" src="https://discord.com/assets/c46a961e385872cf.svg"/></a></figure></li></ul><ul id="34492e76-6b9d-807c-9f9d-effa8a9baa37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No podés poner restricciones fuertes (ej: NOT NULL en subclases)<figure id="34492e76-6b9d-8074-a80d-cf880dfe59d1" class="image" data-notion-image="https://discord.com/assets/c46a961e385872cf.svg" dir="ltr"><a href="https://discord.com/assets/c46a961e385872cf.svg"><img style="width:22px" src="https://discord.com/assets/c46a961e385872cf.svg"/></a></figure></li></ul></div></p></div></details><h2 id="34392e76-6b9d-8037-856f-de52eab1c8b1" class="" dir="auto">Ejercicio 35</h2><p id="34492e76-6b9d-809b-a18a-de383f887bab" class="" dir="auto">Reimplementar el mapeo de la misma jerarquía usando la estrategia JOINED.<br/>y) Ejecutar los tests y analizar el DDL: ¿cuantas tablas aparecen? ¿Qué FK existe entre ellas?<br/>z) Comparar el SQL generado por Hibernate al cargar un DriverUser en JOINED vs. en SINGLE_TABLE. ¿Cómo difiere?<br/>aa) ¿Cuáles son las ventajas y desventajas de JOINED para este modelo?</p><details id="34492e76-6b9d-8099-b47a-dc020b04f533" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34492e76-6b9d-809d-b294-d12573832dc4" class="" dir="auto">Ahora aparecen tres tablas. La de User, DriverUser y TourGuideUser. Cada hijo tiene una FK del codigo del padre, osea del User, y su columna correspondiente.</p><p id="34492e76-6b9d-804c-b9a5-ffb6c5feac52" class="" dir="auto">Hibernate hace:</p><pre id="34492e76-6b9d-809d-99eb-e3139d532462" class="code code-wrap" data-notion-code-syntax="sql"><code class="language-sql" style="white-space:pre-wrap;word-break:break-all">INSERT INTO user (...)
+INSERT INTO driveruser (id, expedient)</code></pre><p id="34492e76-6b9d-800b-bb2c-cbec6693c751" class="" dir="auto">👉 Usa el mismo <code>id</code> en ambas tablas.<br/><br/>La estrategia <code>JOINED</code> permite un modelo normalizado y sin redundancia, separando los atributos comunes y específicos en distintas tablas. Esto mejora la claridad y extensibilidad del modelo, pero introduce un costo en performance debido al uso de joins en consultas e inserciones más complejas.</p></div></details><h2 id="34392e76-6b9d-80e2-94ee-fd332e2fd730" class="" dir="auto">Ejercicio 36</h2><p id="34392e76-6b9d-806b-bcd8-ecaa3abca6b1" class="" dir="auto">Realice el mismo proceso ahora con la estrategia TABLE_PER_CLASS. Indique cuál le<br/>parece la mejor estrategia para este modelo concreto y justifique su elección.</p><details id="34392e76-6b9d-801a-b3df-c2114d813dbc" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-807f-8813-d53f51ae06b2" class="" dir="auto">La estrategia JOINED es la más adecuada para este modelo, ya que permite mantener una estructura normalizada, evitando la presencia de valores nulos innecesarios y representando fielmente la jerarquía de clases. Si bien introduce un costo adicional en las consultas debido a los joins, este es aceptable frente a las ventajas en mantenibilidad, integridad y claridad del diseño.</p></div></details><h2 id="34392e76-6b9d-8071-a0ad-c8d77fb2edb1" class="" dir="auto">Ejercicio 37</h2><p id="34392e76-6b9d-80e1-8ca9-eb93453847de" class="" dir="auto">Route tiene relaciones muchos-a-muchos con DriverUser y TourGuideUser (subclases de<br/>User). Analizar el impacto de la estrategia de herencia sobre la tabla join:<br/>bb) Si la jerarquía es SINGLE_TABLE, ¿a que tabla apunta la FK en la tabla join?<br/>cc) Si la jerarquía es JOINED, ¿cambia la tabla destino de esa FK?</p><details id="34392e76-6b9d-80fc-83f4-d61b3b887c5d" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-80a0-9dc7-cc6a886aa457" class="" dir="auto">bb)</p><p id="34392e76-6b9d-8084-b11e-cb91ccd36717" class="" dir="auto">En la estrategia SINGLE_TABLE, la clave foránea en la tabla intermedia apunta a la única tabla que representa la jerarquía completa (<code>app_user</code>). Hibernate utiliza la columna discriminadora para determinar el tipo concreto de la entidad.</p><hr id="34392e76-6b9d-8026-b795-f215f18dd2c6" dir="auto"/><p id="34392e76-6b9d-8036-a0cf-f2c091b67cf4" class="" dir="auto">cc)</p><p id="34392e76-6b9d-80c1-a380-c747554784fc" class="" dir="auto">En la estrategia JOINED, la clave foránea también apunta a la tabla de la superclase (<code>app_user</code>). La existencia de subtablas para cada subclase no modifica el destino de la clave foránea, ya que la identidad de las entidades se define en la tabla base.</p></div></details><h2 id="34392e76-6b9d-803e-83fd-d522a7e92cbe" class="" dir="auto">Ejercicio 38</h2><details id="34392e76-6b9d-80c5-b70b-f7bed536ef53" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-80a6-8265-d0253b93e259" class="" dir="auto">La estrategia JOINED es más robusta ante la incorporación de nuevas subclases, ya que permite extender el modelo agregando nuevas tablas sin modificar las existentes, evitando así impactos sobre datos previos. Además, mantiene una estructura normalizada sin introducir valores nulos innecesarios, lo que facilita el mantenimiento y la evolución del sistema.</p></div></details><p id="34392e76-6b9d-80d1-bae2-c71195f1aa37" class="" dir="auto">
+</p><h2 id="34392e76-6b9d-80aa-8efd-cccbc941be47" class="" dir="auto">Sección 3 - Repositorios, Consultas y Transacciones</h2><p id="34392e76-6b9d-8031-a300-e696d885f415" class="" dir="auto">Una vez mapeadas todas las entidades, esta sección aborda cómo acceder a los datos de forma<br/>organizada mediante el patrón Repository, cómo escribir consultas sobre el modelo usando<br/>HQL/JPQL, y cómo garantizar la correcta delimitación de las unidades de trabajo mediante<br/>transacciones.</p><h3 id="34392e76-6b9d-80c7-86d5-ec9a6fdb39f2" class="" dir="auto">3.1 Patrón de acceso a datos: DAO y Repository <br/>Ejercicio 39 </h3><p id="34392e76-6b9d-80d7-8b4f-f52150981607" class="" dir="auto">Definir el patrón DAO (Data Access Object) y el patrón Repository. ¿Cuál es la diferencia<br/>conceptual más importante entre ambos? ¿En qué se diferencia su rol dentro de la<br/>arquitectura de la aplicación?</p><details id="34392e76-6b9d-809f-96f9-ece3da0abaf5" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-806d-87da-f7a0811eb94e" class="" dir="auto">✅ Definición de DAO</p><p id="34392e76-6b9d-80b4-a687-fe7ee14afc97" class="" dir="auto">El patrón <strong>DAO (Data Access Object)</strong> encapsula el acceso a la base de datos, proporcionando una interfaz para realizar operaciones CRUD sobre una entidad.</p><p id="34392e76-6b9d-80a8-8861-ef12a8ad1825" class="" dir="auto">👉 Características:</p><ul id="34392e76-6b9d-80f4-9945-cab0038da65e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Está <strong>centrado en la persistencia</strong></li></ul><ul id="34392e76-6b9d-808b-90ff-c73ad6be3d9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Expone métodos como:<ul id="34392e76-6b9d-8072-b21d-cb720402394b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>save()</code>, <code>update()</code>, <code>delete()</code>, <code>findById()</code></li></ul></li></ul><ul id="34392e76-6b9d-8080-b0ef-eaeb45abb7fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Oculta detalles de:<ul id="34392e76-6b9d-80a0-9e93-c2eaf0e18c6f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">SQL / Hibernate / JPA</li></ul></li></ul><p id="34392e76-6b9d-80d2-b79e-f3d7b8ee76a5" class="" dir="auto">✔ Su objetivo es <strong>separar la lógica de negocio de la lógica de acceso a datos</strong></p><hr id="34392e76-6b9d-8093-9002-d1110df632fc" dir="auto"/><p id="34392e76-6b9d-802e-bfdf-c9750a7452d9" class="" dir="auto">✅ Definición de Repository</p><p id="34392e76-6b9d-8038-9e8f-cf881157e88e" class="" dir="auto">El patrón <strong>Repository</strong> representa una colección de objetos del dominio y permite acceder a ellos como si estuvieran en memoria.</p><p id="34392e76-6b9d-80db-9f81-c53d597f2f58" class="" dir="auto">👉 Características:</p><ul id="34392e76-6b9d-809c-a206-c47e9d07f568" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Está <strong>centrado en el dominio</strong></li></ul><ul id="34392e76-6b9d-806a-a0f1-d960e34cd737" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Modela <strong>conceptos del negocio</strong></li></ul><ul id="34392e76-6b9d-80ab-bef1-e2b8c8f42866" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Expone métodos más expresivos:<ul id="34392e76-6b9d-8072-84de-fb1507549287" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>findActiveUsers()</code></li></ul><ul id="34392e76-6b9d-80ed-91cf-ec2bce59c250" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>findRoutesByPriceLessThan()</code></li></ul></li></ul><p id="34392e76-6b9d-8013-a5a9-ee1bba8da816" class="" dir="auto">✔ Su objetivo es <strong>abstraer la persistencia como una colección de objetos del dominio</strong></p><hr id="34392e76-6b9d-80ad-a753-df8872d9850d" dir="auto"/><p id="34392e76-6b9d-8053-906a-cd4cd14b836e" class="" dir="auto">🔥 Diferencia conceptual más importante</p><p id="34392e76-6b9d-8005-b86e-f91d62d97a86" class="" dir="auto">👉 <strong>DAO es técnico, Repository es de dominio</strong></p><ul id="34392e76-6b9d-80db-b44d-df48b26e9011" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DAO → piensa en <strong>tablas / persistencia</strong></li></ul><ul id="34392e76-6b9d-80ec-a00d-ed50082b61a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Repository → piensa en <strong>objetos del dominio</strong></li></ul><hr id="34392e76-6b9d-801f-a91d-d0fe1f3ed514" dir="auto"/><p id="34392e76-6b9d-8078-a001-ce5271454560" class="" dir="auto">⚙️ Diferencia en el rol dentro de la arquitectura</p><table id="34392e76-6b9d-801e-98ff-e645d85340f5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34392e76-6b9d-80e3-b173-c743263d2f4f" dir="ltr"><th id="z}Ho" class="simple-table-header-color simple-table-header">Aspecto</th><th id="ucss" class="simple-table-header-color simple-table-header">DAO</th><th id="PNyn" class="simple-table-header-color simple-table-header">Repository</th></tr></thead><tbody><tr id="34392e76-6b9d-803e-947f-c61d934aeda6" dir="ltr"><td id="z}Ho" class="">Nivel</td><td id="ucss" class="">Infraestructura</td><td id="PNyn" class="">Dominio</td></tr><tr id="34392e76-6b9d-8014-b68a-e96afe9f2765" dir="ltr"><td id="z}Ho" class="">Enfoque</td><td id="ucss" class="">Base de datos</td><td id="PNyn" class="">Modelo de negocio</td></tr><tr id="34392e76-6b9d-802b-98f6-c0540ecbd676" dir="ltr"><td id="z}Ho" class="">Interfaz</td><td id="ucss" class="">CRUD genérico</td><td id="PNyn" class="">Operaciones significativas</td></tr><tr id="34392e76-6b9d-80f0-a9b9-ed4205fa0d08" dir="ltr"><td id="z}Ho" class="">Uso</td><td id="ucss" class="">Interno (bajo nivel)</td><td id="PNyn" class="">Usado por servicios del dominio</td></tr><tr id="34392e76-6b9d-80fb-a54e-c826d16b762b" dir="ltr"><td id="z}Ho" class="">Abstracción</td><td id="ucss" class="">Baja</td><td id="PNyn" class="">Alta</td></tr></tbody></table><hr id="34392e76-6b9d-8054-b484-cb94df31019b" dir="auto"/><p id="34392e76-6b9d-8021-b65f-cb98c312af27" class="" dir="auto">💡 Relación entre ambos</p><p id="34392e76-6b9d-8069-a305-e8c0fcad7611" class="" dir="auto">👉 En muchas arquitecturas:</p><ul id="34392e76-6b9d-808f-a8c5-fea6f1b61468" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El <strong>Repository usa internamente DAOs</strong></li></ul><ul id="34392e76-6b9d-808f-bc47-fd88969dcf87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">O directamente reemplaza al DAO (como en JPA/Hibernate)</li></ul><hr id="34392e76-6b9d-80da-ac0c-e112d819a372" dir="auto"/><p id="34392e76-6b9d-80cd-a7ff-c173bfc8d604" class="" dir="auto">✅ Conclusión</p><blockquote id="34392e76-6b9d-8028-a570-f84e8b5a7170" class="" dir="auto">El patrón DAO se enfoca en encapsular el acceso a la base de datos mediante operaciones CRUD, mientras que el patrón Repository abstrae la persistencia desde la perspectiva del dominio, modelando colecciones de objetos. La diferencia conceptual principal es que DAO es una abstracción técnica orientada a la infraestructura, mientras que Repository es una abstracción orientada al dominio. En la arquitectura, el DAO cumple un rol de bajo nivel, mientras que el Repository actúa como intermediario entre el dominio y la persistencia.</blockquote></div></details><h3 id="34392e76-6b9d-8061-be56-c8aae4d47954" class="" dir="auto">Ejercicio 40</h3><p id="34392e76-6b9d-80e6-8bb2-c9f198dda3e0" class="" dir="auto">El patrón Repository puede pensarse como una colección de objetos en memoria que<br/>además persiste su estado. Describir cómo se implementa este concepto usando Hibernate: ¿qué responsabilidades concentra un repositorio? ¿Con qué objeto de Hibernate interactúa internamente?</p><details id="34392e76-6b9d-8010-b15c-f79b98d70d11" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-808a-b939-f17212f6102f" class="" dir="auto">✅ Idea central del Repository</p><blockquote id="34392e76-6b9d-8033-b856-fe7a503f140a" class="" dir="auto">El Repository simula ser una <strong>colección en memoria de objetos del dominio</strong>, pero en realidad delega la persistencia a Hibernate.</blockquote><p id="34392e76-6b9d-80b1-8dac-c765bc8c5080" class="" dir="auto">👉 Es decir:</p><ul id="34392e76-6b9d-8020-80eb-e74bac4f420a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Para el dominio: parece una lista (<code>add</code>, <code>remove</code>, <code>find</code>)</li></ul><ul id="34392e76-6b9d-8048-bcc4-ce3293d9dcb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Internamente: usa Hibernate</li></ul><hr id="34392e76-6b9d-8094-a1e3-d4625e2a742a" dir="auto"/><p id="34392e76-6b9d-805a-b273-ee33aac97863" class="" dir="auto">✅ ¿Cómo se implementa con Hibernate?</p><p id="34392e76-6b9d-805a-a16c-f68655061399" class="" dir="auto">Un Repository:</p><ul id="34392e76-6b9d-805b-b6c9-ec926620c129" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recibe o gestiona una <strong>Session</strong></li></ul><ul id="34392e76-6b9d-80fc-a449-f3fc25b363ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecuta operaciones usando:<ul id="34392e76-6b9d-80c4-ae48-c6c5a731d010" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>persist()</code></li></ul><ul id="34392e76-6b9d-8099-b7a6-ff3de1c94241" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>merge()</code></li></ul><ul id="34392e76-6b9d-808c-962e-f8ff93c064c6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>remove()</code></li></ul><ul id="34392e76-6b9d-806f-bc4f-fa56effac68f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>find()</code></li></ul><ul id="34392e76-6b9d-80a7-b895-e1f47ea4120f" class="bulleted-list" dir="auto"><li style="list-style-type:circle">queries (HQL / Criteria)</li></ul></li></ul><p id="34392e76-6b9d-80b9-afad-e72b880920a6" class="" dir="auto">👉 Todo esto sobre entidades del dominio (POJOs, como dice el libro)</p><hr id="34392e76-6b9d-80d5-ada7-eac274c65c7a" dir="auto"/><p id="34392e76-6b9d-8075-8115-e429c852c9ce" class="" dir="auto">🔥 ¿Qué responsabilidades tiene un Repository?</p><p id="34392e76-6b9d-80ef-afc7-c2fb33fac849" class="" dir="auto">✔ 1. Acceso a entidades del dominio</p><ul id="34392e76-6b9d-8095-a3d7-e6ece473c82f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Obtener objetos:<ul id="34392e76-6b9d-8077-8d64-f5645c040945" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>findById</code></li></ul><ul id="34392e76-6b9d-8086-8673-d756d657effd" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>findAll</code></li></ul><ul id="34392e76-6b9d-8066-a39c-f582236c6d9b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">búsquedas específicas</li></ul></li></ul><hr id="34392e76-6b9d-80f2-b9da-ef46cc952cae" dir="auto"/><p id="34392e76-6b9d-80e6-854b-c1187a945b19" class="" dir="auto">✔ 2. Persistencia (CRUD)</p><ul id="34392e76-6b9d-80d6-8c41-f1b917c99288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Guardar (<code>save</code>)</li></ul><ul id="34392e76-6b9d-80a8-8cc6-c8c66ebaf481" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Actualizar (<code>update</code> / <code>merge</code>)</li></ul><ul id="34392e76-6b9d-806b-923d-f2e96f6ed3ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Eliminar (<code>delete</code>)</li></ul><hr id="34392e76-6b9d-8007-b7c2-d6cfbbe2e4c6" dir="auto"/><p id="34392e76-6b9d-80c0-a6db-f475a92d3417" class="" dir="auto">✔ 3. Consultas del dominio</p><p id="34392e76-6b9d-8009-bddb-dcf33b5ffe9e" class="" dir="auto">👉 Métodos con significado:</p><pre id="34392e76-6b9d-804a-8d86-debb2280f1ea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">List&lt;User&gt;findActiveUsers();
+List&lt;Route&gt;findByPriceLessThan(float price);</code></pre><p id="34392e76-6b9d-80a5-87d0-e5e3a9ad9c62" class="" dir="auto">✔ No expone SQL</p><p id="34392e76-6b9d-8082-ba4a-e325171129e3" class="" dir="auto">✔ No expone detalles de Hibernate</p><hr id="34392e76-6b9d-808e-b138-e76ba190c255" dir="auto"/><p id="34392e76-6b9d-808d-9ba3-c0b90c134dd7" class="" dir="auto">✔ 4. Mantener abstracción</p><ul id="34392e76-6b9d-8058-b875-c967e866d12d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Oculta:<ul id="34392e76-6b9d-8085-a34c-c8520ad694ad" class="bulleted-list" dir="auto"><li style="list-style-type:circle">cómo se persiste</li></ul><ul id="34392e76-6b9d-8062-b6a3-df9396b1e275" class="bulleted-list" dir="auto"><li style="list-style-type:circle">qué tecnología se usa</li></ul></li></ul><p id="34392e76-6b9d-80c0-81aa-d0692d0f7a36" class="" dir="auto">👉 Esto cumple con:</p><ul id="34392e76-6b9d-80ac-a8fa-fcf487c15342" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>transparencia</strong> (concepto clave del libro)</li></ul><hr id="34392e76-6b9d-80d9-89bd-c19cef74e3fb" dir="auto"/><p id="34392e76-6b9d-80f1-a462-e9aecd8d81d7" class="" dir="auto">⚙️ ¿Con qué objeto de Hibernate interactúa?</p><p id="34392e76-6b9d-80fe-a715-f1e7c282d58d" class="" dir="auto">👉 El Repository usa principalmente:</p><p id="34392e76-6b9d-8024-b8de-ed75cf79e7d4" class="" dir="auto">✅ <code>Session</code> (org.hibernate.Session)</p><hr id="34392e76-6b9d-807e-96ff-fae8e0217e02" dir="auto"/><h2 id="34392e76-6b9d-80e4-8de5-eaa76c2342a4" class="" dir="auto">✔ La Session permite:</h2><ul id="34392e76-6b9d-80e4-8986-e467db955f24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Manejar entidades persistentes</li></ul><ul id="34392e76-6b9d-800a-b6ef-c5acf4dc5bce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecutar operaciones CRUD</li></ul><ul id="34392e76-6b9d-8056-8aa0-d9913cdd75af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Manejar el contexto de persistencia</li></ul><hr id="34392e76-6b9d-805d-9051-d39ad10493e1" dir="auto"/><p id="34392e76-6b9d-805c-b103-d1b099447fbb" class="" dir="auto">✔ Ejemplo típico:</p><pre id="34392e76-6b9d-8050-a823-cedba3ccf246" class="code code-wrap" data-notion-code-syntax="java"><code class="language-java" style="white-space:pre-wrap;word-break:break-all">public class UserRepository {
+
+		privateSessionsession;
+
+		publicUserRepository(Sessionsession) {
+				this.session=session;
+    }
+
+		publicUserfindById(Longid) {
+				returnsession.find(User.class,id);
+    }
+
+		publicvoidsave(Useruser) {
+				session.persist(user);
+    }
+
+		publicvoiddelete(Useruser) {
+				session.remove(user);
+    }
+}</code></pre><hr id="34392e76-6b9d-8056-851c-c2a7c0f2ec66" dir="auto"/><p id="34392e76-6b9d-807d-a36f-fe7ef6b4947b" class="" dir="auto">💡 IMPORTANTE</p><p id="34392e76-6b9d-8013-b797-e89fc0d4a65d" class="" dir="auto">👉 La <code>Session</code>:</p><ul id="34392e76-6b9d-8064-9e5b-d7ab31bf4e86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Representa el <strong>contexto de persistencia</strong></li></ul><ul id="34392e76-6b9d-8008-a12a-e46af84e872c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Maneja:<ul id="34392e76-6b9d-80d7-b37a-f72501f88ff7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">caché de primer nivel</li></ul><ul id="34392e76-6b9d-8051-9751-eb1c384e2c23" class="bulleted-list" dir="auto"><li style="list-style-type:circle">dirty checking</li></ul><ul id="34392e76-6b9d-8051-8cf7-f06cd1d3bc0a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">sincronización con la BD</li></ul></li></ul></div></details><p id="34392e76-6b9d-804a-b884-d6addfa4f578" class="" dir="auto">
+</p><h3 id="34392e76-6b9d-8004-be05-fb514444a18b" class="" dir="auto">Ejercicio 41</h3><details id="34392e76-6b9d-801c-a320-eb6daf3563dc" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-80a5-8200-fdcda18d2856" class="" dir="auto">
+</p></div></details><h3 id="34392e76-6b9d-8044-b617-ef43527959e6" class="" dir="auto">Ejercicio 42</h3><p id="34392e76-6b9d-80b0-a69d-de2b9dfe68c6" class="" dir="auto">Transacciones<br/>Las transacciones definen los límites de una unidad de trabajo: un conjunto de operaciones que<br/>deben ejecutarse de forma atómica, consistente, aislada y duradera.<br/>¿Que es una transacción en el contexto de Hibernate? ¿Por qué es necesaria? ¿Qué<br/>ocurre si se realizan operaciones de escritura sin una transacción activa?</p><details id="34392e76-6b9d-8094-8f3d-f67bef92136d" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-8019-aeb8-e3b4c4066aad" class="" dir="auto">✅ ¿Qué es una transacción en Hibernate?</p><p id="34392e76-6b9d-80f5-996f-dc49854f2f0e" class="" dir="auto">En Hibernate, una <strong>transacción</strong> es una unidad de trabajo que agrupa múltiples operaciones sobre la base de datos y garantiza las propiedades <strong>ACID</strong>:</p><ul id="34392e76-6b9d-806e-9e12-e7413f64c1e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Atomicidad</strong>: todo se ejecuta o nada</li></ul><ul id="34392e76-6b9d-8055-bec1-f4043ac9ef87" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Consistencia</strong>: la BD pasa de un estado válido a otro</li></ul><ul id="34392e76-6b9d-8055-a970-eb7d28fb26a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Aislamiento</strong>: no hay interferencias entre transacciones</li></ul><ul id="34392e76-6b9d-80a6-b058-e14c67c24e43" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Durabilidad</strong>: los cambios persisten</li></ul><p id="34392e76-6b9d-809e-be72-c1bd7279fba5" class="" dir="auto">👉 En Hibernate se maneja con:</p><pre id="34392e76-6b9d-8046-9f71-dc4a027469b6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Transactiontx=session.beginTransaction();
+tx.commit();</code></pre><hr id="34392e76-6b9d-806a-afe2-e25f4ae3022f" dir="auto"/><p id="34392e76-6b9d-80eb-846e-fe7f7da7b486" class="" dir="auto">✅ ¿Por qué es necesaria?</p><p id="34392e76-6b9d-807c-ac1c-e54c569ccf25" class="" dir="auto">Porque Hibernate:</p><p id="34392e76-6b9d-806c-97e1-c85e7ab1a65b" class="" dir="auto">✔ 1. Sincroniza cambios al hacer commit</p><ul id="34392e76-6b9d-8076-bbaa-f70592b12c2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hibernate trabaja con un <strong>contexto de persistencia (Session)</strong></li></ul><ul id="34392e76-6b9d-8068-9ffc-c23f9b37a336" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los cambios NO se escriben inmediatamente en la BD</li></ul><ul id="34392e76-6b9d-80bf-a424-e9c0634c934a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se envían al hacer:</li></ul><pre id="34392e76-6b9d-80c4-ad72-d19b3a2d038f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">tx.commit();</code></pre><p id="34392e76-6b9d-8016-87e4-fd2a7e4d93d0" class="" dir="auto">👉 Esto se llama <strong>flush</strong></p><hr id="34392e76-6b9d-80fb-b057-eff7a59d34c6" dir="auto"/><p id="34392e76-6b9d-804f-8c34-ecb39627c932" class="" dir="auto">✔ 2. Garantiza consistencia</p><p id="34392e76-6b9d-8075-aae0-fec39f80e997" class="" dir="auto">Si algo falla:</p><pre id="34392e76-6b9d-8053-adf1-db75d6f41d49" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">tx.rollback();</code></pre><p id="34392e76-6b9d-80f6-8804-f99e5baf7208" class="" dir="auto">👉 evita datos corruptos o incompletos</p><hr id="34392e76-6b9d-8040-b658-ff39473d8dc0" dir="auto"/><p id="34392e76-6b9d-807f-9ba2-de06db02ae2f" class="" dir="auto">✔ 3. Maneja concurrencia</p><ul id="34392e76-6b9d-800d-81c6-e1d682d24972" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evita inconsistencias entre múltiples usuarios</li></ul><ul id="34392e76-6b9d-8088-9f95-e35a2f20f58f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aplica mecanismos de locking</li></ul><hr id="34392e76-6b9d-8009-96c5-ca2658480744" dir="auto"/><p id="34392e76-6b9d-80b6-aa36-ce9448f1d8ab" class="" dir="auto">⚠️ ¿Qué pasa si escribís sin transacción?</p><p id="34392e76-6b9d-80f7-9add-ea2526da53a6" class="" dir="auto">👉 Depende del caso, pero en general:</p><p id="34392e76-6b9d-80fe-a08d-c367dfc146fc" class="" dir="auto">❌ 1. Hibernate lanza excepción</p><p id="34392e76-6b9d-806c-9420-c6fec296bb63" class="" dir="auto">Ejemplo típico:</p><pre id="34392e76-6b9d-8004-8098-ffd722379a66" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">javax.persistence.TransactionRequiredException</code></pre><p id="34392e76-6b9d-80e6-85b0-d188511bb660" class="" dir="auto">👉 porque:</p><ul id="34392e76-6b9d-8031-9480-f36e0fb0ecb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">operaciones como <code>persist</code>, <code>remove</code>, <code>merge</code></li></ul><ul id="34392e76-6b9d-806c-ab4b-f05e876f3fc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">requieren transacción activa</li></ul><hr id="34392e76-6b9d-80ae-a6d5-d477eac0aeeb" dir="auto"/><p id="34392e76-6b9d-8008-a806-e767e81c85cb" class="" dir="auto">❌ 2. Los cambios NO se guardan</p><ul id="34392e76-6b9d-808d-9027-f6614aa9c02b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Podés modificar objetos en memoria</li></ul><ul id="34392e76-6b9d-807f-8044-f5df7785cfb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pero <strong>no se sincronizan con la BD</strong></li></ul><hr id="34392e76-6b9d-8062-9fd1-f227c57656ef" dir="auto"/><p id="34392e76-6b9d-805c-a8eb-d95eaa1c05fe" class="" dir="auto">❌ 3. Comportamiento inconsistente</p><ul id="34392e76-6b9d-808a-aae1-db34001b9185" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede parecer que funciona</li></ul><ul id="34392e76-6b9d-8060-989f-fef10dc85fa7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pero los datos no se persisten correctamente</li></ul></div></details><h3 id="34392e76-6b9d-80e4-baac-c223dc0840ae" class="" dir="auto">Ejercicio 43</h3><p id="34392e76-6b9d-808e-a540-c9cf42bab28f" class="" dir="auto">¿En qué capa de la aplicación debería gestionarse la transacción: en el repositorio o en la<br/>capa de servicio? Justificar la elección. ¿Qué ocurre si una misma operación necesita de<br/>varios accesos a la base de datos?</p><details id="34392e76-6b9d-800f-894c-eb132ac807da" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34392e76-6b9d-80e9-84bc-fe7d4ae1a3a9" class="" dir="auto">✅ ¿Dónde se debe gestionar la transacción?</p><p id="34392e76-6b9d-80a9-aaf9-dca7481760e8" class="" dir="auto">👉 <strong>En la capa de servicio</strong>, NO en el repositorio.</p><hr id="34392e76-6b9d-804c-92ef-d95f0e9bd123" dir="auto"/><p id="34392e76-6b9d-8072-ac0d-e0d13004d3a9" class="" dir="auto">🎯 Justificación</p><p id="34392e76-6b9d-802f-b8f2-f8ffde38d83f" class="" dir="auto">✔ 1. La transacción define una unidad de trabajo del negocio</p><ul id="34392e76-6b9d-80c6-a4a0-d90a505dce87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Una transacción no es “guardar algo”</li></ul><ul id="34392e76-6b9d-805f-bb3c-e65ff063279b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es <strong>una operación completa del dominio</strong></li></ul><p id="34392e76-6b9d-8058-b0cd-ea99d57129e6" class="" dir="auto">Ejemplo:</p><ul id="34392e76-6b9d-80f5-9080-d6886a39a0f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Crear una compra</li></ul><ul id="34392e76-6b9d-803b-978e-ef082299dff7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Agregar ítems</li></ul><ul id="34392e76-6b9d-805f-9620-cb0c71d64b61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Asociar usuario</li></ul><ul id="34392e76-6b9d-80e5-9726-daa65deb29a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Registrar review</li></ul><p id="34392e76-6b9d-8041-aadd-d5d302847cf2" class="" dir="auto">👉 Todo eso es <strong>una sola transacción</strong></p><hr id="34392e76-6b9d-80a9-9a49-d172a20d6871" dir="auto"/><p id="34392e76-6b9d-8037-9e96-f45488a35fd4" class="" dir="auto">✔ 2. El repositorio es de bajo nivel</p><ul id="34392e76-6b9d-80ef-a2a5-c811da52b5eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El Repository:<ul id="34392e76-6b9d-80fa-9220-d0926db1406e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">solo accede a datos</li></ul><ul id="34392e76-6b9d-8004-8994-c03c9557a348" class="bulleted-list" dir="auto"><li style="list-style-type:circle">no conoce el contexto del negocio</li></ul></li></ul><p id="34392e76-6b9d-801a-89e0-e5f987cc2d51" class="" dir="auto">👉 Si manejara transacciones:</p><ul id="34392e76-6b9d-80d8-9650-db89db7b7e05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cada operación sería independiente ❌</li></ul><ul id="34392e76-6b9d-80c0-a59d-f8775faa6560" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se pierde atomicidad</li></ul><hr id="34392e76-6b9d-8095-a541-e85582cfd1b3" dir="auto"/><p id="34392e76-6b9d-80ea-bba8-edcd3426e5a4" class="" dir="auto">✔ 3. Separación de responsabilidades</p><ul id="34392e76-6b9d-80df-a4c6-e5043670c3a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Service → lógica de negocio + transacciones</strong></li></ul><ul id="34392e76-6b9d-80d6-8527-e17a6fb302a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Repository → acceso a datos</strong></li></ul><p id="34392e76-6b9d-80e9-aee1-f0285f6d90bd" class="" dir="auto">👉 Esto sigue el principio de:</p><ul id="34392e76-6b9d-80b0-9f94-ebf02f83fb4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bajo acoplamiento</li></ul><ul id="34392e76-6b9d-802c-a212-d143e0a00933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">alta cohesión</li></ul><hr id="34392e76-6b9d-806b-9e88-fc2ce32b13d0" dir="auto"/><p id="34392e76-6b9d-80b4-90d4-cc6d0d974aba" class="" dir="auto">⚠️ ¿Qué pasa si una operación usa varios repositorios?</p><p id="34392e76-6b9d-808f-b5b2-ed5272309538" class="" dir="auto">👉 Ejemplo:</p><pre id="34392e76-6b9d-800f-9251-ce327f6df0d5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">purchaseRepository.save(purchase);
+userRepository.save(user);
+serviceRepository.save(service);</code></pre><hr id="34392e76-6b9d-80a4-8ce3-e065df0cd9e3" dir="auto"/><p id="34392e76-6b9d-8058-b785-c7a2d8575b65" class="" dir="auto">✔ Con transacción en Service</p><pre id="34392e76-6b9d-8077-b211-e57dceccacee" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">tx.begin();
+
+purchaseRepository.save(...);
+userRepository.save(...);
+serviceRepository.save(...);
+
+tx.commit();</code></pre><p id="34392e76-6b9d-80c1-95d9-ed552dbd24cf" class="" dir="auto">👉 ✔ Todo OK</p><p id="34392e76-6b9d-804f-872a-f4d5fd8434a7" class="" dir="auto">👉 ✔ Se ejecuta como UNA unidad</p><hr id="34392e76-6b9d-8009-887b-e153c67c6e8c" dir="auto"/><p id="34392e76-6b9d-8015-b084-e457462b225e" class="" dir="auto">❌ Si cada repositorio maneja su transacción</p><pre id="34392e76-6b9d-807c-8f41-f7605b0faca1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">purchaseRepository.save();// commit
+userRepository.save();// commit</code></pre><p id="34392e76-6b9d-8019-a46b-ed1e2ddb48c7" class="" dir="auto">💥 Problema:</p><ul id="34392e76-6b9d-80be-b501-ef79a49ea2c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si falla el segundo:<ul id="34392e76-6b9d-80fa-90cb-ce1899dbb79a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">el primero ya quedó guardado ❌</li></ul></li></ul><ul id="34392e76-6b9d-80d8-8c74-f21ca9113636" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Estado inconsistente</li></ul><hr id="34392e76-6b9d-80ed-999e-f2533b4a0d14" dir="auto"/><p id="34392e76-6b9d-80c8-9b84-fc4512a5ec1e" class="" dir="auto">🔥 Concepto clave (para el TP)</p><p id="34392e76-6b9d-8097-8384-ce5e3e942a1e" class="" dir="auto">👉 “La transacción debe abarcar el caso de uso completo”</p><hr id="34392e76-6b9d-80a5-96bb-de7bb1162e9c" dir="auto"/><p id="34392e76-6b9d-80b2-a404-e15daf5f56a1" class="" dir="auto">✅ Respuesta lista para el TP</p><blockquote id="34392e76-6b9d-8075-b4c8-ecddd81fc6d8" class="" dir="auto">La gestión de transacciones debe ubicarse en la capa de servicio, ya que es allí donde se define la unidad de trabajo del negocio. El repositorio tiene la responsabilidad de acceder a los datos, pero no posee el contexto necesario para delimitar una transacción completa. Si una misma operación requiere múltiples accesos a la base de datos, la capa de servicio debe englobarlos dentro de una única transacción, garantizando atomicidad y consistencia. En caso contrario, si cada repositorio manejara su propia transacción, podrían producirse inconsistencias ante fallos parciales.</blockquote></div></details><h3 id="34392e76-6b9d-80d5-b27b-e3340b2a2db4" class="" dir="auto">Ejercicio 44</h3><p id="34392e76-6b9d-8025-98ed-e0bd0c838178" class="" dir="auto">Implementar una capa de servicio que coordine las operaciones del modelo usando<br/>transacciones correctamente. Como mínimo implementar:<br/>a. Creación de todas las entidades persistentes.<br/>b. Actualización del precio de un servicio existente.<br/>c. Agregar un nuevo ítem a una compra existente.<br/>d. Eliminar una ruta existente siempre que no tenga compras asociadas.</p><details id="34392e76-6b9d-8080-8ba6-e96f3b91da0e" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"></div></details><p id="37392e76-6b9d-80a6-962e-e61d8a94508d" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
